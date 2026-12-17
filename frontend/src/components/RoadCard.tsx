@@ -1,7 +1,7 @@
 import type { RoadCard as Card } from '../flow/road';
 import { useCoachState, useEngine } from '../flow/useCoach';
 import FinishCard from './FinishCard';
-import ScenePieces from './ScenePieces';
+import ScenePieces from './LazyScenePieces';
 import { PlayIcon } from './icons';
 
 function Curve({ fx, tx, color }: { fx: number; tx: number; color: string }) {
@@ -145,6 +145,7 @@ function FilmThumb({
       type="button"
       onClick={() => onOpen(film.fid)}
       disabled={!can}
+      data-film={film.fid}
       aria-label={film.openLabel}
       className="relative block h-[150px] w-full overflow-hidden rounded-xl border-none p-0 disabled:cursor-default"
       style={{ background: film.thumbBg }}

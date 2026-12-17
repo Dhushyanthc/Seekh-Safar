@@ -44,7 +44,7 @@ export default function AmanRow({ tiles, showChips }: { tiles: Tile[]; showChips
           Suno
         </span>
       </button>
-      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5" data-testid="tray">
         {s.bubble ? <SpeechBubble tag={s.bubTag} text={s.bubble} talking={s.speaking} seq={s.seq} /> : null}
         {s.mode === 'dish' && free ? (
           <DishTiles tiles={tiles} onPick={(id) => void e.pickDish(id, 'tile')} onMic={() => e.openMic()} />

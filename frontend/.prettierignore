@@ -2,3 +2,5 @@ dist
 coverage
 node_modules
 src/data/seed
+playwright-report
+test-results

@@ -3,7 +3,7 @@ import type { MicState } from '../flow/types';
 import { canRecord, Recorder } from '../voice/recorder';
 import { Equaliser, MicIcon } from './icons';
 
-type Rec = 'idle' | 'starting' | 'recording' | 'sending' | 'failed';
+type Rec = 'idle' | 'starting' | 'recording' | 'sending' | 'failed' | 'denied';
 
 /**
  * The listening sheet for "Kuch aur" and "Apna idea". Voice first, never required: typing always works.
@@ -57,8 +57,10 @@ export default function IdeaMic({
       if (!said) return setRec('failed');
       setRec('idle');
       onAnswer(said, 'voice');
-    } catch {
-      if (live.current) setRec('failed');
+    } catch (err) {
+      if (!live.current) return;
+      const name = err instanceof DOMException ? err.name : '';
+      setRec(name === 'NotAllowedError' || name === 'NotFoundError' ? 'denied' : 'failed');
     }
   };
   return (
@@ -94,6 +96,11 @@ export default function IdeaMic({
                   : 'Bolkar batao'}
               {rec === 'recording' ? <Equaliser /> : null}
             </button>
+          ) : null}
+          {rec === 'denied' ? (
+            <p role="status" className="m-0 text-xs font-semibold text-[#8A4B00]">
+              Mic nahi mila — koi baat nahi, neeche likh do ya chuno.
+            </p>
           ) : null}
           {rec === 'failed' ? (
             <p role="status" className="m-0 text-xs font-semibold text-[#8A4B00]">
