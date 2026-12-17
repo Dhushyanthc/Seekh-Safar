@@ -35,6 +35,7 @@ class Services:
         self.seed = {i: self.cache.get(i)[0] for i in ("biryani", "snacks", "mithai", "dosa")}
         self.generating: dict[str, asyncio.Task] = {}
         self.reporting: asyncio.Task | None = None
+        self._queued: asyncio.Task | None = None
         self._hits: dict[str, deque] = defaultdict(deque)
 
     def tiles(self) -> tuple[list[str], str]:
@@ -49,6 +50,10 @@ class Services:
         async def run() -> None:
             try:
                 res = await write_profile(self.router, self.contract, mapping, self.seed)
+            except Exception:
+                log.exception("profile writer crashed for %s", dish_id)
+                res = None
+            try:
                 if res:
                     self.cache.put(res[0])
                     log.info("profile cached: %s (%s)", dish_id, res[1])
@@ -80,27 +85,28 @@ class Services:
         return saved
 
     def start_report(self) -> asyncio.Task:
-        """One rebuild at a time; a finish during a rebuild waits for the next one."""
-        if self.reporting and not self.reporting.done():
-            prev = self.reporting
+        """One rebuild at a time, and at most one queued behind it: finishes during a rebuild share it."""
+        if self._queued:
+            return self._queued
+        prev = self.reporting
 
-            async def after() -> dict:
+        async def run() -> dict:
+            if prev and not prev.done():
                 await asyncio.gather(prev, return_exceptions=True)
-                return await self.rebuild_report()
+            self._queued = None
+            return await self.rebuild_report()
 
-            self.reporting = asyncio.create_task(after())
-        else:
-            self.reporting = asyncio.create_task(self.rebuild_report())
+        self.reporting = self._queued = asyncio.create_task(run())
         return self.reporting
 
-    def rate_limit(self, request: Request) -> None:
-        """A simple per-IP sliding window on the AI and voice routes."""
+    def rate_limit(self, request: Request, bucket: str = "ai", per_min: int | None = None) -> None:
+        """A simple per-IP sliding window (one minute) per bucket of routes."""
         ip = request.client.host if request.client else "?"
         now = time.monotonic()
-        q = self._hits[ip]
+        q = self._hits[f"{bucket}:{ip}"]
         while q and now - q[0] > 60:
             q.popleft()
-        if len(q) >= self.s.rate_limit_per_min:
+        if len(q) >= (per_min or self.s.rate_limit_per_min):
             raise HTTPException(429, "Thoda ruk ke phir koshish karo.")
         q.append(now)
 

@@ -124,3 +124,32 @@ def test_rate_limit(client):
     body = {"video_id": VID, "text": "dosa"}
     codes = [c.post("/api/dishes/map", json=body).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
+
+
+def test_finish_twice_does_not_rebuild_the_report(client):
+    c, svc = client()
+    sid = c.post("/api/sessions", json={"video_id": VID}).json()["session_id"]
+    c.post(f"/api/sessions/{sid}/events", json={"events": USER2})
+    first = c.post(f"/api/sessions/{sid}/finish").json()["report"]["updated"]
+    calls = []
+    svc.start_report = lambda: calls.append(1)  # type: ignore[method-assign]
+    again = c.post(f"/api/sessions/{sid}/finish").json()
+    assert calls == [] and again["report"]["updated"] == first
+
+
+def test_oversized_upload_is_refused_before_parsing(client):
+    c, _ = client(sarvam_api_key="s-test")
+    big = b"0" * 2_200_000
+    r = c.post("/api/voice/stt", files={"file": ("a.webm", big, "audio/webm")})
+    assert r.status_code == 413
+
+
+def test_tts_has_its_own_rate_limit(client):
+    c, svc = client(sarvam_api_key="s-test", rate_limit_per_min=1)
+
+    async def fake_tts(text, language):
+        return b"RIFF"
+
+    svc.sarvam.tts = fake_tts  # type: ignore[method-assign]
+    codes = [c.post("/api/voice/tts", json={"text": f"line {i}"}).status_code for i in range(3)]
+    assert codes == [200, 200, 200]  # the AI limit (1/min) does not throttle Aman's voice

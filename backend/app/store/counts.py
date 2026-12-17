@@ -5,6 +5,7 @@ from data/seed/counts.json (sample). The tiles are the top 3 dishes with a story
 7 days; they are recomputed at most once a week and only when the window holds at least 50 answers.
 """
 
+import threading
 from datetime import UTC, date, datetime, timedelta
 
 from app.settings import Settings
@@ -23,6 +24,7 @@ class Counts:
         self.file = s.data_path / "runtime" / "counts.json"
         self.seed = s.data_path / "seed" / "counts.json"
         self.today = today
+        self.lock = threading.RLock()
 
     def _load(self) -> dict:
         data = read_json(self.file)
@@ -32,6 +34,10 @@ class Counts:
         return {"days": {self.today().isoformat(): dict(seed)}, "tiles": None, "computed_on": None}
 
     def add(self, dish_id: str) -> None:
+        with self.lock:
+            self._add(dish_id)
+
+    def _add(self, dish_id: str) -> None:
         data = self._load()
         day = data["days"].setdefault(self.today().isoformat(), {})
         day[dish_id] = day.get(dish_id, 0) + 1
@@ -48,6 +54,10 @@ class Counts:
 
     def tiles(self, available: list[str]) -> tuple[list[str], str]:
         """(top-3 tile ids, most-told dish). Recomputed weekly and only with enough answers."""
+        with self.lock:
+            return self._tiles(available)
+
+    def _tiles(self, available: list[str]) -> tuple[list[str], str]:
         data = self._load()
         last = data.get("computed_on")
         due = not last or (self.today() - date.fromisoformat(last)).days >= WINDOW_DAYS

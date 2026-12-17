@@ -4,6 +4,7 @@ Every answer must parse as JSON, match the task's schema and pass the caller's c
 next provider is tried. Logs provider, latency and failure reason only: never keys, never user text.
 """
 
+import asyncio
 import json
 import logging
 import time
@@ -136,8 +137,11 @@ class LLMRouter:
         for p in self.providers:
             t0 = time.perf_counter()
             try:
-                raw = await p.complete(
-                    system, user, out_schema, writer=writer, temperature=temperature, timeout_s=timeout_s
+                raw = await asyncio.wait_for(
+                    p.complete(
+                        system, user, out_schema, writer=writer, temperature=temperature, timeout_s=timeout_s
+                    ),
+                    timeout_s,
                 )
                 data = json.loads(raw)
                 if transform:
@@ -146,14 +150,14 @@ class LLMRouter:
                 problems = check(data) if check else []
                 if problems:
                     raise ValueError("checks: " + "; ".join(problems[:5]))
-            except httpx.TimeoutException:
+            except (httpx.TimeoutException, TimeoutError):
                 reason = "timeout"
             except httpx.HTTPStatusError as e:
                 reason = f"http {e.response.status_code}"
             except json.JSONDecodeError:
                 reason = "invalid json"
             except jsonschema.ValidationError as e:
-                reason = f"schema: {e.message[:120]}"
+                reason = f"schema: {e.validator} at {'/'.join(map(str, e.absolute_path))}"
             except Exception as e:  # network errors, odd payloads, failed checks
                 reason = f"{type(e).__name__}: {str(e)[:160]}"
             else:

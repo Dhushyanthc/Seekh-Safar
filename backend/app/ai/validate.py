@@ -39,7 +39,7 @@ def clean_dish_mapping(m: dict, known_ids: set[str]) -> dict:
     m = dict(m)
     if m.get("matches_known") not in known_ids:
         m["matches_known"] = None
-    m["canonical_id"] = slug(m.get("canonical_id") or "") or slug(m.get("dish_name_roman") or "")
+    m["canonical_id"] = (slug(m.get("canonical_id") or "") or slug(m.get("dish_name_roman") or ""))[:48]
     if not m["is_food"] or m["confidence"] < MIN_CONFIDENCE or not m["canonical_id"]:
         m["is_food"] = False
     return m
@@ -47,6 +47,28 @@ def clean_dish_mapping(m: dict, known_ids: set[str]) -> dict:
 
 # ---------- prompt 03: idea mapping ----------
 RANGE = re.compile(r"(\d+)\s*(?:[–-]|se|to)\s*(\d+)", re.I)
+
+
+NUM_WORDS = {"dedh sau": 150, "do sau": 200, "pachaas": 50, "pachas": 50, "chalees": 40, "pandrah": 15}
+NUM_WORDS |= {"tees": 30, "bees": 20, "das": 10, "sau": 100}
+
+
+def _plain(t: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[“”\"'.,!?]", " ", t.lower())).strip()
+
+
+def extract_quantity(text: str) -> tuple[int | None, str | None]:
+    t = re.sub(r"₹\s?\d[\d,]*", " ", text)
+    if (m := re.search(r"(\d+)\s*(?:[–-]|se|to)\s*(\d+)", t, re.I)) and int(m[2]) > int(m[1]):
+        a, b = int(m[1]), int(m[2])
+        return int((a + b) / 2 + 0.5), f"{a}–{b}"
+    if m := re.search(r"\d+", t):
+        return int(m[0]), m[0]
+    low = _plain(t)
+    for w, v in NUM_WORDS.items():
+        if re.search(rf"\b{w}\b", low):
+            return v, str(v)
+    return None, None
 
 
 def clean_idea_mapping(m: dict, text: str, tried: list[str]) -> dict:
@@ -70,7 +92,9 @@ def clean_idea_mapping(m: dict, text: str, tried: list[str]) -> dict:
     elif nums.get("quantity") is not None and nums["quantity"] in said:
         nums["quantity_text"] = qt if qt and numbers_in(qt) <= said else str(int(nums["quantity"]))
     elif nums.get("quantity") is not None and qt and not numbers_in(qt):
-        pass  # a number word ("dedh sau"): keep the model's reading
+        # a number word ("dedh sau"): only if code reads the same number from the user's words
+        if extract_quantity(text)[0] != nums["quantity"]:
+            nums["quantity"], nums["quantity_text"] = None, None
     else:
         nums["quantity"], nums["quantity_text"] = None, None
     q = nums.get("quantity")

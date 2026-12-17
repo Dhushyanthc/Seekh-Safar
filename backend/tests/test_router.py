@@ -107,3 +107,17 @@ def test_tried_path_and_unsaid_numbers_are_dropped(make_settings):
     assert out["user_numbers"]["quantity"] is None and out["user_numbers"]["price"] is None
     out = _idea(make_settings, tried=["A"])
     assert out["maps_to"] == "none"
+
+
+@respx.mock
+def test_number_words_only_when_said(make_settings):
+    vague = {**IDEA, "evidence": "bahut saare dabbe"}
+    vague["user_numbers"] = {"quantity": 500, "quantity_text": "bahut saare", "unit": "dabbe", "price": None}
+    respx.post(OPENAI_URL).mock(return_value=httpx.Response(200, json=openai_ok(vague)))
+    out = _idea(make_settings, text="bahut saare dabbe banaunga")
+    assert out["user_numbers"]["quantity"] is None
+    worded = {**IDEA, "evidence": "dedh sau dabbe"}
+    worded["user_numbers"] = {"quantity": 150, "quantity_text": "dedh sau", "unit": "dabbe", "price": None}
+    respx.post(OPENAI_URL).mock(return_value=httpx.Response(200, json=openai_ok(worded)))
+    out = _idea(make_settings, text="dedh sau dabbe seedha app pe")
+    assert out["user_numbers"]["quantity"] == 150

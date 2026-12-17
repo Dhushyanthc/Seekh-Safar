@@ -10,6 +10,8 @@ from app.services import Services, get_services
 router = APIRouter(prefix="/api/voice")
 Svc = Annotated[Services, Depends(get_services)]
 MAX_AUDIO = 2_000_000  # about 30 s of compressed speech
+MAX_UPLOAD = MAX_AUDIO + 100_000  # the multipart envelope
+TTS_PER_MIN = 120  # one session speaks about 30 lines; most come from the disk cache
 AUDIO_TYPES = ("audio/webm", "audio/ogg", "audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp4", "audio/aac")
 
 
@@ -41,8 +43,9 @@ class TtsIn(BaseModel):
 
 
 @router.post("/tts")
-async def tts(body: TtsIn, svc: Svc) -> Response:
+async def tts(body: TtsIn, request: Request, svc: Svc) -> Response:
     _need(svc)
+    svc.rate_limit(request, "tts", per_min=TTS_PER_MIN)
     try:
         audio = await svc.sarvam.tts(body.text, body.language)
     except Exception as e:

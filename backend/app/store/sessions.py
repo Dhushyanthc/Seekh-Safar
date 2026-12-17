@@ -2,7 +2,9 @@
 
 import re
 import secrets
+import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 from app.settings import Settings
@@ -35,6 +37,8 @@ def clean_event(e: object) -> dict | None:
 class Sessions:
     def __init__(self, s: Settings):
         self.dir = s.data_path / "runtime" / "notebooks"
+        # every read-modify-write of a notebook holds this (routes run on threads and on the event loop)
+        self.lock = threading.RLock()
 
     def _file(self, sid: str) -> Path | None:
         return self.dir / f"{sid}.json" if ID.match(sid) else None
@@ -55,17 +59,29 @@ class Sessions:
         f = self._file(sid)
         return read_json(f) if f else None
 
-    def append(self, sid: str, events: list) -> int | None:
-        rec = self.get(sid)
-        if rec is None:
-            return None
-        clean = [c for e in events if (c := clean_event(e))]
-        rec["events"] = (rec["events"] + clean)[:MAX_EVENTS]
-        write_json(self._file(sid), rec)
-        return len(clean)
+    def update(self, sid: str, fn: Callable[[dict], None]) -> dict | None:
+        """Read, change and write one notebook under the lock. Returns the saved record."""
+        with self.lock:
+            rec = self.get(sid)
+            if rec is None:
+                return None
+            fn(rec)
+            write_json(self._file(sid), rec)
+            return rec
 
-    def save(self, sid: str, rec: dict) -> None:
-        write_json(self._file(sid), rec)
+    def append(self, sid: str, events: list) -> list[dict] | None:
+        """The cleaned events that were added (None: unknown session; finished sessions take none)."""
+        clean = [c for e in events if (c := clean_event(e))]
+        added: list[dict] = []
+
+        def add(rec: dict) -> None:
+            if rec["_meta"].get("finished"):
+                return
+            room = MAX_EVENTS - len(rec["events"])
+            added.extend(clean[: max(room, 0)])
+            rec["events"] += added
+
+        return added if self.update(sid, add) is not None else None
 
     def finished(self, video_id: str, since: float) -> list[dict]:
         """Finished notebooks of a video, newest window only."""

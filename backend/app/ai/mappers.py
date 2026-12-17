@@ -4,7 +4,7 @@ keyword matcher (the same one the offline frontend uses) is the fallback when no
 import re
 
 from app.ai.router import LLMRouter
-from app.ai.validate import clean_dish_mapping, clean_idea_mapping, numbers_in
+from app.ai.validate import clean_dish_mapping, clean_idea_mapping, extract_quantity, numbers_in
 
 # ---------- keyword fallback (port of frontend/src/flow/matchers.ts) ----------
 DISH_WORDS = [
@@ -25,8 +25,6 @@ IDEA_WORDS = {
         ("A", r"bach|munafa|orders?"),
     ],
 }
-NUM_WORDS = {"dedh sau": 150, "do sau": 200, "pachaas": 50, "pachas": 50, "chalees": 40, "pandrah": 15}
-NUM_WORDS |= {"tees": 30, "bees": 20, "das": 10, "sau": 100}
 
 
 def _norm(t: str) -> str:
@@ -36,20 +34,6 @@ def _norm(t: str) -> str:
 def keyword_dish(text: str) -> str | None:
     t = _norm(text)
     return next((i for i, rx in DISH_WORDS if re.search(rx, t)), None)
-
-
-def extract_quantity(text: str) -> tuple[int | None, str | None]:
-    t = re.sub(r"₹\s?\d[\d,]*", " ", text)
-    if (m := re.search(r"(\d+)\s*(?:[–-]|se|to)\s*(\d+)", t, re.I)) and int(m[2]) > int(m[1]):
-        a, b = int(m[1]), int(m[2])
-        return int((a + b) / 2 + 0.5), f"{a}–{b}"
-    if m := re.search(r"\d+", t):
-        return int(m[0]), m[0]
-    low = _norm(t)
-    for w, v in NUM_WORDS.items():
-        if re.search(rf"\b{w}\b", low):
-            return v, str(v)
-    return None, None
 
 
 def keyword_idea(stop: str, text: str, tried: list[str]) -> dict:

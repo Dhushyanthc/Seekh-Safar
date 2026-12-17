@@ -4,7 +4,7 @@ import asyncio
 import contextlib
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Request
 from pydantic import BaseModel, Field
 
 from app.ai.mappers import map_dish, map_idea
@@ -64,7 +64,7 @@ async def dishes_map(body: DishIn, request: Request, svc: Svc) -> dict:
 
 
 @router.get("/stories/{video_id}/{dish_id}")
-async def story(video_id: str, dish_id: str, svc: Svc) -> dict:
+async def story(video_id: str, dish_id: Annotated[str, Path(pattern=r"^[a-z0-9-]{1,48}$")], svc: Svc) -> dict:
     _video(svc, video_id)
     hit = svc.cache.get(dish_id)
     source = None
