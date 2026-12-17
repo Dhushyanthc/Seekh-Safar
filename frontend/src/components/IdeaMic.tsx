@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MicState } from '../flow/types';
+import { canRecord, Recorder } from '../voice/recorder';
 import { Equaliser, MicIcon } from './icons';
+
+type Rec = 'idle' | 'recording' | 'sending' | 'failed';
 
 /**
  * The listening sheet for "Kuch aur" and "Apna idea". Voice first, never required: typing always works.
@@ -12,15 +15,51 @@ export default function IdeaMic({
   onAnswer,
   onClose,
   placeholder,
+  transcribe,
 }: {
   mic: MicState;
   phrases: string[];
   onAnswer: (text: string, mode: 'voice' | 'typed') => void;
   onClose: () => void;
   placeholder: string;
+  /** Speech-to-text for a recorded answer; absent = chips and typing only. */
+  transcribe?: (audio: Blob) => Promise<string>;
 }) {
   const [text, setText] = useState('');
+  const [rec, setRec] = useState<Rec>('idle');
+  const recorder = useRef<Recorder | null>(null);
+  const live = useRef(true);
+  useEffect(
+    () => () => {
+      live.current = false;
+      recorder.current?.cancel();
+    },
+    [],
+  );
   const ready = mic.stage === 'ready';
+  const voice = !!transcribe && canRecord();
+
+  const record = async () => {
+    if (rec === 'recording') return recorder.current?.stop();
+    if (!transcribe || rec === 'sending') return;
+    const r = new Recorder();
+    recorder.current = r;
+    try {
+      const clip = await r.start();
+      setRec('recording');
+      const blob = await clip;
+      if (!live.current) return;
+      if (!blob) return setRec('idle');
+      setRec('sending');
+      const said = (await transcribe(blob)).trim();
+      if (!live.current) return;
+      if (!said) return setRec('failed');
+      setRec('idle');
+      onAnswer(said, 'voice');
+    } catch {
+      if (live.current) setRec('failed');
+    }
+  };
   return (
     <div className="rise flex flex-col gap-1.5 rounded-2xl border-[1.5px] border-line-strong bg-white p-2.5">
       <div className="flex items-center gap-2.5">
@@ -38,6 +77,28 @@ export default function IdeaMic({
       </div>
       {ready ? (
         <>
+          {voice ? (
+            <button
+              type="button"
+              onClick={() => void record()}
+              disabled={rec === 'sending'}
+              aria-label={rec === 'recording' ? 'Bas, ruk jao' : 'Bolkar batao'}
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-none bg-primary px-3 text-[13.5px] font-bold text-white disabled:opacity-70"
+            >
+              <MicIcon size={16} />
+              {rec === 'recording'
+                ? 'Bol rahe ho… bas, ruk jao'
+                : rec === 'sending'
+                  ? 'Sun ke samajh raha hoon…'
+                  : 'Bolkar batao'}
+              {rec === 'recording' ? <Equaliser /> : null}
+            </button>
+          ) : null}
+          {rec === 'failed' ? (
+            <p role="status" className="m-0 text-xs font-semibold text-[#8A4B00]">
+              Awaaz saaf nahi aayi — phir se bolo, ya neeche likh do.
+            </p>
+          ) : null}
           {phrases.map((p) => (
             <button
               key={p}
