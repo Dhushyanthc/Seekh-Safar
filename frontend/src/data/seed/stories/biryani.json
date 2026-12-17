@@ -1,0 +1,1022 @@
+{
+  "story_key": "ghar-se-food-business@v3/biryani",
+  "dish": "biryani",
+  "money": {
+    "A": 24,
+    "B": 47,
+    "C": 4,
+    "qC": 750,
+    "thought": 66000,
+    "Am": 14400,
+    "Bm": 28200,
+    "Cm": 3000,
+    "gap": 110
+  },
+  "stops": [
+    {
+      "id": "p1",
+      "kind": "decision",
+      "rule": "small",
+      "tag": "PADAAV 1 · DIN 1",
+      "title": "Pehla din",
+      "line": "Kal se biryani ka kaam shuru — pehla faisla.",
+      "clip": [
+        35000,
+        54000
+      ],
+      "clipLabel": "0:35 – 0:54",
+      "ask": "Kal se biryani shuru kar rahe ho. Pehle din kya karoge?",
+      "askHi": "कल से बिरयानी शुरू कर रहे हो। पहले दिन क्या करोगे?",
+      "right": "Sahi raasta! Chhota shuru kiya, asli customer mile.",
+      "rightHi": "सही रास्ता! छोटा शुरू किया, असली कस्टमर मिले।",
+      "rightAfter": "Ab sahi raasta mila! Thoda banao, pehle chakhao.",
+      "rightAfterHi": "अब सही रास्ता मिला! थोड़ा बनाओ, पहले चखाओ।",
+      "opts": [
+        {
+          "key": "A",
+          "label": "10–15 plate, padosiyon ko free sample",
+          "ok": true,
+          "short": "10–15 plate + free sample",
+          "said": "Main thoda banaunga, padosiyon ko chakhaunga",
+          "res": "Hafte mein 6 log dobara aaye — pehle asli customer."
+        },
+        {
+          "key": "B",
+          "label": "100 plate, seedha Swiggy pe list",
+          "ok": false,
+          "short": "100 plate, seedha Swiggy pe",
+          "said": "Sau plate wala — seedha Swiggy",
+          "res": "78 plate waste, ₹2,000 ka saman doob gaya.",
+          "after": "Is raaste pe 78 plate bekaar gayi, ₹2,000 doob gaye. Chaho toh video ka woh hissa dekho, doosra raasta chuno, ya yahin khatam karo.",
+          "afterHi": "इस रास्ते पे अठहत्तर प्लेट बेकार गईं, दो हज़ार रुपये डूब गए। चाहो तो वीडियो का वो हिस्सा देखो, दूसरा रास्ता चुनो, या यहीं खत्म करो।"
+        },
+        {
+          "key": "C",
+          "label": "Pehle nayi machine aur bade bartan",
+          "ok": false,
+          "short": "Pehle nayi machine",
+          "said": "Pehle machine le lunga",
+          "res": "₹25,000 machine mein phase, mahine mein sirf 40 order.",
+          "after": "Is raaste pe ₹25,000 machine mein phans gaye. Chaho toh video ka woh hissa dekho, doosra raasta chuno, ya yahin khatam karo.",
+          "afterHi": "इस रास्ते पे पच्चीस हज़ार रुपये मशीन में फँस गए। चाहो तो वीडियो का वो हिस्सा देखो, दूसरा रास्ता चुनो, या यहीं खत्म करो।"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "info",
+      "rule": "signature",
+      "tag": "PADAAV 2 · HAFTA 1",
+      "title": "Menu chhota, naam bada",
+      "line": "1–2 best dish — log usi se yaad rakhenge.",
+      "say": "Hafta 1: menu chhota rakho — 1–2 best dish. Log aapko usi se yaad rakhenge.",
+      "sayHi": "पहला हफ़्ता: मेन्यू छोटा रखो, एक-दो बेस्ट डिश। लोग आपको उसी से याद रखेंगे।"
+    },
+    {
+      "id": "p3",
+      "kind": "decision",
+      "rule": "cost",
+      "tag": "PADAAV 3 · MAHINA 1",
+      "title": "Pehla hisaab",
+      "line": "App pe biryani ₹180, saman ₹70.",
+      "clip": [
+        102000,
+        114000
+      ],
+      "clipLabel": "1:42 – 1:54",
+      "ask": "App pe biryani ₹180 ki bik rahi hai, saman ₹70 ka. Aap kya karoge?",
+      "askHi": "ऐप पे बिरयानी 180 रुपये की बिक रही है, सामान 70 रुपये का। आप क्या करोगे?",
+      "right": "Bilkul! Pehle hisaab, phir price — ab har plate ₹47.",
+      "rightHi": "बिल्कुल! पहले हिसाब, फिर प्राइस — अब हर प्लेट 47 रुपये।",
+      "rightAfter": "Ab pakka! Commission, packing, offer, gas — sab jod ke hi munafa.",
+      "rightAfterHi": "अब पक्का! कमीशन, पैकिंग, ऑफ़र, गैस — सब जोड़ के ही मुनाफ़ा।",
+      "opts": [
+        {
+          "key": "A",
+          "label": "₹110 bach raha hai — aur orders lao",
+          "ok": false,
+          "short": "₹110 bach raha hai",
+          "said": "₹110 toh bach hi raha hai",
+          "res": "Socha ₹66,000… haath mein aaye ₹14,400.",
+          "bar": [
+            {
+              "c": "#2E1A47",
+              "w": "38.89%",
+              "d": "0.00s"
+            },
+            {
+              "c": "#7A1FE0",
+              "w": "25.00%",
+              "d": "0.10s"
+            },
+            {
+              "c": "#B38AF0",
+              "w": "8.33%",
+              "d": "0.20s"
+            },
+            {
+              "c": "#DCC6F8",
+              "w": "10.00%",
+              "d": "0.30s"
+            },
+            {
+              "c": "#9A97A6",
+              "w": "4.44%",
+              "d": "0.40s"
+            },
+            {
+              "c": "#12A160",
+              "w": "13.33%",
+              "d": "0.50s"
+            }
+          ],
+          "note": "Socha ₹110 · asli ₹24 har plate",
+          "after": "Socha tha ₹66,000, haath aaye sirf ₹14,400. Chaho toh video ka woh hissa dekho, doosra raasta chuno, ya yahin khatam karo.",
+          "afterHi": "सोचा था 66000 रुपये, हाथ आए सिर्फ़ 14400 रुपये। चाहो तो वीडियो का वो हिस्सा देखो, दूसरा रास्ता चुनो, या यहीं खत्म करो।"
+        },
+        {
+          "key": "B",
+          "label": "Pehle saare kharche jodo, phir price tay karo",
+          "ok": true,
+          "short": "Pehle saare kharche jodo",
+          "said": "Pehle saara kharcha jodunga",
+          "res": "Hisaab ke baad ₹47 har plate — mahine ke ₹28,200.",
+          "bar": [
+            {
+              "c": "#2E1A47",
+              "w": "38.89%",
+              "d": "0.00s"
+            },
+            {
+              "c": "#7A1FE0",
+              "w": "25.00%",
+              "d": "0.10s"
+            },
+            {
+              "c": "#B38AF0",
+              "w": "5.56%",
+              "d": "0.20s"
+            },
+            {
+              "c": "#9A97A6",
+              "w": "4.44%",
+              "d": "0.30s"
+            },
+            {
+              "c": "#12A160",
+              "w": "26.11%",
+              "d": "0.40s"
+            }
+          ],
+          "note": "Offer band, sasta packing · ₹47 har plate"
+        },
+        {
+          "key": "C",
+          "label": "₹150 kar do, zyada bikega",
+          "ok": false,
+          "short": "₹150 kar do",
+          "said": "Daam kam kar dunga",
+          "res": "Har plate ₹4 — mahine ka munafa ₹3,000.",
+          "bar": [
+            {
+              "c": "#2E1A47",
+              "w": "46.67%",
+              "d": "0.00s"
+            },
+            {
+              "c": "#7A1FE0",
+              "w": "25.33%",
+              "d": "0.10s"
+            },
+            {
+              "c": "#B38AF0",
+              "w": "10.00%",
+              "d": "0.20s"
+            },
+            {
+              "c": "#DCC6F8",
+              "w": "10.00%",
+              "d": "0.30s"
+            },
+            {
+              "c": "#9A97A6",
+              "w": "5.33%",
+              "d": "0.40s"
+            },
+            {
+              "c": "#12A160",
+              "w": "2.67%",
+              "d": "0.50s"
+            }
+          ],
+          "note": "₹150 pe asli bachat sirf ₹4",
+          "after": "Mehnat zyada, munafa sirf ₹4 plate. Chaho toh video ka woh hissa dekho, doosra raasta chuno, ya yahin khatam karo.",
+          "afterHi": "मेहनत ज़्यादा, मुनाफ़ा सिर्फ़ 4 रुपये प्रति प्लेट। चाहो तो वीडियो का वो हिस्सा देखो, दूसरा रास्ता चुनो, या यहीं खत्म करो।"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "kind": "info",
+      "rule": "channel",
+      "tag": "PADAAV 4 · MAHINA 2",
+      "title": "Apne customer, apna channel",
+      "line": "Regulars se WhatsApp pe seedha order — commission bachega.",
+      "say": "Mahina 2: regular customers se WhatsApp pe seedha order lo — har order pe commission bachega.",
+      "sayHi": "दूसरा महीना: रेगुलर कस्टमर से व्हाट्सऐप पे सीधा ऑर्डर लो — हर ऑर्डर पे कमीशन बचेगा।"
+    },
+    {
+      "id": "p5",
+      "kind": "info",
+      "rule": null,
+      "tag": "ZAROORI",
+      "title": "FSSAI registration",
+      "line": "Basic registration online — ₹100 saal ka.",
+      "say": "Ek zaroori baat: FSSAI basic registration — online hota hai, ₹100 saal ka.",
+      "sayHi": "एक ज़रूरी बात: FSSAI बेसिक रजिस्ट्रेशन ऑनलाइन होता है, सौ रुपये साल का।"
+    },
+    {
+      "id": "fin",
+      "kind": "finish",
+      "tag": "FINISH",
+      "title": "Safar poora!",
+      "line": "Aaj ka kaam: 10 logon ko biryani ka free sample.",
+      "say": "Safar poora! Aaj ka kaam bas ek: 10 logon ko biryani ka free sample.",
+      "sayHi": "सफ़र पूरा! आज का काम बस एक: दस लोगों को बिरयानी का फ्री सैंपल।"
+    }
+  ],
+  "films": {
+    "p1A": [
+      {
+        "sub": "Din 1: ghar ki rasoi, bas 12 plate.",
+        "hi": "पहला दिन: घर की रसोई, बस बारह प्लेट।",
+        "bg": "#FFF1E0",
+        "props": [
+          {
+            "t": "pot",
+            "x": 34,
+            "y": 98,
+            "s": 1.25
+          },
+          {
+            "t": "boxes",
+            "x": 192,
+            "y": 150,
+            "s": 1.2
+          },
+          {
+            "t": "big",
+            "x": 200,
+            "y": 40,
+            "a": "12",
+            "b": "plate, bas",
+            "col": "#2A0E55"
+          }
+        ]
+      },
+      {
+        "sub": "Padosiyon ko free sample — “chakh ke batana!”",
+        "hi": "पड़ोसियों को फ्री सैंपल — चख के बताना!",
+        "bg": "#EAF6EE",
+        "props": [
+          {
+            "t": "tiffin",
+            "x": 44,
+            "y": 96,
+            "s": 1.3
+          },
+          {
+            "t": "people",
+            "x": 146,
+            "y": 128,
+            "s": 1.25
+          },
+          {
+            "t": "think",
+            "x": 150,
+            "y": 22,
+            "a": "Chakh ke batana!"
+          }
+        ]
+      },
+      {
+        "sub": "Raat tak 8 log bole: “aur chahiye!”",
+        "hi": "रात तक आठ लोग बोले: और चाहिए!",
+        "bg": "#EEF3FF",
+        "props": [
+          {
+            "t": "phone",
+            "x": 30,
+            "y": 44,
+            "a": "WHATSAPP",
+            "b": "8 naye msg",
+            "c": "aaj raat",
+            "col": "#12A160"
+          },
+          {
+            "t": "chat",
+            "x": 150,
+            "y": 76,
+            "a": "Bahut tasty! Kal 2 bhejo",
+            "b": "Office mein bhi chahiye"
+          }
+        ]
+      },
+      {
+        "sub": "Hafte mein 6 log dobara aaye — asli customer.",
+        "hi": "हफ़्ते में छह लोग दोबारा आए — असली कस्टमर।",
+        "bg": "#E3F5EC",
+        "props": [
+          {
+            "t": "cal",
+            "x": 40,
+            "y": 64,
+            "a": "HAFTA 1",
+            "b": "6",
+            "c": "dobara aaye"
+          },
+          {
+            "t": "up",
+            "x": 200,
+            "y": 26
+          },
+          {
+            "t": "people",
+            "x": 160,
+            "y": 128,
+            "s": 1.2
+          }
+        ]
+      }
+    ],
+    "p1B": [
+      {
+        "sub": "Din 1: seedha 100 plate taiyaar.",
+        "hi": "पहला दिन: सीधा सौ प्लेट तैयार।",
+        "bg": "#FFF1E0",
+        "props": [
+          {
+            "t": "pile",
+            "x": 30,
+            "y": 84,
+            "s": 1.2
+          },
+          {
+            "t": "big",
+            "x": 214,
+            "y": 66,
+            "a": "100",
+            "b": "plate, din 1",
+            "col": "#2A0E55"
+          }
+        ]
+      },
+      {
+        "sub": "Swiggy pe list kiya — par koi jaanta nahi.",
+        "hi": "स्विगी पे लिस्ट किया — पर कोई जानता नहीं।",
+        "bg": "#FFF4E6",
+        "props": [
+          {
+            "t": "phone",
+            "x": 40,
+            "y": 44,
+            "a": "FOOD APP",
+            "b": "Listing live",
+            "c": "0 reviews",
+            "col": "#B5520C"
+          },
+          {
+            "t": "think",
+            "x": 170,
+            "y": 70,
+            "a": "Order kab aayenge?"
+          }
+        ]
+      },
+      {
+        "sub": "Shaam tak sirf 22 plate biki.",
+        "hi": "शाम तक सिर्फ़ बाईस प्लेट बिकी।",
+        "bg": "#F4F0FA",
+        "props": [
+          {
+            "t": "big",
+            "x": 34,
+            "y": 66,
+            "a": "22/100",
+            "b": "plate biki",
+            "col": "#D93A2B"
+          },
+          {
+            "t": "down",
+            "x": 214,
+            "y": 80
+          }
+        ]
+      },
+      {
+        "sub": "78 plate waste — ₹2,000 doob gaye.",
+        "hi": "अठहत्तर प्लेट वेस्ट — दो हज़ार रुपये डूब गए।",
+        "bg": "#FDECEA",
+        "props": [
+          {
+            "t": "bin",
+            "x": 56,
+            "y": 82,
+            "s": 1.25
+          },
+          {
+            "t": "cash",
+            "x": 200,
+            "y": 110,
+            "a": "−₹2,000",
+            "col": "#D93A2B"
+          }
+        ]
+      }
+    ],
+    "p1C": [
+      {
+        "sub": "Pehle ₹25,000 ki machine aur bade bartan.",
+        "hi": "पहले पच्चीस हज़ार की मशीन और बड़े बर्तन।",
+        "bg": "#EEF1F6",
+        "props": [
+          {
+            "t": "machine",
+            "x": 40,
+            "y": 74,
+            "s": 1.3,
+            "a": "₹25,000"
+          },
+          {
+            "t": "think",
+            "x": 184,
+            "y": 36,
+            "a": "Bada setup!"
+          }
+        ]
+      },
+      {
+        "sub": "Saari bachat ek din mein kharch.",
+        "hi": "सारी बचत एक दिन में खर्च।",
+        "bg": "#FFF4E6",
+        "props": [
+          {
+            "t": "cash",
+            "x": 36,
+            "y": 116,
+            "s": 1.15,
+            "a": "−₹25,000",
+            "col": "#D93A2B"
+          },
+          {
+            "t": "think",
+            "x": 180,
+            "y": 46,
+            "a": "Ab order aayenge!"
+          }
+        ]
+      },
+      {
+        "sub": "Pehle mahine sirf 40 order.",
+        "hi": "पहले महीने सिर्फ़ चालीस ऑर्डर।",
+        "bg": "#F4F0FA",
+        "props": [
+          {
+            "t": "cal",
+            "x": 56,
+            "y": 56,
+            "s": 1.15,
+            "a": "MAHINA 1",
+            "b": "40",
+            "c": "order"
+          },
+          {
+            "t": "down",
+            "x": 206,
+            "y": 84
+          }
+        ]
+      },
+      {
+        "sub": "Machine khaali, paisa phasa.",
+        "hi": "मशीन खाली, पैसा फँसा।",
+        "bg": "#FDECEA",
+        "props": [
+          {
+            "t": "machine",
+            "x": 30,
+            "y": 86,
+            "s": 1.15,
+            "a": "KHAALI"
+          },
+          {
+            "t": "tired",
+            "x": 214,
+            "y": 80,
+            "s": 1.25
+          }
+        ]
+      }
+    ],
+    "p3A": [
+      {
+        "bg": "#FFF4E6",
+        "sub": "Biryani ₹180, saman ₹70 — “₹110 bacha!”",
+        "hi": "बिरयानी 180 रुपये, सामान 70 — 110 बचा!",
+        "props": [
+          {
+            "t": "phone",
+            "x": 34,
+            "y": 44,
+            "a": "ORDER",
+            "b": "Biryani ₹180",
+            "c": "saman ₹70",
+            "col": "#7A1FE0"
+          },
+          {
+            "t": "think",
+            "x": 166,
+            "y": 70,
+            "a": "₹110 munafa!"
+          }
+        ]
+      },
+      {
+        "bg": "#EEF3FF",
+        "sub": "Mahine bhar 600 plate ka order.",
+        "hi": "महीने भर 600 प्लेट का ऑर्डर।",
+        "props": [
+          {
+            "t": "pile",
+            "x": 30,
+            "y": 84,
+            "s": 1.2
+          },
+          {
+            "t": "big",
+            "x": 214,
+            "y": 66,
+            "a": "600",
+            "b": "plate, 1 mahina",
+            "col": "#2A0E55"
+          }
+        ]
+      },
+      {
+        "bg": "#F4F0FA",
+        "sub": "App ka hisaab: asli bachat ₹24 plate.",
+        "hi": "ऐप का हिसाब: असली बचत 24 रुपये प्रति प्लेट।",
+        "props": [
+          {
+            "t": "bill",
+            "x": 108,
+            "y": 20,
+            "lines": [
+              {
+                "t": "Biryani",
+                "v": "₹180",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Saman",
+                "v": "−70",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Commission",
+                "v": "−45",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Packing",
+                "v": "−15",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Offer",
+                "v": "−18",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Gas",
+                "v": "−8",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Asli bachat",
+                "v": "₹24",
+                "fw": 800,
+                "col": "#D93A2B",
+                "top": "4px",
+                "bt": "1.5px"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "#FDECEA",
+        "sub": "Socha ₹66,000… mila ₹14,400.",
+        "hi": "सोचा 66000 रुपये… मिला 14400।",
+        "props": [
+          {
+            "t": "think",
+            "x": 24,
+            "y": 34,
+            "a": "Socha ₹66,000"
+          },
+          {
+            "t": "down",
+            "x": 44,
+            "y": 136
+          },
+          {
+            "t": "cash",
+            "x": 204,
+            "y": 118,
+            "a": "₹14,400",
+            "col": "#D93A2B"
+          }
+        ]
+      }
+    ],
+    "p3B": [
+      {
+        "bg": "#EEF3FF",
+        "sub": "Pehle saare kharche likhe — bachat sirf ₹24.",
+        "hi": "पहले सारे खर्चे लिखे — बचत सिर्फ़ 24।",
+        "props": [
+          {
+            "t": "bill",
+            "x": 108,
+            "y": 20,
+            "lines": [
+              {
+                "t": "Biryani",
+                "v": "₹180",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Saman",
+                "v": "−70",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Commission",
+                "v": "−45",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Packing",
+                "v": "−15",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Offer",
+                "v": "−18",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Gas",
+                "v": "−8",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Asli bachat",
+                "v": "₹24",
+                "fw": 800,
+                "col": "#B86E00",
+                "top": "4px",
+                "bt": "1.5px"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "#FFF4E6",
+        "sub": "Offer band, sasta packing → ₹47 plate.",
+        "hi": "ऑफ़र बंद, सस्ती पैकिंग — 47 रुपये प्रति प्लेट।",
+        "props": [
+          {
+            "t": "bill",
+            "x": 34,
+            "y": 20,
+            "lines": [
+              {
+                "t": "Biryani",
+                "v": "₹180",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Saman",
+                "v": "−70",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Commission",
+                "v": "−45",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Packing",
+                "v": "−10",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Offer",
+                "v": "0",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Gas",
+                "v": "−8",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Asli bachat",
+                "v": "₹47",
+                "fw": 800,
+                "col": "#12A160",
+                "top": "4px",
+                "bt": "1.5px"
+              }
+            ]
+          },
+          {
+            "t": "think",
+            "x": 192,
+            "y": 64,
+            "s": 0.95,
+            "a": "Offer band!"
+          }
+        ]
+      },
+      {
+        "bg": "#EAF6EE",
+        "sub": "Utne hi 600 plate ka order.",
+        "hi": "उतने ही 600 प्लेट का ऑर्डर।",
+        "props": [
+          {
+            "t": "pile",
+            "x": 30,
+            "y": 84,
+            "s": 1.2
+          },
+          {
+            "t": "big",
+            "x": 214,
+            "y": 66,
+            "a": "600",
+            "b": "plate, utne hi",
+            "col": "#2A0E55"
+          }
+        ]
+      },
+      {
+        "bg": "#E3F5EC",
+        "sub": "Mahine ke end ₹28,200 — pakka munafa.",
+        "hi": "महीने के एंड 28200 रुपये — पक्का मुनाफ़ा।",
+        "props": [
+          {
+            "t": "cash",
+            "x": 40,
+            "y": 108,
+            "s": 1.2,
+            "a": "₹28,200",
+            "col": "#12A160"
+          },
+          {
+            "t": "up",
+            "x": 206,
+            "y": 70
+          }
+        ]
+      }
+    ],
+    "p3C": [
+      {
+        "bg": "#FFF4E6",
+        "sub": "Price ghata ke ₹150 kiya.",
+        "hi": "प्राइस घटा के 150 रुपये किया।",
+        "props": [
+          {
+            "t": "phone",
+            "x": 40,
+            "y": 44,
+            "a": "PRICE",
+            "b": "₹180 → ₹150",
+            "c": "sasta!",
+            "col": "#B5520C"
+          },
+          {
+            "t": "think",
+            "x": 170,
+            "y": 70,
+            "a": "Zyada bikega!"
+          }
+        ]
+      },
+      {
+        "bg": "#EEF3FF",
+        "sub": "Order badhe — 750 plate.",
+        "hi": "ऑर्डर बढ़े — 750 प्लेट।",
+        "props": [
+          {
+            "t": "pile",
+            "x": 30,
+            "y": 84,
+            "s": 1.2
+          },
+          {
+            "t": "big",
+            "x": 214,
+            "y": 44,
+            "a": "750",
+            "b": "plate",
+            "col": "#2A0E55"
+          },
+          {
+            "t": "up",
+            "x": 212,
+            "y": 146,
+            "s": 0.8
+          }
+        ]
+      },
+      {
+        "bg": "#F4F0FA",
+        "sub": "Par bachat sirf ₹4 plate.",
+        "hi": "पर बचत सिर्फ़ 4 रुपये प्रति प्लेट।",
+        "props": [
+          {
+            "t": "bill",
+            "x": 108,
+            "y": 20,
+            "lines": [
+              {
+                "t": "Biryani",
+                "v": "₹150",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Saman",
+                "v": "−70",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Commission",
+                "v": "−38",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Packing",
+                "v": "−15",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Offer",
+                "v": "−15",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Gas",
+                "v": "−8",
+                "fw": 500,
+                "col": "#2A2730",
+                "top": "0px",
+                "bt": "0px"
+              },
+              {
+                "t": "Asli bachat",
+                "v": "₹4",
+                "fw": 800,
+                "col": "#D93A2B",
+                "top": "4px",
+                "bt": "1.5px"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bg": "#FDECEA",
+        "sub": "Zyada mehnat, munafa sirf ₹3,000.",
+        "hi": "ज़्यादा मेहनत, मुनाफ़ा सिर्फ़ 3000 रुपये।",
+        "props": [
+          {
+            "t": "tired",
+            "x": 50,
+            "y": 78,
+            "s": 1.3
+          },
+          {
+            "t": "cash",
+            "x": 200,
+            "y": 110,
+            "a": "₹3,000",
+            "col": "#D93A2B"
+          }
+        ]
+      }
+    ]
+  },
+  "ideas": {
+    "p1": [
+      {
+        "said": "20 plate karke padosiyon se review lete hain",
+        "maps": 0,
+        "qty": "20",
+        "qtyHi": "20",
+        "short": "20 plate + padosiyon ka review"
+      },
+      {
+        "said": "Seedha 150 plate banake Zomato pe daal dete hain",
+        "maps": 1,
+        "n": 150,
+        "short": "Seedha 150 plate, Zomato pe"
+      }
+    ],
+    "p3": [
+      {
+        "said": "₹110 toh bach raha hai, aur orders laayenge",
+        "maps": 0,
+        "short": "₹110 bach raha hai, aur orders"
+      },
+      {
+        "said": "Pehle commission, packing sab jodke daam rakhenge",
+        "maps": 1,
+        "short": "Pehle commission, packing jodke daam"
+      }
+    ]
+  }
+}

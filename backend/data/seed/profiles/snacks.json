@@ -1,0 +1,125 @@
+{
+  "name": "Samose",
+  "hi": "समोसे",
+  "region": "North India",
+  "item": "samose ki plate",
+  "itemHi": "समोसे की प्लेट",
+  "itemShort": "Plate (4)",
+  "sells": "ki bik rahi hai",
+  "sellsHi": "की बिक रही है",
+  "unit": "plate",
+  "unitHi": "प्लेट",
+  "unitPl": "plate",
+  "unitPlHi": "प्लेट",
+  "P": 120,
+  "S": 35,
+  "Pc": 100,
+  "qty": 800,
+  "sampleOf": "samose ka",
+  "sampleHi": "समोसे का",
+  "sig": "samose aur ek khaas chutney",
+  "sigHi": "समोसे और एक ख़ास चटनी",
+  "echo": "Snacks! Samose ke saath aapki kahani dekhte hain.",
+  "echoHi": "स्नैक्स! समोसे के साथ आपकी कहानी देखते हैं।",
+  "o1": [
+    [
+      "30–40 samose, padosiyon ko free sample",
+      "30–40 samose + free sample",
+      "Main thode samose banaunga, padosiyon ko chakhaunga",
+      "Hafte mein 7 log dobara aaye — pehle asli customer."
+    ],
+    [
+      "300 samose, seedha Swiggy pe list",
+      "300 samose, seedha Swiggy pe",
+      "Teen sau samose — seedha Swiggy",
+      "240 samose waste, ₹1,800 ka saman doob gaya.",
+      "Is raaste pe 240 samose bekaar gaye, ₹1,800 doob gaye.",
+      "इस रास्ते पे 240 समोसे बेकार गए, 1800 रुपये डूब गए।"
+    ],
+    [
+      "Pehle bada fryer aur bhatti",
+      "Pehle bada fryer",
+      "Pehle bada fryer le lunga",
+      "₹18,000 fryer mein phase, mahine mein sirf 60 order.",
+      "Is raaste pe ₹18,000 fryer mein phans gaye.",
+      "इस रास्ते पे 18000 रुपये फ्रायर में फँस गए।"
+    ]
+  ],
+  "fA": [
+    [
+      "Din 1: ghar ki kadhai, bas 36 samose.",
+      "पहला दिन: घर की कढ़ाई, बस 36 समोसे।"
+    ],
+    [
+      "Padosiyon ko free sample — “chakh ke batana!”",
+      "पड़ोसियों को फ्री सैंपल — चख के बताना!"
+    ],
+    [
+      "Raat tak 9 log bole: “aur chahiye!”",
+      "रात तक नौ लोग बोले: और चाहिए!"
+    ],
+    [
+      "Hafte mein 7 log dobara aaye — asli customer.",
+      "हफ़्ते में सात लोग दोबारा आए — असली कस्टमर।"
+    ]
+  ],
+  "fB": [
+    [
+      "Din 1: seedha 300 samose taiyaar.",
+      "पहला दिन: सीधा 300 समोसे तैयार।"
+    ],
+    [
+      "Swiggy pe list kiya — par koi jaanta nahi.",
+      "स्विगी पे लिस्ट किया — पर कोई जानता नहीं।"
+    ],
+    [
+      "Shaam tak sirf 60 samose bike.",
+      "शाम तक सिर्फ़ 60 समोसे बिके।"
+    ],
+    [
+      "240 samose waste — ₹1,800 doob gaye.",
+      "240 समोसे वेस्ट — 1800 रुपये डूब गए।"
+    ]
+  ],
+  "fC": [
+    [
+      "Pehle ₹18,000 ka bada fryer aur bhatti.",
+      "पहले 18000 का बड़ा फ्रायर और भट्टी।"
+    ],
+    [
+      "Saari bachat ek din mein kharch.",
+      "सारी बचत एक दिन में खर्च।"
+    ],
+    [
+      "Pehle mahine sirf 60 order.",
+      "पहले महीने सिर्फ़ 60 ऑर्डर।"
+    ],
+    [
+      "Fryer khaali, paisa phasa.",
+      "फ्रायर खाली, पैसा फँसा।"
+    ]
+  ],
+  "v": {
+    "a1": "36",
+    "a1b": "samose, bas",
+    "msgs": "9 naye msg",
+    "chat": [
+      "Chutney kamaal! Kal 10 bhejo",
+      "Shaam ki chai ke saath"
+    ],
+    "rep": "7",
+    "b1": "300",
+    "b1b": "samose, din 1",
+    "sold": "60/300",
+    "soldb": "samose bike",
+    "bw": "−₹1,800",
+    "c1": "₹18,000",
+    "c2": "60"
+  },
+  "id": "snacks",
+  "p1_unit": [
+    "samose",
+    "समोसे",
+    "bike"
+  ]
+}

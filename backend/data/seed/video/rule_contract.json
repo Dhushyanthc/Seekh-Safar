@@ -1,0 +1,94 @@
+{
+  "video_id": "ghar-se-food-business",
+  "version": 3,
+  "title": "Ghar se food business kaise shuru karein",
+  "creator": "Aman",
+  "language": "Hindi (Roman Hinglish subtitles)",
+  "note": "The ONLY source of truth for what the story may teach. Every story, line, path and report must trace back to a rule below. Subtitles are in video/cues.json.",
+  "rules": [
+    {
+      "id": "small",
+      "label": "Chhota shuru karo",
+      "clip_ms": [35000, 54000],
+      "clip_label": "0:35 – 0:54",
+      "kind": "decision",
+      "story_stop": "p1",
+      "teaches": [
+        "Do not make 100 plates on day 1.",
+        "Start with 10–15 plates a day for neighbours, society and office people.",
+        "Give free samples in week 1 and ask: will you take it again? Whoever asks again is a real customer.",
+        "Do not buy big vessels or a new machine yet; the home kitchen is enough. Spend more only when orders grow on their own."
+      ],
+      "paths": {
+        "A": { "lesson": "right", "meaning": "small quantity + free samples / reviews from neighbours" },
+        "B": { "lesson": "wrong", "belief": "zyada banao, seedha app pe daalo", "meaning": "large quantity on day 1, straight onto a delivery app" },
+        "C": { "lesson": "wrong", "belief": "pehle bada setup", "meaning": "buy big equipment before having customers" }
+      }
+    },
+    {
+      "id": "signature",
+      "label": "Ek signature dish",
+      "clip_ms": [65000, 84000],
+      "clip_label": "1:05 – 1:24",
+      "kind": "info",
+      "story_stop": "p2",
+      "teaches": [
+        "10 items on the menu means waste in 10 places.",
+        "Pick the 1–2 things you make best; people remember you by that dish.",
+        "Grow the menu later. Build the name first."
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "Asli kharcha jodo",
+      "clip_ms": [102000, 114000],
+      "clip_label": "1:42 – 1:54",
+      "kind": "decision",
+      "story_stop": "p3",
+      "teaches": [
+        "Most people count only ingredients and add a little on top.",
+        "Add packaging (dabba), gas, delivery and the app's share. What is left after all of it is the real profit.",
+        "Video example: thali ₹150, ingredients ₹60; people think ₹90 is left; after commission ₹38, dabba ₹15, offer ₹15, gas-bijli ₹8 only ₹14 is left. Set the price from this."
+      ],
+      "paths": {
+        "A": { "lesson": "wrong", "belief": "saman ke baad sab munafa", "meaning": "treat price minus ingredients as profit and push for more orders" },
+        "B": { "lesson": "right", "meaning": "add every cost first, then set the price" },
+        "C": { "lesson": "wrong", "belief": "sasta karo, zyada bikega", "meaning": "cut the price to sell more without counting costs" }
+      }
+    },
+    {
+      "id": "channel",
+      "label": "Apne customer, apna channel",
+      "clip_ms": [130000, 149000],
+      "clip_label": "2:10 – 2:29",
+      "kind": "info",
+      "story_stop": "p4",
+      "teaches": [
+        "No need to rush onto Swiggy/Zomato from day 1.",
+        "Start with society and office WhatsApp groups.",
+        "The app brings new crowds but takes a share of every order; take regulars' orders directly on WhatsApp to save commission."
+      ]
+    }
+  ],
+  "also_in_video": [
+    { "id": "fssai", "clip_label": "2:33 – 2:43", "fact": "Get basic FSSAI registration before selling food; it is online and the fee is ₹100 a year." },
+    { "id": "task", "clip_label": "2:51", "fact": "Today's task: give free samples to 10 people." }
+  ],
+  "money_model": {
+    "commission_rate": 0.25,
+    "packing_wrong_path": 15,
+    "packing_right_path": 10,
+    "offer_rate_wrong_path": 0.1,
+    "gas": 8,
+    "formulas": {
+      "A_profit_per_unit": "P - S - round(0.25*P) - 15 - round(0.1*P) - 8",
+      "B_profit_per_unit": "P - S - round(0.25*P) - 10 - 8",
+      "C_profit_per_unit": "Pc - S - round(0.25*Pc) - 15 - round(0.1*Pc) - 8",
+      "thought_month": "(P - S) * qty",
+      "A_month": "A_profit_per_unit * qty",
+      "B_month": "B_profit_per_unit * qty",
+      "C_month": "C_profit_per_unit * round(1.25*qty)"
+    },
+    "must_hold": ["0 < C < A < B", "B >= 20", "thought_month >= 2 * A_month"]
+  }
+}
