@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "headline",
+    "findings",
+    "audience",
+    "suggestion",
+    "low_data"
+  ],
+  "properties": {
+    "headline": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timestamp",
+          "text"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "audience": {
+      "type": "string"
+    },
+    "suggestion": {
+      "type": "string"
+    },
+    "low_data": {
+      "type": "boolean"
+    }
+  }
+}

@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     llm_timeout_ms: int = 4000
     mapper_timeout_ms: int = 2500
+    writer_timeout_ms: int = 45000
+    rate_limit_per_min: int = 30
 
     sarvam_api_key: str = Field(default="", repr=False)
     sarvam_stt_model: str = "saaras:v4"
