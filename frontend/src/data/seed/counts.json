@@ -1,0 +1,15 @@
+{
+  "window": "last 7 days",
+  "video_id": "ghar-se-food-business",
+  "counts": {
+    "biryani": 412,
+    "snacks": 298,
+    "mithai": 201,
+    "dosa": 87,
+    "momos": 64,
+    "rajma-chawal": 41,
+    "chole-bhature": 38
+  },
+  "rule": "tiles = top 3 by count; recompute at most once a week and only with >= 50 answers; 'Kuch aur' is always the 4th tile",
+  "note": "SAMPLE numbers"
+}

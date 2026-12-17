@@ -1,0 +1,125 @@
+{
+  "name": "Dosa",
+  "hi": "डोसा",
+  "region": "South India",
+  "item": "masala dosa",
+  "itemHi": "मसाला डोसा",
+  "itemShort": "Dosa",
+  "sells": "ka bik raha hai",
+  "sellsHi": "का बिक रहा है",
+  "unit": "plate",
+  "unitHi": "प्लेट",
+  "unitPl": "plate",
+  "unitPlHi": "प्लेट",
+  "P": 140,
+  "S": 45,
+  "Pc": 120,
+  "qty": 700,
+  "sampleOf": "dosa ka",
+  "sampleHi": "डोसे का",
+  "sig": "masala dosa aur ek khaas chutney",
+  "sigHi": "मसाला डोसा और एक ख़ास चटनी",
+  "echo": "Dosa, badhiya! Aapke dosa ki kahani taiyaar hai.",
+  "echoHi": "डोसा, बढ़िया! आपके डोसे की कहानी तैयार है।",
+  "o1": [
+    [
+      "15–20 dosa, padosiyon ko free sample",
+      "15–20 dosa + free sample",
+      "Main thode dosa banaunga, padosiyon ko khilaunga",
+      "Hafte mein 6 log dobara aaye — pehle asli customer."
+    ],
+    [
+      "150 dosa ka batter, seedha Swiggy pe list",
+      "150 dosa, seedha Swiggy pe",
+      "Dedh sau dosa — seedha Swiggy",
+      "120 dosa ka batter waste, ₹2,400 doob gaye.",
+      "Is raaste pe 120 dosa ka batter bekaar gaya, ₹2,400 doob gaye.",
+      "इस रास्ते पे 120 डोसे का बैटर बेकार गया, 2400 रुपये डूब गए।"
+    ],
+    [
+      "Pehle commercial tawa aur grinder",
+      "Pehle commercial tawa",
+      "Pehle bada tawa aur grinder lunga",
+      "₹22,000 tawa-grinder mein phase, mahine mein sirf 45 order.",
+      "Is raaste pe ₹22,000 tawa aur grinder mein phans gaye.",
+      "इस रास्ते पे 22000 रुपये तवे और ग्राइंडर में फँस गए।"
+    ]
+  ],
+  "fA": [
+    [
+      "Din 1: ghar ka tawa, bas 18 dosa.",
+      "पहला दिन: घर का तवा, बस 18 डोसे।"
+    ],
+    [
+      "Padosiyon ko free sample — “khaa ke batana!”",
+      "पड़ोसियों को फ्री सैंपल — खा के बताना!"
+    ],
+    [
+      "Raat tak 8 log bole: “aur chahiye!”",
+      "रात तक आठ लोग बोले: और चाहिए!"
+    ],
+    [
+      "Hafte mein 6 log dobara aaye — asli customer.",
+      "हफ़्ते में छह लोग दोबारा आए — असली कस्टमर।"
+    ]
+  ],
+  "fB": [
+    [
+      "Din 1: seedha 150 dosa ka batter taiyaar.",
+      "पहला दिन: सीधा 150 डोसे का बैटर तैयार।"
+    ],
+    [
+      "Swiggy pe list kiya — par koi jaanta nahi.",
+      "स्विगी पे लिस्ट किया — पर कोई जानता नहीं।"
+    ],
+    [
+      "Shaam tak sirf 30 dosa bike.",
+      "शाम तक सिर्फ़ 30 डोसे बिके।"
+    ],
+    [
+      "120 dosa ka batter waste — ₹2,400 doob gaye.",
+      "120 डोसे का बैटर वेस्ट — 2400 रुपये डूब गए।"
+    ]
+  ],
+  "fC": [
+    [
+      "Pehle ₹22,000 ka commercial tawa aur grinder.",
+      "पहले 22000 का कमर्शियल तवा और ग्राइंडर।"
+    ],
+    [
+      "Saari bachat ek din mein kharch.",
+      "सारी बचत एक दिन में खर्च।"
+    ],
+    [
+      "Pehle mahine sirf 45 order.",
+      "पहले महीने सिर्फ़ 45 ऑर्डर।"
+    ],
+    [
+      "Tawa thanda, paisa phasa.",
+      "तवा ठंडा, पैसा फँसा।"
+    ]
+  ],
+  "v": {
+    "a1": "18",
+    "a1b": "dosa, bas",
+    "msgs": "8 naye msg",
+    "chat": [
+      "Chutney ekdum Chennai jaisi!",
+      "Sunday ko 6 dosa bhejna"
+    ],
+    "rep": "6",
+    "b1": "150",
+    "b1b": "dosa, din 1",
+    "sold": "30/150",
+    "soldb": "dosa bike",
+    "bw": "−₹2,400",
+    "c1": "₹22,000",
+    "c2": "45"
+  },
+  "id": "dosa",
+  "p1_unit": [
+    "dosa",
+    "डोसे",
+    "bike"
+  ]
+}

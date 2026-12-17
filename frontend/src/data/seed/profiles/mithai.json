@@ -1,0 +1,125 @@
+{
+  "name": "Mithai",
+  "hi": "मिठाई",
+  "region": "North India",
+  "item": "mithai ka dabba",
+  "itemHi": "मिठाई का डब्बा",
+  "itemShort": "Dabba",
+  "sells": "ka bik raha hai",
+  "sellsHi": "का बिक रहा है",
+  "unit": "dabba",
+  "unitHi": "डब्बा",
+  "unitPl": "dabbe",
+  "unitPlHi": "डब्बे",
+  "P": 300,
+  "S": 140,
+  "Pc": 270,
+  "qty": 300,
+  "sampleOf": "mithai ka",
+  "sampleHi": "मिठाई का",
+  "sig": "2–3 khaas mithaiyan",
+  "sigHi": "दो-तीन ख़ास मिठाइयाँ",
+  "echo": "Mithai, kya baat! Chaliye, aapki mithai ki kahani dekhte hain.",
+  "echoHi": "मिठाई, क्या बात! चलिए, आपकी मिठाई की कहानी देखते हैं।",
+  "o1": [
+    [
+      "4–5 dabbe, padosiyon ko free sample",
+      "4–5 dabbe + free sample",
+      "Main thodi mithai banaunga, padosiyon ko chakhaunga",
+      "Hafte mein 5 ghar dobara aaye — pehle asli customer."
+    ],
+    [
+      "50 dabbe, seedha Swiggy pe list",
+      "50 dabbe, seedha Swiggy pe",
+      "Pachaas dabbe — seedha Swiggy",
+      "38 dabbe kharab, ₹5,000 ka saman doob gaya.",
+      "Is raaste pe 38 dabbe kharab hue, ₹5,000 doob gaye.",
+      "इस रास्ते पे 38 डब्बे खराब हुए, 5000 रुपये डूब गए।"
+    ],
+    [
+      "Pehle badi bhatti aur saanche",
+      "Pehle badi bhatti",
+      "Pehle badi bhatti lagwaunga",
+      "₹30,000 bhatti mein phase, mahine mein sirf 25 order.",
+      "Is raaste pe ₹30,000 bhatti mein phans gaye.",
+      "इस रास्ते पे 30000 रुपये भट्टी में फँस गए।"
+    ]
+  ],
+  "fA": [
+    [
+      "Din 1: ghar ki rasoi, bas 5 dabbe.",
+      "पहला दिन: घर की रसोई, बस पाँच डब्बे।"
+    ],
+    [
+      "Padosiyon ko free sample — “chakh ke batana!”",
+      "पड़ोसियों को फ्री सैंपल — चख के बताना!"
+    ],
+    [
+      "Raat tak 7 log bole: “aur chahiye!”",
+      "रात तक सात लोग बोले: और चाहिए!"
+    ],
+    [
+      "Hafte mein 5 ghar dobara aaye — asli customer.",
+      "हफ़्ते में पाँच घर दोबारा आए — असली कस्टमर।"
+    ]
+  ],
+  "fB": [
+    [
+      "Din 1: seedha 50 dabbe taiyaar.",
+      "पहला दिन: सीधा 50 डब्बे तैयार।"
+    ],
+    [
+      "Swiggy pe list kiya — par koi jaanta nahi.",
+      "स्विगी पे लिस्ट किया — पर कोई जानता नहीं।"
+    ],
+    [
+      "Shaam tak sirf 12 dabbe bike.",
+      "शाम तक सिर्फ़ 12 डब्बे बिके।"
+    ],
+    [
+      "38 dabbe kharab — ₹5,000 doob gaye.",
+      "38 डब्बे खराब — 5000 रुपये डूब गए।"
+    ]
+  ],
+  "fC": [
+    [
+      "Pehle ₹30,000 ki badi bhatti aur saanche.",
+      "पहले 30000 की बड़ी भट्टी और साँचे।"
+    ],
+    [
+      "Saari bachat ek din mein kharch.",
+      "सारी बचत एक दिन में खर्च।"
+    ],
+    [
+      "Pehle mahine sirf 25 order.",
+      "पहले महीने सिर्फ़ 25 ऑर्डर।"
+    ],
+    [
+      "Bhatti khaali, paisa phasa.",
+      "भट्टी खाली, पैसा फँसा।"
+    ]
+  ],
+  "v": {
+    "a1": "5",
+    "a1b": "dabbe, bas",
+    "msgs": "7 naye msg",
+    "chat": [
+      "Ladoo ekdum ghar jaise!",
+      "Tyohaar pe 10 dabbe chahiye"
+    ],
+    "rep": "5",
+    "b1": "50",
+    "b1b": "dabbe, din 1",
+    "sold": "12/50",
+    "soldb": "dabbe bike",
+    "bw": "−₹5,000",
+    "c1": "₹30,000",
+    "c2": "25"
+  },
+  "id": "mithai",
+  "p1_unit": [
+    "dabbe",
+    "डब्बे",
+    "bike"
+  ]
+}

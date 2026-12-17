@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>After-video coach prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7A1FE0}a:hover{color:#5B12B0}
+button{font-family:inherit;cursor:pointer}button:focus-visible{outline:3px solid #B57BF5;outline-offset:2px}
+.pop{animation:pop .35s cubic-bezier(.2,.9,.25,1.2) both}@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.rise{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-origin:bottom center}@keyframes bob{50%{transform:translateY(-2px)}}
+.enter{animation:enter .9s cubic-bezier(.2,.9,.25,1.12) both}@keyframes enter{from{opacity:0;transform:translateX(-56px) rotate(-4deg)}}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 3.6s ease-in-out infinite}@keyframes breath{50%{transform:scale(1.012,1.025)}}
+.headIdle{transform-box:view-box;transform-origin:60px 100px;animation:tilt 5.5s ease-in-out infinite}@keyframes tilt{30%{transform:rotate(-2.2deg)}70%{transform:rotate(1.6deg)}}
+.headTalk{transform-box:view-box;transform-origin:60px 100px;animation:nod .8s ease-in-out infinite}@keyframes nod{50%{transform:rotate(1.8deg) translateY(1px)}}
+.lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:blink 4.4s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .34s ease-in-out infinite alternate}@keyframes flap{0%{transform:scaleY(.2)}55%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.waving{transform-box:view-box;transform-origin:94px 145px;animation:wave .5s ease-in-out .5s 6 alternate}@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.halo{transform-box:fill-box;transform-origin:center}@keyframes haloP{50%{transform:scale(1.09);opacity:.65}}
+.steam{animation:steam 2s ease-in-out infinite}@keyframes steam{50%{opacity:.35;transform:translateY(-3px)}}
+.eq span{display:block;width:3px;height:4px;border-radius:2px;background:#7A1FE0;animation:eq .8s ease-in-out infinite}.eq span:nth-child(2){animation-delay:.15s}.eq span:nth-child(3){animation-delay:.3s}.eq span:nth-child(4){animation-delay:.45s}@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+.micPulse{animation:micP 1.2s ease-out infinite}@keyframes micP{0%{box-shadow:0 0 0 0 rgba(122,31,224,.45)}100%{box-shadow:0 0 0 14px rgba(122,31,224,0)}}
+.pulse{animation:pulse 1.4s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.expand{animation:expand .55s cubic-bezier(.2,.8,.2,1) both}@keyframes expand{from{clip-path:inset(58% 9% 6% 9% round 24px);opacity:.5}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes kbA{from{transform:scale(1)}to{transform:scale(1.07)}}@keyframes kbB{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes pinA{from{opacity:0;transform:translateY(14px) scale(.9)}}@keyframes pinB{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes subA{from{opacity:0;transform:translateY(8px)}}@keyframes subB{from{opacity:0;transform:translateY(8px)}}
+.stamp{animation:stamp .5s cubic-bezier(.2,.9,.25,1.3) both}@keyframes stamp{from{opacity:0;transform:scale(1.8) rotate(-16deg)}to{transform:rotate(-8deg)}}
+.glow{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(122,31,224,.12)}}
+.seg{transform-origin:left;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.live{animation:live 1.4s ease-in-out infinite}@keyframes live{50%{opacity:.35}}
+.headShake{transform-box:view-box;transform-origin:60px 100px;animation:shake .45s ease-in-out 3}@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.nudge{transform-box:view-box;transform-origin:94px 145px;animation:nudge 1.1s ease-in-out .6s infinite}@keyframes nudge{50%{transform:rotate(-9deg)}}
+.thumbPop{transform-box:view-box;transform-origin:95px 132px;animation:thumbPop .55s cubic-bezier(.2,.9,.25,1.5) both}@keyframes thumbPop{from{transform:rotate(38deg) scale(.7);opacity:0}}
+.explain{transform-box:view-box;transform-origin:94px 145px;animation:explain 1.5s ease-in-out .6s infinite}@keyframes explain{50%{transform:rotate(-12deg)}}
+.roll{transform-box:view-box;transform-origin:94px 145px;animation:roll .9s linear .5s infinite}@keyframes roll{to{transform:rotate(-360deg)}}
+.facepalm{transform-box:view-box;transform-origin:95px 130px;animation:thumbPop .4s ease-out both}
+.grow{animation:grow2 .5s cubic-bezier(.2,.8,.2,1) both}@keyframes grow2{from{opacity:0;transform:translateY(-10px)}}
+.rewindOut{overflow:hidden;animation:rewindOut 1.2s cubic-bezier(.6,0,.4,1) forwards}@keyframes rewindOut{0%{max-height:420px;opacity:1;transform:none}25%{transform:translateY(4px)}100%{max-height:0;opacity:0;transform:translateY(-60px) scale(.6) rotate(-3deg)}}
+.spin{animation:roll .8s linear infinite}
+.road{scrollbar-width:none}.road::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1060px; height: 1000px; box-sizing: border-box; padding: 32px; background: #F4F2F8; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: #141217; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">After-video coach · prototype</h1>
+<p style="margin: 0; font-size: 13px; color: #5D5A66">Video: “Ghar se food business kaise shuru karein” · Aman · 3 min · sab numbers udaharan hain</p>
+</div>
+<div style="display: flex; gap: 10px; align-items: center">
+<button type="button" onClick="{{ playU1 }}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #7A1FE0; color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>User 1 · Biryani, samajh gaya</button>
+<button type="button" onClick="{{ playU2 }}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #7A1FE0; background: #fff; color: #5B12B0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>User 2 · Dosa bolkar, ek jagah atka</button>
+<button type="button" onClick="{{ restart }}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #D9D5E2; background: transparent; color: #3B3842; font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0">Restart</button>
+</div>
+</div>
+
+<div style="display: flex; gap: 32px; align-items: flex-start">
+
+<div style="width: 390px; height: 844px; flex-shrink: 0; box-sizing: border-box; padding: 8px; border-radius: 48px; background: #111014; box-shadow: 0 24px 60px rgba(40,10,80,.22)">
+<div style="position: relative; width: 374px; height: 828px; border-radius: 40px; overflow: hidden; background: #fff; display: flex; flex-direction: column">
+
+<div style="position: relative; height: {{ vidH }}; flex-shrink: 0; overflow: hidden; background: #16100c; display: flex; align-items: center; justify-content: center; transition: height .4s cubic-bezier(.2,.8,.2,1)">
+<sc-if value="{{ on.vidBig }}" hint-placeholder-val="{{ true }}"><svg width="140" height="102" viewBox="0 0 150 110" aria-hidden="true"><path d="M58 30c-6-8 6-12 0-20M75 28c-6-8 6-12 0-20M92 30c-6-8 6-12 0-20" fill="none" stroke="#6b5646" stroke-width="3" stroke-linecap="round"></path><path d="M22 52h106c0 26-24 44-53 44S22 78 22 52z" fill="#3a2a1f"></path><path d="M14 52h122" stroke="#8c6b52" stroke-width="5" stroke-linecap="round"></path><path d="M22 60h-12M128 60h12" stroke="#8c6b52" stroke-width="6" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ on.vidMini }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleFull }}" aria-label="Video wapas bada karo" style="position: absolute; inset: 0 0 6px 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: none; background: transparent; color: #fff; text-align: left"><span style="width: 40px; height: 40px; border-radius: 10px; background: #2A1E16; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="24" height="18" viewBox="0 0 150 110" aria-hidden="true"><path d="M22 52h106c0 26-24 44-53 44S22 78 22 52z" fill="#8c6b52"></path><path d="M14 52h122" stroke="#B9967A" stroke-width="8" stroke-linecap="round"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ghar Se Food Business Kaise Shuru Karein?</span><span style="font-size: 11.5px; color: #CDBFDD">Video pura hua · bada karne ke liye dabao</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button></sc-if>
+<sc-if value="{{ on.vidPlay }}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; top: 12px; left: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; font-weight: 700">{{ vtime }} / 3:00</span>
+<button type="button" onClick="{{ skipVideo }}" style="position: absolute; top: 8px; right: 10px; height: 44px; padding: 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,.92); color: #141217; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9-7zM14 5v14l9-7z" fill="currentColor"></path></svg>Skip</button>
+</sc-if>
+<sc-if value="{{ on.clip }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(10,6,4,.3)"></div>
+<span style="position: absolute; top: 12px; left: 14px; padding: 5px 10px; border-radius: 999px; background: #7A1FE0; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px"><span class="live" style="width: 7px; height: 7px; border-radius: 50%; background: #fff"></span>Video · {{ clipLabel }}</span>
+<button type="button" onClick="{{ stopClip }}" style="position: absolute; top: 8px; right: 10px; height: 44px; padding: 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,.92); color: #141217; font-size: 13px; font-weight: 700">Clip roko</button>
+</sc-if>
+<sc-if value="{{ on.vidEnd }}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; top: 12px; left: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font-size: 12px; font-weight: 700">Video pura hua</span>
+</sc-if>
+<sc-if value="{{ on.sub }}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 20px; right: 20px; bottom: 26px; margin: 0; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.35; color: #fff; text-shadow: 0 1px 3px #000">{{ sub }}</p>
+</sc-if>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 6px; height: 3px; border-radius: 4px; background: rgba(255,255,255,.3)"><div style="width: {{ vprog }}; height: 3px; border-radius: 4px; background: #fff"></div></div>
+</div>
+
+<sc-if value="{{ on.browse }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; align-items: center; padding: 16px 16px 14px">
+<div style="width: 52px; height: 52px; border-radius: 12px; background: #F2E8FD; color: #7A1FE0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1 4 3 4v9"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<p style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25">Ghar Se Food Business Kaise Shuru Karein?</p>
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 14px; color: #5D5A66">Aman · Business Shuru Karo</span><span style="padding: 4px 12px; border-radius: 999px; background: #F2E8FD; color: #6A16D0; font-size: 13px; font-weight: 700">Follow</span></div>
+</div>
+</div>
+<div style="height: 1px; background: #ECEAF1; margin: 0 16px"></div>
+<p style="margin: 16px 16px 10px; font-size: 19px; font-weight: 800">Up next</p>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 0 16px">
+<sc-for list="{{ upnext }}" as="u" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 64px; height: 76px; border-radius: 12px; background: {{ u.bg }}; color: #5B12B0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5s1 4 3 4v9"></path></svg></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3">{{ u.title }}</p><p style="margin: 0; font-size: 13px; color: #5D5A66">{{ u.len }}</p></div>
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #F2E8FD; color: #6A16D0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg></span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ on.savedPill }}" hint-placeholder-val="{{ false }}">
+<p class="rise" style="margin: 18px 16px 0; padding: 12px 14px; border-radius: 14px; background: #F2E8FD; color: #4A0F94; font-size: 14px; font-weight: 600">Aapka safar card “Mera Seekhna” mein save hai.</p>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ on.coach }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-bottom: 1px solid #EEE8F6; flex-shrink: 0">
+<button type="button" onClick="{{ replayVideo }}" aria-label="Video dobara dekho" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: #3B3842; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<p style="margin: 0; font-size: 14px; font-weight: 800">Aapka safar</p>
+<div style="display: flex; gap: 4px">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><span style="width: {{ d.w }}; height: 5px; border-radius: 5px; background: {{ d.c }}; transition: all .3s"></span></sc-for>
+</div>
+</div>
+<button type="button" onClick="{{ toggleFull }}" aria-label="{{ fullLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: #5B12B0; display: flex; align-items: center; justify-content: center"><sc-if value="{{ on.fullOff }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></sc-if><sc-if value="{{ on.fullOn }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg></sc-if></button>
+<button type="button" onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: #5B12B0; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ on.soundOn }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"></path><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg></sc-if>
+<sc-if value="{{ on.soundOff }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"></path><path d="M17 9l5 6M22 9l-5 6"></path></svg></sc-if>
+</button>
+<button type="button" onClick="{{ close }}" aria-label="Band karo" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: #3B3842; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div style="display: flex; gap: 10px; padding: 10px 12px 12px 2px; background: linear-gradient(180deg, #F7F2FE, #F1E8FD); border-bottom: 1px solid #ECE4F7; flex-shrink: 0; position: relative">
+<button type="button" onClick="{{ replay }}" aria-label="Aman ko dobara suno" class="enter" style="position: relative; width: 136px; height: 178px; flex-shrink: 0; align-self: flex-end; padding: 0; border: none; background: transparent">
+<svg class="bob" width="136" height="176" viewBox="6 0 120 155" role="img" aria-label="Aman, video ke host" style="display: block; overflow: visible">
+<defs><clipPath id="armClip"><rect x="-40" y="-40" width="220" height="196"></rect></clipPath><radialGradient id="amanHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D2AEFF" stop-opacity=".95"></stop><stop offset="100%" stop-color="#D2AEFF" stop-opacity="0"></stop></radialGradient></defs>
+<circle class="halo" cx="60" cy="64" r="58" fill="url(#amanHalo)" style="animation: {{ av.halo }}"></circle>
+<ellipse cx="60" cy="152" rx="48" ry="4" fill="#DCCBF5"></ellipse>
+<g class="breath">
+<path d="M8 155 C10 121 29 106 60 106 C91 106 110 121 112 155 Z" fill="#4C6E9E"></path>
+<path d="M30 124 C32 138 34 148 34 155 M90 124 C88 138 86 148 86 155" fill="none" stroke="#3B5A85" stroke-width="2" stroke-linecap="round"></path>
+<path d="M49 106 L60 124 L71 106 Z" fill="#EDE7DD"></path>
+<path d="M45 106 L60 127 L75 106" fill="none" stroke="#3B5A85" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M60 127 V155" stroke="#3B5A85" stroke-width="2"></path>
+<circle cx="60" cy="136" r="1.6" fill="#EDE7DD"></circle><circle cx="60" cy="147" r="1.6" fill="#EDE7DD"></circle>
+<rect x="51" y="86" width="18" height="24" rx="7" fill="#B57650"></rect>
+</g>
+<g class="{{ av.headCls }}">
+<ellipse cx="34" cy="60" rx="5" ry="8" fill="#B97A50"></ellipse><ellipse cx="86" cy="60" rx="5" ry="8" fill="#B97A50"></ellipse>
+<ellipse cx="60" cy="58" rx="26" ry="30" fill="#C8875A"></ellipse>
+<path d="M34 56 C31 29 45 20 60 20 C77 20 90 30 86 56 C83 43 75 37 60 37 C46 37 37 43 34 56 Z" fill="#1F1611"></path>
+<path d="M43 28 C50 16 68 15 77 25 C67 22 56 23 43 28 Z" fill="#1F1611"></path>
+<path d="M35 63 C36 82 47 92 60 92 C73 92 84 82 85 63 C80 73 72 76 60 76 C48 76 40 73 35 63 Z" fill="#2B1E16"></path>
+<path d="M49 70 C53 67 57 68 60 69.5 C63 68 67 67 71 70 C66 71.5 63 71.5 60 70.5 C57 71.5 54 71.5 49 70 Z" fill="#2B1E16"></path>
+<ellipse cx="44" cy="66" rx="4" ry="2.4" fill="#D9776A" opacity=".25"></ellipse><ellipse cx="76" cy="66" rx="4" ry="2.4" fill="#D9776A" opacity=".25"></ellipse>
+<g style="display: {{ av.eyesOpen }}"><ellipse cx="49" cy="58" rx="2.7" ry="3.1" fill="#1F1611"></ellipse><ellipse cx="71" cy="58" rx="2.7" ry="3.1" fill="#1F1611"></ellipse><circle cx="50" cy="57" r=".9" fill="#fff"></circle><circle cx="72" cy="57" r=".9" fill="#fff"></circle><ellipse class="lid" cx="49" cy="57.8" rx="3.8" ry="4.2" fill="#C8875A"></ellipse><ellipse class="lid" cx="71" cy="57.8" rx="3.8" ry="4.2" fill="#C8875A"></ellipse></g>
+<g style="display: {{ av.eyesHappy }}"><path d="M45.5 59 q3.5 -4 7 0 M67.5 59 q3.5 -4 7 0" fill="none" stroke="#1F1611" stroke-width="2.2" stroke-linecap="round"></path></g>
+<g style="display: {{ av.browCalm }}"><path d="M44 50 q5 -3 10 0 M66 50 q5 -3 10 0" fill="none" stroke="#1F1611" stroke-width="2.4" stroke-linecap="round"></path></g>
+<g style="display: {{ av.browUp }}"><path d="M44 48 q5 -4 10 -1 M66 47 q5 -1 10 1" fill="none" stroke="#1F1611" stroke-width="2.4" stroke-linecap="round"></path></g>
+<g style="display: {{ av.browWorried }}"><path d="M44 50 q5 -1 10 -4 M66 46 q5 3 10 4" fill="none" stroke="#1F1611" stroke-width="2.4" stroke-linecap="round"></path></g>
+<g style="display: {{ av.mTalk }}"><ellipse cx="60" cy="79" rx="5.5" ry="3.6" fill="#6E2A1C"></ellipse><path d="M55.5 78 h9" stroke="#F3E6DC" stroke-width="1.6" stroke-linecap="round"></path></g>
+<g style="display: {{ av.mHappy }}"><path d="M51 76 q9 10 18 0 Z" fill="#6E2A1C"></path><path d="M52.5 77 h15" stroke="#F3E6DC" stroke-width="2" stroke-linecap="round"></path></g>
+<g style="display: {{ av.mWorried }}"><path d="M53 81 q7 -6 14 0" fill="none" stroke="#F3E6DC" stroke-width="2.4" stroke-linecap="round"></path></g>
+<g style="display: {{ av.mThink }}"><path d="M55 79 q5 -2 10 1" fill="none" stroke="#F3E6DC" stroke-width="2.4" stroke-linecap="round"></path></g>
+<g style="display: {{ av.mFlap }}"><ellipse class="flap" cx="60" cy="79.5" rx="5.8" ry="4.4" fill="#6E2A1C"></ellipse></g>
+</g>
+<g>
+<rect x="19.5" y="117" width="13" height="40" rx="6.5" fill="#3A5885" stroke="#263D63" stroke-width="1.3"></rect><path d="M18.5 121 a8 8 0 0 1 15 0" fill="none" stroke="#263D63" stroke-width="1.3" stroke-linecap="round"></path>
+</g>
+<g clip-path="url(#armClip)"><g style="filter: drop-shadow(0 1.6px 1.4px rgba(20,30,64,.38))">
+<g style="transform: rotate({{ av.sa }}deg); transform-box: view-box; transform-origin: 94px 117px; transition: transform .6s cubic-bezier(.3,.9,.35,1.12)">
+<rect x="87.5" y="114" width="13" height="33" rx="6.5" fill="#3A5885" stroke="#263D63" stroke-width="1.3"></rect>
+<path d="M89.5 124 V141" stroke="#5A7BAA" stroke-width="1.6" stroke-linecap="round" opacity=".8"></path>
+<g style="transform: rotate({{ av.ea }}deg); transform-box: view-box; transform-origin: 94px 145px; transition: transform .6s cubic-bezier(.3,.9,.35,1.12)">
+<g class="{{ av.armFx }}">
+<rect x="88.5" y="140" width="11" height="26" rx="5.5" fill="#3A5885" stroke="#263D63" stroke-width="1.3"></rect>
+<rect x="88" y="161" width="12" height="5.5" rx="2.5" fill="#EDE7DD" stroke="#263D63" stroke-width="1"></rect>
+<rect x="91" y="165.5" width="6" height="4" fill="#B57650"></rect>
+<g style="display: {{ av.h_fist }}"><circle cx="94" cy="173" r="6.6" fill="#C8875A"></circle><path d="M90 175.5 q4 2 8 0" fill="none" stroke="#A86A45" stroke-width="1.2" stroke-linecap="round"></path></g>
+<g style="display: {{ av.h_point }}"><circle cx="94" cy="171.5" r="6" fill="#C8875A"></circle><path d="M95 173 V182.5" stroke="#C8875A" stroke-width="4.6" stroke-linecap="round"></path><path d="M89.5 172 q-2 4 1 6" fill="none" stroke="#A86A45" stroke-width="1.2" stroke-linecap="round"></path></g>
+<g style="display: {{ av.h_thumb }}"><rect x="87.5" y="166" width="13" height="12" rx="5" fill="#C8875A"></rect><path d="M90 170 h8 M90 173.5 h8" stroke="#A86A45" stroke-width="1.1" stroke-linecap="round"></path><path d="M99.5 172 V184" stroke="#C8875A" stroke-width="5.2" stroke-linecap="round"></path></g>
+<g style="display: {{ av.h_palm }}"><ellipse cx="94" cy="172" rx="6.6" ry="7.4" fill="#C8875A"></ellipse><path d="M89.8 176 v8 M93 177 v9 M96.2 177 v8.5 M99 175.5 v6.5" stroke="#C8875A" stroke-width="2.9" stroke-linecap="round"></path><path d="M87.6 170 l-4.5 4" stroke="#C8875A" stroke-width="3" stroke-linecap="round"></path></g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
+<span style="position: absolute; left: 2px; bottom: 4px; padding: 3px 8px; border-radius: 999px; background: #fff; border: 1px solid #E2D4F6; color: #5B12B0; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"></path></svg>Suno</span>
+</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-top: 2px">
+<sc-if value="{{ on.bubA }}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="padding: 10px 12px; border-radius: 4px 16px 16px 16px; background: #fff; border: 1px solid #E7DDF6; box-shadow: 0 2px 10px rgba(74,15,148,.06)"><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 800; color: #6A16D0">{{ bubTag }}</p><sc-if value="{{ on.speaking }}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true" style="display: flex; align-items: center; gap: 2px; height: 14px"><span></span><span></span><span></span><span></span></span></sc-if></div><p style="margin: 2px 0 0; font-size: 14.5px; line-height: 1.42; color: #1F1B27">{{ bubble }}</p></div>
+</sc-if>
+<sc-if value="{{ on.bubB }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="padding: 10px 12px; border-radius: 4px 16px 16px 16px; background: #fff; border: 1px solid #E7DDF6; box-shadow: 0 2px 10px rgba(74,15,148,.06)"><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 800; color: #6A16D0">{{ bubTag }}</p><sc-if value="{{ on.speaking }}" hint-placeholder-val="{{ false }}"><span class="eq" aria-hidden="true" style="display: flex; align-items: center; gap: 2px; height: 14px"><span></span><span></span><span></span><span></span></span></sc-if></div><p style="margin: 2px 0 0; font-size: 14.5px; line-height: 1.42; color: #1F1B27">{{ bubble }}</p></div>
+</sc-if>
+<sc-if value="{{ on.dish }}" hint-placeholder-val="{{ true }}">
+<div class="rise" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ dishTiles }}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{ d.pick }}" style="min-height: 48px; padding: 6px 10px; border-radius: 14px; border: 1.5px solid #CDB2F4; background: #fff; color: #2A0E55; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; text-align: left"><span style="width: 30px; height: 30px; border-radius: 9px; background: #FFF4E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><sc-if value="{{ d.pot }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5520C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11v3a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3" fill="#F6D7AE"></path><path d="M9 7.5c0-1.2 1.2-1.6 1.2-3M14 7.5c0-1.2 1.2-1.6 1.2-3"></path></svg></sc-if><sc-if value="{{ d.samosa }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B86E00" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L21 19H3z" fill="#F6E1B5"></path><path d="M8 15h8" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ d.ladoo }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#B86E00" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="15" r="4" fill="#F9C96A"></circle><circle cx="16" cy="15" r="4" fill="#F9C96A"></circle><circle cx="12" cy="8.5" r="4" fill="#FBD98C"></circle></svg></sc-if></span>{{ d.label }}</button>
+</sc-for>
+<button type="button" onClick="{{ openMic }}" style="min-height: 48px; padding: 6px 10px; border-radius: 14px; border: 1.5px dashed #B57BF5; background: #FBF7FF; color: #5B12B0; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Kuch aur</button>
+</div>
+</sc-if>
+<sc-if value="{{ on.opts }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{ o.pick }}" aria-disabled="{{ o.dis }}" style="min-height: 44px; padding: 7px 10px; border-radius: 14px; border: 1.5px solid {{ o.bd }}; background: #fff; color: #2A0E55; text-align: left; font-size: 13px; font-weight: 700; line-height: 1.3; display: flex; align-items: center; gap: 8px; opacity: {{ o.op }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{ o.kBg }}; color: {{ o.kFg }}; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{ o.key }}</span><span style="text-decoration: {{ o.td }}">{{ o.label }}</span></button>
+</sc-for>
+<button type="button" onClick="{{ openMic }}" style="min-height: 44px; padding: 6px 12px; border-radius: 14px; border: 1.5px dashed #B57BF5; background: #FBF7FF; color: #5B12B0; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Kuch aur? Apna idea bolo</button>
+</div>
+</sc-if>
+<sc-if value="{{ on.listen }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="padding: 10px; border-radius: 16px; background: #fff; border: 1.5px solid #CDB2F4; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span class="micPulse" style="width: 40px; height: 40px; border-radius: 50%; background: #7A1FE0; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>
+<sc-if value="{{ on.micListening }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; font-weight: 700; color: #2A0E55">Sun raha hoon…</span><span class="eq" aria-hidden="true" style="display: flex; align-items: center; gap: 2px; height: 14px"><span></span><span></span><span></span><span></span></span></sc-if>
+<sc-if value="{{ on.micPick }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 1.35; color: #4A4656">Demo: canvas pe mic band hai. Aap kya bolte?</span></sc-if>
+</div>
+<sc-if value="{{ on.micPick }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ micPhrases }}" as="h" hint-placeholder-count="3">
+<button type="button" onClick="{{ h.pick }}" style="min-height: 44px; padding: 6px 10px; border-radius: 12px; border: 1.5px solid #E2D4F6; background: #FBF7FF; color: #2A0E55; text-align: left; font-size: 12.5px; font-weight: 600; font-style: italic; line-height: 1.3">{{ h.t }}</button>
+</sc-for>
+<button type="button" onClick="{{ closeMic }}" style="min-height: 44px; border: none; background: transparent; color: #5D5A66; font-size: 12.5px; font-weight: 700; text-decoration: underline">Wapas options pe</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ on.heard }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="align-self: flex-end; max-width: 94%; padding: 9px 12px; border-radius: 16px 4px 16px 16px; background: #7A1FE0; color: #fff"><p style="margin: 0; font-size: 11px; font-weight: 700; opacity: .8">Aapne kaha</p><p style="margin: 2px 0 0; font-size: 14px; font-weight: 700; line-height: 1.35">{{ heardText }}</p></div>
+<p class="rise" style="margin: 0; align-self: flex-end; padding: 5px 10px; border-radius: 999px; background: #E3F5EC; color: #0B5C38; font-size: 12px; font-weight: 700">{{ heardWhat }}</p>
+</sc-if>
+<sc-if value="{{ on.filmBtn }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ openCurFilm }}" class="rise" style="min-height: 44px; padding: 8px 12px; border-radius: 14px; border: none; background: #7A1FE0; color: #fff; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>Raaste ka video dekho</button>
+</sc-if>
+<sc-if value="{{ on.again }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{ on.againTag }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ playTag }}" style="min-height: 44px; padding: 8px 12px; border-radius: 14px; border: none; background: #7A1FE0; color: #fff; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>{{ tagLabel }}</button>
+<button type="button" onClick="{{ otherPath }}" style="min-height: 44px; padding: 6px 12px; border-radius: 14px; border: 1.5px solid #CDB2F4; background: #fff; color: #5B12B0; font-size: 13px; font-weight: 700">Doosra raasta chuno</button></sc-if>
+<sc-if value="{{ on.againDone }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ otherPath }}" style="min-height: 44px; padding: 8px 12px; border-radius: 14px; border: none; background: #7A1FE0; color: #fff; font-size: 13.5px; font-weight: 700">Doosra raasta chuno</button></sc-if>
+<button type="button" onClick="{{ endRoad }}" style="min-height: 44px; border: none; background: transparent; color: #5D5A66; font-size: 13px; font-weight: 700; text-decoration: underline">Raasta yahin khatam karo</button>
+</div>
+</sc-if>
+<sc-if value="{{ on.wait }}" hint-placeholder-val="{{ false }}"><p class="pop" style="margin: 0; display: flex; align-items: center; gap: 8px; padding: 6px 4px; color: #6A16D0; font-size: 12.5px; font-weight: 700"><span class="eq" aria-hidden="true" style="display: flex; align-items: center; gap: 2px; height: 14px"><span></span><span></span><span></span><span></span></span>Aman ki baat poori hone do…</p></sc-if>
+<sc-if value="{{ on.done }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ explore }}" class="rise" style="min-height: 48px; padding: 8px 14px; border-radius: 14px; border: none; background: #7A1FE0; color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>Aur videos dekho</button>
+</sc-if>
+<sc-if value="{{ on.next }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ next }}" style="align-self: flex-end; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid #CDB2F4; background: #fff; color: #5B12B0; font-size: 13px; font-weight: 700">Aage ›</button>
+</sc-if>
+</div>
+</div>
+
+<div class="road" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; background: #FCFBFE">
+<div style="display: flex; flex-direction: column; flex-shrink: 0; min-height: 100%; box-sizing: border-box; padding: 8px 14px 18px">
+<sc-for list="{{ road }}" as="r" hint-placeholder-count="2">
+<sc-if value="{{ r.isStart }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: {{ r.justify }}; padding-top: 4px">
+<div style="width: 68%; display: flex; justify-content: center">
+<span style="padding: 6px 12px; border-radius: 999px; background: #1E1726; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h12l-3 4 3 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path></svg>{{ r.title }}</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ r.isCard }}" hint-placeholder-val="{{ false }}">
+<div class="{{ r.wrap }}" style="display: flex; flex-direction: column; flex-shrink: 0">
+<sc-if value="{{ r.ltr }}" hint-placeholder-val="{{ true }}"><svg width="100%" height="34" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M 34 0 C 34 17, 66 17, 66 34" fill="none" stroke="{{ r.roadC }}" stroke-width="12" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><path d="M 34 0 C 34 17, 66 17, 66 34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"></path></svg></sc-if>
+<sc-if value="{{ r.rtl }}" hint-placeholder-val="{{ false }}"><svg width="100%" height="34" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true" style="display: block; flex-shrink: 0"><path d="M 66 0 C 66 17, 34 17, 34 34" fill="none" stroke="{{ r.roadC }}" stroke-width="12" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><path d="M 66 0 C 66 17, 34 17, 34 34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"></path></svg></sc-if>
+<div style="display: flex; justify-content: {{ r.justify }}">
+<div class="{{ r.cls }}" style="position: relative; width: {{ r.wd }}; box-sizing: border-box; padding: 12px; border-radius: 16px; border: 1.5px solid {{ r.border }}; background: {{ r.bg }}; opacity: {{ r.op }}; display: flex; flex-direction: column; gap: 6px">
+<span style="position: absolute; top: -8px; left: 50%; margin-left: -8px; width: 16px; height: 16px; border-radius: 50%; background: {{ r.dotC }}; border: 3px solid #fff; box-sizing: border-box"></span>
+<sc-if value="{{ r.rw }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; z-index: 2; border-radius: 15px; background: rgba(122,31,224,.82); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 800"><svg class="spin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Wapas faisle pe…</span></sc-if>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px">
+<span style="font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: {{ r.tagC }}">{{ r.tag }}</span>
+<sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: {{ r.badgeBg }}; color: {{ r.badgeFg }}; font-size: 11px; font-weight: 800; white-space: nowrap">{{ r.badge }}</span></sc-if>
+</div>
+<sc-if value="{{ r.isFilm }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ r.open }}" aria-label="{{ r.openLabel }}" style="position: relative; display: block; width: 100%; height: 150px; padding: 0; border: none; border-radius: 12px; overflow: hidden; background: {{ r.thBg }}">
+<div style="position: absolute; left: 50%; top: 0; width: 360px; height: 240px; margin-left: -112.5px; transform: scale(.625); transform-origin: 0 0; text-align: left">
+<sc-for list="{{ r.th }}" as="tq" hint-placeholder-count="2"><div style="position: absolute; left: {{ tq.x }}px; top: {{ tq.y }}px; transform: scale({{ tq.s }}); transform-origin: 0 0"><div style="animation: {{ tq.anim }}"><sc-if value="{{ tq._pot }}" hint-placeholder-val="{{ false }}"><svg width="100" height="86" viewBox="0 0 100 86" aria-hidden="true" style="display: block; overflow: visible"><g class="steam"><path d="M38 20c-5-7 5-10 0-17M50 18c-5-7 5-10 0-17M62 20c-5-7 5-10 0-17" fill="none" stroke="#B9A7C9" stroke-width="3" stroke-linecap="round"></path></g><path d="M14 34h72c0 20-16 34-36 34S14 54 14 34z" fill="#5A3E2B"></path><rect x="8" y="29" width="84" height="8" rx="4" fill="#7A5A44"></rect><path d="M30 70q4-7 8 0M62 70q4-7 8 0M46 70q4-8 8 0" fill="#F08A24"></path><rect x="0" y="70" width="100" height="14" rx="5" fill="#3B3346"></rect><circle cx="14" cy="77" r="3" fill="#F08A24"></circle><circle cx="86" cy="77" r="3" fill="#F08A24"></circle></svg></sc-if><sc-if value="{{ tq._boxes }}" hint-placeholder-val="{{ false }}"><svg width="84" height="60" viewBox="0 0 84 60" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="34" width="40" height="26" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="0" y="34" width="40" height="8" rx="3" fill="#E2B86B"></rect><rect x="44" y="34" width="40" height="26" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="44" y="34" width="40" height="8" rx="3" fill="#E2B86B"></rect><rect x="22" y="8" width="40" height="26" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="22" y="8" width="40" height="8" rx="3" fill="#E2B86B"></rect></svg></sc-if><sc-if value="{{ tq._pile }}" hint-placeholder-val="{{ false }}"><svg width="126" height="100" viewBox="0 0 126 100" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="0" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="32" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="32" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="64" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="64" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="96" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="96" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="16" y="56" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="16" y="56" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="48" y="56" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="48" y="56" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="80" y="56" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="80" y="56" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="32" y="34" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="32" y="34" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="64" y="34" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="64" y="34" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="48" y="12" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="48" y="12" width="30" height="8" rx="3" fill="#E2B86B"></rect></svg></sc-if><sc-if value="{{ tq._phone }}" hint-placeholder-val="{{ false }}"><svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="90" height="150" rx="16" fill="#1E1726"></rect><rect x="5" y="12" width="80" height="128" rx="9" fill="#fff"></rect><rect x="5" y="12" width="80" height="26" rx="9" style="fill: {{ tq.col }}"></rect><rect x="5" y="28" width="80" height="10" style="fill: {{ tq.col }}"></rect><rect x="35" y="5" width="20" height="3.5" rx="1.75" fill="#3B3346"></rect><text x="45" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" letter-spacing="1">{{ tq.a }}</text><text x="45" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1F1B27">{{ tq.b }}</text><text x="45" y="96" text-anchor="middle" font-size="10.5" fill="#5D5A66">{{ tq.c }}</text><rect x="17" y="112" width="56" height="16" rx="8" opacity=".2" style="fill: {{ tq.col }}"></rect></svg></sc-if><sc-if value="{{ tq._chat }}" hint-placeholder-val="{{ false }}"><svg width="180" height="80" viewBox="0 0 180 80" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="176" height="34" rx="13" fill="#DCF7C5"></rect><path d="M8 30l-6 9 13-5z" fill="#DCF7C5"></path><text x="12" y="21.5" font-size="11.5" font-weight="600" fill="#1F3B12">{{ tq.a }}</text><rect x="12" y="44" width="164" height="34" rx="13" fill="#fff" stroke="#CDE9B8" stroke-width="1.5"></rect><text x="24" y="65.5" font-size="11.5" font-weight="600" fill="#1F3B12">{{ tq.b }}</text></svg></sc-if><sc-if value="{{ tq._bin }}" hint-placeholder-val="{{ false }}"><svg width="90" height="110" viewBox="0 0 90 110" aria-hidden="true" style="display: block; overflow: visible"><g transform="rotate(-16 30 20)"><rect x="12" y="8" width="34" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="12" y="8" width="34" height="8" rx="3" fill="#E2B86B"></rect></g><g transform="rotate(12 62 16)"><rect x="46" y="4" width="34" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="46" y="4" width="34" height="8" rx="3" fill="#E2B86B"></rect></g><path d="M28 30c6-8 16-8 22 0z" fill="#C98B3B"></path><rect x="2" y="30" width="86" height="11" rx="5" fill="#5E6678"></rect><path d="M8 41h74l-8 69H16z" fill="#7C8597"></path><path d="M30 52v48M45 52v48M60 52v48" stroke="#5E6678" stroke-width="3" stroke-linecap="round"></path><path d="M74 2l5-5M82 8l6-2M70 -6l2-6" stroke="#3B3346" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ tq._machine }}" hint-placeholder-val="{{ false }}"><svg width="112" height="110" viewBox="0 0 112 110" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="22" width="104" height="84" rx="12" fill="#9AA3B5"></rect><rect x="12" y="36" width="56" height="44" rx="8" fill="#DDE3EC"></rect><path d="M18 70q12-14 24-4q8 6 20-6" fill="none" stroke="#B4BDCB" stroke-width="3"></path><circle cx="86" cy="48" r="9" fill="#5E6678"></circle><path d="M86 48l5-4" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><rect x="77" y="64" width="18" height="8" rx="4" fill="#5E6678"></rect><rect x="10" y="104" width="16" height="6" rx="2" fill="#5E6678"></rect><rect x="78" y="104" width="16" height="6" rx="2" fill="#5E6678"></rect><path d="M57 16L36 30" stroke="#C9A21A" stroke-width="1.5"></path><path d="M56 4h50a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-50l-8-12z" fill="#FFE08A" stroke="#C9A21A" stroke-width="1.5"></path><circle cx="57" cy="16" r="2.5" fill="#C9A21A"></circle><text x="83" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="#5A4500">{{ tq.a }}</text></svg></sc-if><sc-if value="{{ tq._cal }}" hint-placeholder-val="{{ false }}"><svg width="90" height="102" viewBox="0 0 90 102" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="4" width="90" height="98" rx="12" fill="#fff" stroke="#E2DCEB" stroke-width="2"></rect><path d="M0 16a12 12 0 0 1 12-12h66a12 12 0 0 1 12 12v14H0z" fill="#D93A2B"></path><rect x="20" y="0" width="6" height="12" rx="3" fill="#5E6678"></rect><rect x="64" y="0" width="6" height="12" rx="3" fill="#5E6678"></rect><text x="45" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" letter-spacing="1">{{ tq.a }}</text><text x="45" y="72" text-anchor="middle" font-size="36" font-weight="900" fill="#1F1B27">{{ tq.b }}</text><text x="45" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#5D5A66">{{ tq.c }}</text></svg></sc-if><sc-if value="{{ tq._cash }}" hint-placeholder-val="{{ false }}"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true" style="display: block; overflow: visible"><g transform="rotate(-7 60 28)"><rect x="10" y="6" width="100" height="42" rx="6" fill="#6FB383"></rect></g><rect x="4" y="12" width="100" height="42" rx="6" fill="#8CCB9B"></rect><rect x="10" y="18" width="88" height="30" rx="4" fill="none" stroke="#5E9E70" stroke-width="1.5"></rect><circle cx="54" cy="33" r="9" fill="#A9DDB5" stroke="#5E9E70" stroke-width="1.5"></circle><text x="54" y="37.5" text-anchor="middle" font-size="12" font-weight="800" fill="#3E7A50">₹</text><rect x="0" y="60" width="120" height="30" rx="15" style="fill: {{ tq.col }}"></rect><text x="60" y="80.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">{{ tq.a }}</text></svg></sc-if><sc-if value="{{ tq._think }}" hint-placeholder-val="{{ false }}"><svg width="160" height="88" viewBox="0 0 160 88" aria-hidden="true" style="display: block; overflow: visible"><ellipse cx="80" cy="32" rx="78" ry="30" fill="#fff" stroke="#D9C2F7" stroke-width="2"></ellipse><circle cx="24" cy="70" r="7" fill="#fff" stroke="#D9C2F7" stroke-width="2"></circle><circle cx="12" cy="83" r="4" fill="#fff" stroke="#D9C2F7" stroke-width="2"></circle><text x="80" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#2A0E55">{{ tq.a }}</text></svg></sc-if><sc-if value="{{ tq._people }}" hint-placeholder-val="{{ false }}"><svg width="150" height="80" viewBox="0 0 150 80" aria-hidden="true" style="display: block; overflow: visible"><path d="M0 80c0-18 8-28 22-28s22 10 22 28z" fill="#E07A5F"></path><circle cx="22" cy="34" r="15" fill="#D39A6A"></circle><path d="M7 30c2-14 28-14 30 0c-6-6-24-6-30 0z" fill="#2B1E16"></path><circle cx="17" cy="35" r="1.8" fill="#2B1E16"></circle><circle cx="27" cy="35" r="1.8" fill="#2B1E16"></circle><path d="M16 41q6 6 12 0" fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round"></path><path d="M52 80c0-18 8-28 22-28s22 10 22 28z" fill="#3D8B7A"></path><circle cx="74" cy="34" r="15" fill="#B97A50"></circle><path d="M59 30c2-14 28-14 30 0c-6-6-24-6-30 0z" fill="#2B1E16"></path><circle cx="69" cy="35" r="1.8" fill="#2B1E16"></circle><circle cx="79" cy="35" r="1.8" fill="#2B1E16"></circle><path d="M68 41q6 6 12 0" fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round"></path><path d="M104 80c0-18 8-28 22-28s22 10 22 28z" fill="#F2B544"></path><circle cx="126" cy="34" r="15" fill="#C8875A"></circle><path d="M111 30c2-14 28-14 30 0c-6-6-24-6-30 0z" fill="#2B1E16"></path><circle cx="121" cy="35" r="1.8" fill="#2B1E16"></circle><circle cx="131" cy="35" r="1.8" fill="#2B1E16"></circle><path d="M120 41q6 6 12 0" fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ tq._tiffin }}" hint-placeholder-val="{{ false }}"><svg width="50" height="96" viewBox="0 0 50 96" aria-hidden="true" style="display: block; overflow: visible"><path d="M10 22V10a15 12 0 0 1 30 0v12" fill="none" stroke="#8B93A3" stroke-width="4"></path><rect x="4" y="20" width="42" height="22" rx="7" fill="#C9CFD8"></rect><rect x="4" y="28" width="42" height="5" fill="#AEB6C2"></rect><rect x="4" y="44" width="42" height="22" rx="7" fill="#C9CFD8"></rect><rect x="4" y="52" width="42" height="5" fill="#AEB6C2"></rect><rect x="4" y="68" width="42" height="22" rx="7" fill="#C9CFD8"></rect><rect x="4" y="76" width="42" height="5" fill="#AEB6C2"></rect></svg></sc-if><sc-if value="{{ tq._tired }}" hint-placeholder-val="{{ false }}"><svg width="90" height="100" viewBox="0 0 90 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M8 100c0-26 14-40 37-40s37 14 37 40z" fill="#4C6E9E"></path><circle cx="45" cy="38" r="22" fill="#C8875A"></circle><path d="M23 34c0-20 44-22 44 0c-8-8-36-8-44 0z" fill="#1F1611"></path><path d="M34 40q4 3 8 0M48 40q4 3 8 0" fill="none" stroke="#1F1611" stroke-width="2.2" stroke-linecap="round"></path><path d="M38 52q7-5 14 0" fill="none" stroke="#6E2A1C" stroke-width="2.4" stroke-linecap="round"></path><path d="M70 22c3 5 5 8 2 11a3 3 0 0 1-5-2c0-3 2-5 3-9z" fill="#7CC4F0"></path><path d="M66 70c10 6 16 4 20-4" fill="none" stroke="#4C6E9E" stroke-width="10" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ tq._up }}" hint-placeholder-val="{{ false }}"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="120" height="80" rx="14" fill="#fff" stroke="#BFE6D0" stroke-width="2"></rect><path d="M14 62L42 46L66 52L100 20" fill="none" stroke="#12A160" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M86 18h16v16" fill="none" stroke="#12A160" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ tq._down }}" hint-placeholder-val="{{ false }}"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="120" height="80" rx="14" fill="#fff" stroke="#F6C9C2" stroke-width="2"></rect><path d="M14 20L42 34L66 28L100 60" fill="none" stroke="#D93A2B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M86 62h16V46" fill="none" stroke="#D93A2B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ tq._big }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; white-space: nowrap"><span style="font-size: 50px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; color: {{ tq.col }}">{{ tq.a }}</span><span style="font-size: 15px; font-weight: 700; color: #3B3842">{{ tq.b }}</span></div></sc-if><sc-if value="{{ tq._bill }}" hint-placeholder-val="{{ false }}"><div style="position: relative; width: 144px; box-sizing: border-box; padding: 10px 12px 18px; background: #fff; border: 2px solid #E2DCEB; border-radius: 6px 6px 0 0; box-shadow: 0 6px 18px rgba(40,10,80,.08); display: flex; flex-direction: column; gap: 3px"><span style="font-size: 9.5px; font-weight: 800; letter-spacing: .08em; color: #6A16D0; text-align: center; padding-bottom: 4px; border-bottom: 1.5px solid #ECE6F3">HISAAB · 1 PLATE</span><sc-for list="{{ tq.lines }}" as="tqL" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 6px; font-size: 12px; line-height: 1.35; margin-top: {{ tqL.top }}; padding-top: {{ tqL.top }}; border-top: {{ tqL.bt }} dashed #2A2730; font-weight: {{ tqL.fw }}; color: {{ tqL.col }}"><span>{{ tqL.t }}</span><span>{{ tqL.v }}</span></div></sc-for><svg width="144" height="8" viewBox="0 0 144 8" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -2px; bottom: -8px; display: block"><path d="M0 0L9 8L18 0L27 8L36 0L45 8L54 0L63 8L72 0L81 8L90 0L99 8L108 0L117 8L126 0L135 8L144 0Z" fill="#fff" stroke="#E2DCEB" stroke-width="2"></path></svg></div></sc-if></div></div></sc-for>
+</div>
+<span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,30,0) 45%, rgba(20,10,30,.5))"></span>
+<sc-if value="{{ r.unseen }}" hint-placeholder-val="{{ true }}"><span class="{{ r.pulse }}" style="position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(122,31,224,.94); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg></span></sc-if>
+<span style="position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700">4 scene · 10 sec</span>
+<sc-if value="{{ r.stampOk }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: #12A160; color: #fff; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if>
+<sc-if value="{{ r.stampBad }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: #D93A2B; color: #fff; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></sc-if>
+<sc-if value="{{ r.seen }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.92); color: #2A0E55; font-size: 11px; font-weight: 700">Dobara dekho</span></sc-if>
+</button>
+</sc-if>
+<p style="margin: 0; font-size: 14px; font-weight: 800; line-height: 1.3; color: #141217">{{ r.title }}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.42; color: #4A4656">{{ r.line }}</p>
+<sc-if value="{{ r.hasTries }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ r.tries }}" as="t" hint-placeholder-count="2"><p style="margin: 0; padding: 5px 9px; border-radius: 10px; background: {{ t.bg }}; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #2A0E55">{{ t.text }}</p></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ r.hasBar }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 5px; padding-top: 2px">
+<div style="display: flex; gap: 2px; height: 14px; border-radius: 5px; overflow: hidden">
+<sc-for list="{{ r.segs }}" as="g" hint-placeholder-count="5"><div class="seg" style="width: {{ g.w }}; background: {{ g.c }}; animation-delay: {{ g.d }}"></div></sc-for>
+</div>
+<p style="margin: 0; font-size: 11.5px; line-height: 1.35; color: #4A4656">{{ r.barNote }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ r.isFinish }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 2px">
+<button type="button" onClick="{{ r.share }}" style="min-height: 44px; border-radius: 12px; border: none; background: #7A1FE0; color: #fff; font-size: 12px; font-weight: 700">WhatsApp pe</button>
+<button type="button" onClick="{{ r.remind }}" aria-pressed="{{ r.remOn }}" style="min-height: 44px; border-radius: 12px; border: 1.5px solid #CDB2F4; background: {{ r.remBg }}; color: #5B12B0; font-size: 12px; font-weight: 700">{{ r.remLabel }}</button>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; padding: 8px; border-radius: 12px; background: #F7F2FE">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #E4D2FA; color: #5B12B0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12.5px; font-weight: 700; line-height: 1.3">{{ r.nextTitle }}</span><span style="font-size: 11px; color: #5D5A66">{{ r.nextWhy }}</span></span>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ on.mv }}" hint-placeholder-val="{{ false }}">
+<div class="expand" role="dialog" aria-label="Raaste ka video" style="position: absolute; left: 0; right: 0; top: {{ vidH }}; bottom: 0; z-index: 5; box-sizing: border-box; padding: 12px 14px 18px; background: #140D1F; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 4px"><sc-for list="{{ mvSegs }}" as="m" hint-placeholder-count="4"><div style="flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden"><div style="width: {{ m.w }}; height: 4px; background: #fff"></div></div></sc-for></div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="padding: 4px 10px; border-radius: 999px; background: #7A1FE0; color: #fff; font-size: 11.5px; font-weight: 800; white-space: nowrap">{{ mvKey }}</span>
+<p style="flex: 1; min-width: 0; margin: 0; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.25">{{ mvTitle }}</p>
+<button type="button" onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.12); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><sc-if value="{{ on.soundOn }}" hint-placeholder-val="{{ true }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg></sc-if><sc-if value="{{ on.soundOff }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"></path><path d="M17 9l5 6M22 9l-5 6"></path></svg></sc-if></button>
+<button type="button" onClick="{{ mvClose }}" aria-label="Video band karo" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.12); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<div style="position: relative; width: 346px; height: 231px; flex-shrink: 0; border-radius: 18px; overflow: hidden; background: {{ mvBg }}">
+<div style="width: 346px; height: 231px; transform-origin: 50% 60%; animation: {{ kb }}">
+<div style="position: relative; width: 360px; height: 240px; transform: scale(.9611); transform-origin: 0 0">
+<sc-for list="{{ mvProps }}" as="q" hint-placeholder-count="2"><div style="position: absolute; left: {{ q.x }}px; top: {{ q.y }}px; transform: scale({{ q.s }}); transform-origin: 0 0"><div style="animation: {{ q.anim }}"><sc-if value="{{ q._pot }}" hint-placeholder-val="{{ false }}"><svg width="100" height="86" viewBox="0 0 100 86" aria-hidden="true" style="display: block; overflow: visible"><g class="steam"><path d="M38 20c-5-7 5-10 0-17M50 18c-5-7 5-10 0-17M62 20c-5-7 5-10 0-17" fill="none" stroke="#B9A7C9" stroke-width="3" stroke-linecap="round"></path></g><path d="M14 34h72c0 20-16 34-36 34S14 54 14 34z" fill="#5A3E2B"></path><rect x="8" y="29" width="84" height="8" rx="4" fill="#7A5A44"></rect><path d="M30 70q4-7 8 0M62 70q4-7 8 0M46 70q4-8 8 0" fill="#F08A24"></path><rect x="0" y="70" width="100" height="14" rx="5" fill="#3B3346"></rect><circle cx="14" cy="77" r="3" fill="#F08A24"></circle><circle cx="86" cy="77" r="3" fill="#F08A24"></circle></svg></sc-if><sc-if value="{{ q._boxes }}" hint-placeholder-val="{{ false }}"><svg width="84" height="60" viewBox="0 0 84 60" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="34" width="40" height="26" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="0" y="34" width="40" height="8" rx="3" fill="#E2B86B"></rect><rect x="44" y="34" width="40" height="26" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="44" y="34" width="40" height="8" rx="3" fill="#E2B86B"></rect><rect x="22" y="8" width="40" height="26" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="22" y="8" width="40" height="8" rx="3" fill="#E2B86B"></rect></svg></sc-if><sc-if value="{{ q._pile }}" hint-placeholder-val="{{ false }}"><svg width="126" height="100" viewBox="0 0 126 100" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="0" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="32" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="32" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="64" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="64" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="96" y="78" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="96" y="78" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="16" y="56" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="16" y="56" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="48" y="56" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="48" y="56" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="80" y="56" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="80" y="56" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="32" y="34" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="32" y="34" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="64" y="34" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="64" y="34" width="30" height="8" rx="3" fill="#E2B86B"></rect><rect x="48" y="12" width="30" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="48" y="12" width="30" height="8" rx="3" fill="#E2B86B"></rect></svg></sc-if><sc-if value="{{ q._phone }}" hint-placeholder-val="{{ false }}"><svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="90" height="150" rx="16" fill="#1E1726"></rect><rect x="5" y="12" width="80" height="128" rx="9" fill="#fff"></rect><rect x="5" y="12" width="80" height="26" rx="9" style="fill: {{ q.col }}"></rect><rect x="5" y="28" width="80" height="10" style="fill: {{ q.col }}"></rect><rect x="35" y="5" width="20" height="3.5" rx="1.75" fill="#3B3346"></rect><text x="45" y="29" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" letter-spacing="1">{{ q.a }}</text><text x="45" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1F1B27">{{ q.b }}</text><text x="45" y="96" text-anchor="middle" font-size="10.5" fill="#5D5A66">{{ q.c }}</text><rect x="17" y="112" width="56" height="16" rx="8" opacity=".2" style="fill: {{ q.col }}"></rect></svg></sc-if><sc-if value="{{ q._chat }}" hint-placeholder-val="{{ false }}"><svg width="180" height="80" viewBox="0 0 180 80" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="176" height="34" rx="13" fill="#DCF7C5"></rect><path d="M8 30l-6 9 13-5z" fill="#DCF7C5"></path><text x="12" y="21.5" font-size="11.5" font-weight="600" fill="#1F3B12">{{ q.a }}</text><rect x="12" y="44" width="164" height="34" rx="13" fill="#fff" stroke="#CDE9B8" stroke-width="1.5"></rect><text x="24" y="65.5" font-size="11.5" font-weight="600" fill="#1F3B12">{{ q.b }}</text></svg></sc-if><sc-if value="{{ q._bin }}" hint-placeholder-val="{{ false }}"><svg width="90" height="110" viewBox="0 0 90 110" aria-hidden="true" style="display: block; overflow: visible"><g transform="rotate(-16 30 20)"><rect x="12" y="8" width="34" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="12" y="8" width="34" height="8" rx="3" fill="#E2B86B"></rect></g><g transform="rotate(12 62 16)"><rect x="46" y="4" width="34" height="22" rx="4" fill="#F6E7C8" stroke="#C9A46A" stroke-width="2"></rect><rect x="46" y="4" width="34" height="8" rx="3" fill="#E2B86B"></rect></g><path d="M28 30c6-8 16-8 22 0z" fill="#C98B3B"></path><rect x="2" y="30" width="86" height="11" rx="5" fill="#5E6678"></rect><path d="M8 41h74l-8 69H16z" fill="#7C8597"></path><path d="M30 52v48M45 52v48M60 52v48" stroke="#5E6678" stroke-width="3" stroke-linecap="round"></path><path d="M74 2l5-5M82 8l6-2M70 -6l2-6" stroke="#3B3346" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ q._machine }}" hint-placeholder-val="{{ false }}"><svg width="112" height="110" viewBox="0 0 112 110" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="22" width="104" height="84" rx="12" fill="#9AA3B5"></rect><rect x="12" y="36" width="56" height="44" rx="8" fill="#DDE3EC"></rect><path d="M18 70q12-14 24-4q8 6 20-6" fill="none" stroke="#B4BDCB" stroke-width="3"></path><circle cx="86" cy="48" r="9" fill="#5E6678"></circle><path d="M86 48l5-4" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><rect x="77" y="64" width="18" height="8" rx="4" fill="#5E6678"></rect><rect x="10" y="104" width="16" height="6" rx="2" fill="#5E6678"></rect><rect x="78" y="104" width="16" height="6" rx="2" fill="#5E6678"></rect><path d="M57 16L36 30" stroke="#C9A21A" stroke-width="1.5"></path><path d="M56 4h50a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-50l-8-12z" fill="#FFE08A" stroke="#C9A21A" stroke-width="1.5"></path><circle cx="57" cy="16" r="2.5" fill="#C9A21A"></circle><text x="83" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="#5A4500">{{ q.a }}</text></svg></sc-if><sc-if value="{{ q._cal }}" hint-placeholder-val="{{ false }}"><svg width="90" height="102" viewBox="0 0 90 102" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="4" width="90" height="98" rx="12" fill="#fff" stroke="#E2DCEB" stroke-width="2"></rect><path d="M0 16a12 12 0 0 1 12-12h66a12 12 0 0 1 12 12v14H0z" fill="#D93A2B"></path><rect x="20" y="0" width="6" height="12" rx="3" fill="#5E6678"></rect><rect x="64" y="0" width="6" height="12" rx="3" fill="#5E6678"></rect><text x="45" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" letter-spacing="1">{{ q.a }}</text><text x="45" y="72" text-anchor="middle" font-size="36" font-weight="900" fill="#1F1B27">{{ q.b }}</text><text x="45" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#5D5A66">{{ q.c }}</text></svg></sc-if><sc-if value="{{ q._cash }}" hint-placeholder-val="{{ false }}"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true" style="display: block; overflow: visible"><g transform="rotate(-7 60 28)"><rect x="10" y="6" width="100" height="42" rx="6" fill="#6FB383"></rect></g><rect x="4" y="12" width="100" height="42" rx="6" fill="#8CCB9B"></rect><rect x="10" y="18" width="88" height="30" rx="4" fill="none" stroke="#5E9E70" stroke-width="1.5"></rect><circle cx="54" cy="33" r="9" fill="#A9DDB5" stroke="#5E9E70" stroke-width="1.5"></circle><text x="54" y="37.5" text-anchor="middle" font-size="12" font-weight="800" fill="#3E7A50">₹</text><rect x="0" y="60" width="120" height="30" rx="15" style="fill: {{ q.col }}"></rect><text x="60" y="80.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">{{ q.a }}</text></svg></sc-if><sc-if value="{{ q._think }}" hint-placeholder-val="{{ false }}"><svg width="160" height="88" viewBox="0 0 160 88" aria-hidden="true" style="display: block; overflow: visible"><ellipse cx="80" cy="32" rx="78" ry="30" fill="#fff" stroke="#D9C2F7" stroke-width="2"></ellipse><circle cx="24" cy="70" r="7" fill="#fff" stroke="#D9C2F7" stroke-width="2"></circle><circle cx="12" cy="83" r="4" fill="#fff" stroke="#D9C2F7" stroke-width="2"></circle><text x="80" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#2A0E55">{{ q.a }}</text></svg></sc-if><sc-if value="{{ q._people }}" hint-placeholder-val="{{ false }}"><svg width="150" height="80" viewBox="0 0 150 80" aria-hidden="true" style="display: block; overflow: visible"><path d="M0 80c0-18 8-28 22-28s22 10 22 28z" fill="#E07A5F"></path><circle cx="22" cy="34" r="15" fill="#D39A6A"></circle><path d="M7 30c2-14 28-14 30 0c-6-6-24-6-30 0z" fill="#2B1E16"></path><circle cx="17" cy="35" r="1.8" fill="#2B1E16"></circle><circle cx="27" cy="35" r="1.8" fill="#2B1E16"></circle><path d="M16 41q6 6 12 0" fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round"></path><path d="M52 80c0-18 8-28 22-28s22 10 22 28z" fill="#3D8B7A"></path><circle cx="74" cy="34" r="15" fill="#B97A50"></circle><path d="M59 30c2-14 28-14 30 0c-6-6-24-6-30 0z" fill="#2B1E16"></path><circle cx="69" cy="35" r="1.8" fill="#2B1E16"></circle><circle cx="79" cy="35" r="1.8" fill="#2B1E16"></circle><path d="M68 41q6 6 12 0" fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round"></path><path d="M104 80c0-18 8-28 22-28s22 10 22 28z" fill="#F2B544"></path><circle cx="126" cy="34" r="15" fill="#C8875A"></circle><path d="M111 30c2-14 28-14 30 0c-6-6-24-6-30 0z" fill="#2B1E16"></path><circle cx="121" cy="35" r="1.8" fill="#2B1E16"></circle><circle cx="131" cy="35" r="1.8" fill="#2B1E16"></circle><path d="M120 41q6 6 12 0" fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ q._tiffin }}" hint-placeholder-val="{{ false }}"><svg width="50" height="96" viewBox="0 0 50 96" aria-hidden="true" style="display: block; overflow: visible"><path d="M10 22V10a15 12 0 0 1 30 0v12" fill="none" stroke="#8B93A3" stroke-width="4"></path><rect x="4" y="20" width="42" height="22" rx="7" fill="#C9CFD8"></rect><rect x="4" y="28" width="42" height="5" fill="#AEB6C2"></rect><rect x="4" y="44" width="42" height="22" rx="7" fill="#C9CFD8"></rect><rect x="4" y="52" width="42" height="5" fill="#AEB6C2"></rect><rect x="4" y="68" width="42" height="22" rx="7" fill="#C9CFD8"></rect><rect x="4" y="76" width="42" height="5" fill="#AEB6C2"></rect></svg></sc-if><sc-if value="{{ q._tired }}" hint-placeholder-val="{{ false }}"><svg width="90" height="100" viewBox="0 0 90 100" aria-hidden="true" style="display: block; overflow: visible"><path d="M8 100c0-26 14-40 37-40s37 14 37 40z" fill="#4C6E9E"></path><circle cx="45" cy="38" r="22" fill="#C8875A"></circle><path d="M23 34c0-20 44-22 44 0c-8-8-36-8-44 0z" fill="#1F1611"></path><path d="M34 40q4 3 8 0M48 40q4 3 8 0" fill="none" stroke="#1F1611" stroke-width="2.2" stroke-linecap="round"></path><path d="M38 52q7-5 14 0" fill="none" stroke="#6E2A1C" stroke-width="2.4" stroke-linecap="round"></path><path d="M70 22c3 5 5 8 2 11a3 3 0 0 1-5-2c0-3 2-5 3-9z" fill="#7CC4F0"></path><path d="M66 70c10 6 16 4 20-4" fill="none" stroke="#4C6E9E" stroke-width="10" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ q._up }}" hint-placeholder-val="{{ false }}"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="120" height="80" rx="14" fill="#fff" stroke="#BFE6D0" stroke-width="2"></rect><path d="M14 62L42 46L66 52L100 20" fill="none" stroke="#12A160" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M86 18h16v16" fill="none" stroke="#12A160" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ q._down }}" hint-placeholder-val="{{ false }}"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true" style="display: block; overflow: visible"><rect x="0" y="0" width="120" height="80" rx="14" fill="#fff" stroke="#F6C9C2" stroke-width="2"></rect><path d="M14 20L42 34L66 28L100 60" fill="none" stroke="#D93A2B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M86 62h16V46" fill="none" stroke="#D93A2B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ q._big }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; white-space: nowrap"><span style="font-size: 50px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; color: {{ q.col }}">{{ q.a }}</span><span style="font-size: 15px; font-weight: 700; color: #3B3842">{{ q.b }}</span></div></sc-if><sc-if value="{{ q._bill }}" hint-placeholder-val="{{ false }}"><div style="position: relative; width: 144px; box-sizing: border-box; padding: 10px 12px 18px; background: #fff; border: 2px solid #E2DCEB; border-radius: 6px 6px 0 0; box-shadow: 0 6px 18px rgba(40,10,80,.08); display: flex; flex-direction: column; gap: 3px"><span style="font-size: 9.5px; font-weight: 800; letter-spacing: .08em; color: #6A16D0; text-align: center; padding-bottom: 4px; border-bottom: 1.5px solid #ECE6F3">HISAAB · 1 PLATE</span><sc-for list="{{ q.lines }}" as="qL" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 6px; font-size: 12px; line-height: 1.35; margin-top: {{ qL.top }}; padding-top: {{ qL.top }}; border-top: {{ qL.bt }} dashed #2A2730; font-weight: {{ qL.fw }}; color: {{ qL.col }}"><span>{{ qL.t }}</span><span>{{ qL.v }}</span></div></sc-for><svg width="144" height="8" viewBox="0 0 144 8" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -2px; bottom: -8px; display: block"><path d="M0 0L9 8L18 0L27 8L36 0L45 8L54 0L63 8L72 0L81 8L90 0L99 8L108 0L117 8L126 0L135 8L144 0Z" fill="#fff" stroke="#E2DCEB" stroke-width="2"></path></svg></div></sc-if></div></div></sc-for>
+</div>
+</div>
+<button type="button" onClick="{{ mvPrev }}" aria-label="Pichla scene" style="position: absolute; left: 0; top: 0; bottom: 0; width: 35%; border: none; background: transparent"></button>
+<button type="button" onClick="{{ mvNext }}" aria-label="Agla scene" style="position: absolute; right: 0; top: 0; bottom: 0; width: 65%; border: none; background: transparent"></button>
+<sc-if value="{{ on.mvEnd }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(20,13,31,.5); display: flex; align-items: center; justify-content: center; pointer-events: none">
+<sc-if value="{{ on.mvOk }}" hint-placeholder-val="{{ true }}"><div class="stamp" style="width: 128px; height: 128px; box-sizing: border-box; border-radius: 50%; border: 7px solid #3DDC97; background: rgba(20,13,31,.65); color: #3DDC97; display: flex; align-items: center; justify-content: center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div></sc-if>
+<sc-if value="{{ on.mvBad }}" hint-placeholder-val="{{ false }}"><div class="stamp" style="width: 128px; height: 128px; box-sizing: border-box; border-radius: 50%; border: 7px solid #FF6B5E; background: rgba(20,13,31,.65); color: #FF6B5E; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div></sc-if>
+</div>
+</sc-if>
+</div>
+<p style="margin: 0; min-height: 52px; color: #fff; font-size: 18px; font-weight: 700; line-height: 1.4; text-align: center; text-wrap: balance; animation: {{ subAnim }}">{{ mvSub }}</p>
+<sc-if value="{{ on.mvEnd }}" hint-placeholder-val="{{ false }}">
+<p class="pop" style="margin: 0; text-align: center; font-size: 16px; font-weight: 800; color: {{ mvEndC }}">{{ mvEndLabel }}</p>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.08); color: #E9DEFA; font-size: 13px; line-height: 1.4">{{ mvChoice }}</p>
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 8px; color: #A99BBE; font-size: 12px"><span>Scene {{ mvN }}/4 · awaaz ke saath subtitle</span><span>Tap: agla ›</span></p>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ on.toast }}" hint-placeholder-val="{{ false }}">
+<p class="rise" role="status" style="position: absolute; left: 16px; right: 16px; bottom: 18px; z-index: 6; margin: 0; padding: 14px 16px; border-radius: 14px; background: #1E1726; color: #fff; font-size: 14px; font-weight: 500">{{ toast }}</p>
+</sc-if>
+
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; height: 844px; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1; min-height: 0; padding: 18px; border-radius: 22px; background: #fff; border: 1px solid #E6E1EE; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 800">AI notebook</h2>
+<span style="font-size: 12px; color: #5D5A66">Har tap ka record · user ko nahi dikhta</span>
+</div>
+<p style="margin: 0; padding: 9px 12px; border-radius: 12px; background: #F7F2FE; color: #4A0F94; font-size: 12.5px; font-weight: 600; line-height: 1.4">AI ke do kaam: dish se kahani personalise karna, aur aakhir mein creator ke liye report. Raaste, hisaab aur status code tay karta hai.</p>
+<sc-if value="{{ on.narr }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #1E1726; color: #fff; font-size: 13px; font-weight: 500">{{ narr }}</p>
+</sc-if>
+<div class="road" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; border-radius: 14px; background: #17121F">
+<pre style="margin: 0; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55; color: #E9E1F7; white-space: pre-wrap; word-break: break-word">{{ nbJson }}</pre>
+</div>
+<p style="margin: 0; font-size: 11.5px; line-height: 1.4; color: #6A6475">{{ nbFoot }}</p>
+</div>
+<sc-if value="{{ on.report }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="padding: 16px 18px; border-radius: 22px; background: #1E1726; color: #fff; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #D9B8FF">CREATOR KE LIYE REPORT · AI SUMMARY</p><span style="font-size: 11px; color: #B9AECB">{{ reportFile }}</span></div>
+<sc-for list="{{ reportLines }}" as="rl" hint-placeholder-count="5"><p style="margin: 0; font-size: 12.5px; line-height: 1.45"><span style="color: #D9B8FF; font-weight: 700">{{ rl.k }}</span> {{ rl.v }}</p></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1060,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.timers = []; this.filmTok = 0; this.iv = null; this.autoIv = null; this.tok = 0; this.talkT = null; this.talkTok = 0; this.voice = null; this.FR = 2500;
+    this.CUES = [[0,3000,'Ghar ke khane ki tareef sab karte hain.'],[3000,6500,'Aur aap sochte ho — kyun na isse kamai shuru karein?'],[6500,9500,'Par paisa hi nahi hai, dukaan bhi nahi hai.'],[9500,12500,'Toh suniye — dukaan ki zaroorat hi nahi.'],[12500,16000,'Main Aman, aur aaj ke video mein'],[16000,19500,'ghar se food business ke 4 kaam ke rules.'],[19500,23000,'Maine khud apni maa ke saath tiffin se shuru kiya tha,'],[23000,26500,'aur pehle 3 mahine kaafi galtiyan bhi ki.'],[26500,30000,'Woh galtiyan aap mat karna.'],[30000,35000,'Video end tak dekhna — teesra rule sabse zaroori hai.'],[35000,38500,'Rule number 1: chhota shuru karo.'],[38500,42000,'Pehle din 100 plate mat banao.'],[42000,46000,'Roz 10–15 plate se shuru karo — padosi, society, office ke log.'],[46000,50000,'Pehle hafte free sample do, aur poocho: dobara loge?'],[50000,54000,'Jo dobara mange, wahi aapka asli customer hai.'],[54000,58000,'Bade bartan, nayi machine — abhi kuch mat khareedo.'],[58000,61500,'Ghar ka kitchen kaafi hai. Kharcha tab badhao,'],[61500,65000,'jab orders khud badhne lagein.'],[65000,68500,'Rule number 2: ek signature dish.'],[68500,72500,'Menu mein 10 cheezein rakhoge, toh 10 jagah saman waste hoga.'],[72500,76500,'Woh 1–2 cheezein chuno jo aap sabse achha banate ho.'],[76500,80500,'Log aapko us dish se yaad rakhenge —'],[80500,84000,'“woh rajma-chawal wali didi”, “woh biryani wale bhaiya”.'],[84000,87500,'Menu baad mein badhana. Pehle naam banao.'],[87500,91000,'Ab rule number 3 — aur yahi sabse zaroori hai.'],[91000,94500,'Asli kharcha jodo. Price kaise rakhein?'],[94500,98500,'Zyaadatar log bas saman ka kharcha ginte hain'],[98500,102000,'aur upar thoda jod ke price rakh dete hain.'],[102000,106000,'Bahut log sochte hain, saman ke baad sab munafa hai…'],[106000,110000,'…par dabba, gas, delivery, app ka hissa — sab jodiye.'],[110000,114000,'Jo sab ke baad bache, wahi asli munafa.'],[114000,118000,'Example dekho: thali ₹150 ki, saman ₹60 ka.'],[118000,122000,'Log sochte hain ₹90 bache. Ab jodo — app commission ₹38,'],[122000,126000,'dabba ₹15, offer ₹15, gas-bijli ₹8.'],[126000,130000,'Haath mein bacha sirf ₹14. Price isi hisaab se rakho.'],[130000,133500,'Rule number 4: apne customer, apna channel.'],[133500,137500,'Pehle din se Swiggy-Zomato pe bhaagne ki zaroorat nahi.'],[137500,141500,'Pehle society aur office ke WhatsApp group se shuru karo.'],[141500,145500,'App nayi bheed laata hai, par har order pe hissa leta hai.'],[145500,149500,'Aur jo regular ho jaayein, unse WhatsApp pe seedha order lo.'],[149500,153000,'Har seedhe order pe commission bachega.'],[153000,156500,'Ek zaroori baat: khana bechne se pehle'],[156500,160500,'FSSAI ka basic registration karwa lo.'],[160500,164500,'Online hota hai, fees sirf ₹100 saal ki.'],[164500,168000,'Toh yaad rakho: chhota shuru, ek signature dish,'],[168000,171500,'asli kharcha, aur apne customer.'],[171500,175000,'Aaj ka kaam: 10 logon ko free sample.'],[175000,180000,'Agle video mein — menu kaise banayein. Milte hain!']];
+    const bar = (price, cost, offer, dabba) => { const db = dabba == null ? 15 : dabba; const c = [['#2E1A47', cost], ['#7A1FE0', Math.round(price * 0.25)], ['#B38AF0', db], ['#DCC6F8', offer], ['#9A97A6', 8]]; const left = price - c.reduce((a, b) => a + b[1], 0); return c.concat([['#12A160', Math.max(left, 0)]]).filter((x) => x[1] > 0).map((x, i) => ({ c: x[0], w: (x[1] / price * 100).toFixed(2) + '%', d: (i * 0.1).toFixed(2) + 's' })); };
+    this.ASKT = ' Chaho toh video ka woh hissa dekho, doosra raasta chuno, ya yahin khatam karo.'; this.ASKH = ' चाहो तो वीडियो का वो हिस्सा देखो, दूसरा रास्ता चुनो, या यहीं खत्म करो।';
+    this.barF = bar;
+    // one story skeleton (same stops, same video rules, same three paths); each dish profile fills the words and base numbers
+    const SAMPLE = ['Padosiyon ko free sample — “chakh ke batana!”', 'पड़ोसियों को फ्री सैंपल — चख के बताना!'];
+    const SWIGGY = ['Swiggy pe list kiya — par koi jaanta nahi.', 'स्विगी पे लिस्ट किया — पर कोई जानता नहीं।'];
+    const SPENT = ['Saari bachat ek din mein kharch.', 'सारी बचत एक दिन में खर्च।'];
+    this.DISH = {
+      biryani: { name: 'Biryani', hi: 'बिरयानी', region: 'North India', item: 'biryani', itemHi: 'बिरयानी', itemShort: 'Biryani', sells: 'ki bik rahi hai', sellsHi: 'की बिक रही है',
+        unit: 'plate', unitHi: 'प्लेट', unitPl: 'plate', unitPlHi: 'प्लेट', P: 180, S: 70, Pc: 150, qty: 600, sampleOf: 'biryani ka', sampleHi: 'बिरयानी का',
+        sig: '1–2 best dish', sigHi: 'एक-दो बेस्ट डिश', echo: 'Biryani, waah! Chaliye, aapki biryani ki kahani dekhte hain.', echoHi: 'बिरयानी, वाह! चलिए, आपकी बिरयानी की कहानी देखते हैं।',
+        o1: [['10–15 plate, padosiyon ko free sample', '10–15 plate + free sample', 'Main thoda banaunga, padosiyon ko chakhaunga', 'Hafte mein 6 log dobara aaye — pehle asli customer.'],
+          ['100 plate, seedha Swiggy pe list', '100 plate, seedha Swiggy pe', 'Sau plate wala — seedha Swiggy', '78 plate waste, ₹2,000 ka saman doob gaya.', 'Is raaste pe 78 plate bekaar gayi, ₹2,000 doob gaye.', 'इस रास्ते पे अठहत्तर प्लेट बेकार गईं, दो हज़ार रुपये डूब गए।'],
+          ['Pehle nayi machine aur bade bartan', 'Pehle nayi machine', 'Pehle machine le lunga', '₹25,000 machine mein phase, mahine mein sirf 40 order.', 'Is raaste pe ₹25,000 machine mein phans gaye.', 'इस रास्ते पे पच्चीस हज़ार रुपये मशीन में फँस गए।']],
+        fA: [['Din 1: ghar ki rasoi, bas 12 plate.', 'पहला दिन: घर की रसोई, बस बारह प्लेट।'], SAMPLE, ['Raat tak 8 log bole: “aur chahiye!”', 'रात तक आठ लोग बोले: और चाहिए!'], ['Hafte mein 6 log dobara aaye — asli customer.', 'हफ़्ते में छह लोग दोबारा आए — असली कस्टमर।']],
+        fB: [['Din 1: seedha 100 plate taiyaar.', 'पहला दिन: सीधा सौ प्लेट तैयार।'], SWIGGY, ['Shaam tak sirf 22 plate biki.', 'शाम तक सिर्फ़ बाईस प्लेट बिकी।'], ['78 plate waste — ₹2,000 doob gaye.', 'अठहत्तर प्लेट वेस्ट — दो हज़ार रुपये डूब गए।']],
+        fC: [['Pehle ₹25,000 ki machine aur bade bartan.', 'पहले पच्चीस हज़ार की मशीन और बड़े बर्तन।'], SPENT, ['Pehle mahine sirf 40 order.', 'पहले महीने सिर्फ़ चालीस ऑर्डर।'], ['Machine khaali, paisa phasa.', 'मशीन खाली, पैसा फँसा।']],
+        v: { a1: '12', a1b: 'plate, bas', msgs: '8 naye msg', chat: ['Bahut tasty! Kal 2 bhejo', 'Office mein bhi chahiye'], rep: '6', b1: '100', b1b: 'plate, din 1', sold: '22/100', soldb: 'plate biki', bw: '−₹2,000', c1: '₹25,000', c2: '40' } },
+      snacks: { name: 'Samose', hi: 'समोसे', region: 'North India', item: 'samose ki plate', itemHi: 'समोसे की प्लेट', itemShort: 'Plate (4)', sells: 'ki bik rahi hai', sellsHi: 'की बिक रही है',
+        unit: 'plate', unitHi: 'प्लेट', unitPl: 'plate', unitPlHi: 'प्लेट', P: 120, S: 35, Pc: 100, qty: 800, sampleOf: 'samose ka', sampleHi: 'समोसे का',
+        sig: 'samose aur ek khaas chutney', sigHi: 'समोसे और एक ख़ास चटनी', echo: 'Snacks! Samose ke saath aapki kahani dekhte hain.', echoHi: 'स्नैक्स! समोसे के साथ आपकी कहानी देखते हैं।',
+        o1: [['30–40 samose, padosiyon ko free sample', '30–40 samose + free sample', 'Main thode samose banaunga, padosiyon ko chakhaunga', 'Hafte mein 7 log dobara aaye — pehle asli customer.'],
+          ['300 samose, seedha Swiggy pe list', '300 samose, seedha Swiggy pe', 'Teen sau samose — seedha Swiggy', '240 samose waste, ₹1,800 ka saman doob gaya.', 'Is raaste pe 240 samose bekaar gaye, ₹1,800 doob gaye.', 'इस रास्ते पे 240 समोसे बेकार गए, 1800 रुपये डूब गए।'],
+          ['Pehle bada fryer aur bhatti', 'Pehle bada fryer', 'Pehle bada fryer le lunga', '₹18,000 fryer mein phase, mahine mein sirf 60 order.', 'Is raaste pe ₹18,000 fryer mein phans gaye.', 'इस रास्ते पे 18000 रुपये फ्रायर में फँस गए।']],
+        fA: [['Din 1: ghar ki kadhai, bas 36 samose.', 'पहला दिन: घर की कढ़ाई, बस 36 समोसे।'], SAMPLE, ['Raat tak 9 log bole: “aur chahiye!”', 'रात तक नौ लोग बोले: और चाहिए!'], ['Hafte mein 7 log dobara aaye — asli customer.', 'हफ़्ते में सात लोग दोबारा आए — असली कस्टमर।']],
+        fB: [['Din 1: seedha 300 samose taiyaar.', 'पहला दिन: सीधा 300 समोसे तैयार।'], SWIGGY, ['Shaam tak sirf 60 samose bike.', 'शाम तक सिर्फ़ 60 समोसे बिके।'], ['240 samose waste — ₹1,800 doob gaye.', '240 समोसे वेस्ट — 1800 रुपये डूब गए।']],
+        fC: [['Pehle ₹18,000 ka bada fryer aur bhatti.', 'पहले 18000 का बड़ा फ्रायर और भट्टी।'], SPENT, ['Pehle mahine sirf 60 order.', 'पहले महीने सिर्फ़ 60 ऑर्डर।'], ['Fryer khaali, paisa phasa.', 'फ्रायर खाली, पैसा फँसा।']],
+        v: { a1: '36', a1b: 'samose, bas', msgs: '9 naye msg', chat: ['Chutney kamaal! Kal 10 bhejo', 'Shaam ki chai ke saath'], rep: '7', b1: '300', b1b: 'samose, din 1', sold: '60/300', soldb: 'samose bike', bw: '−₹1,800', c1: '₹18,000', c2: '60' } },
+      mithai: { name: 'Mithai', hi: 'मिठाई', region: 'North India', item: 'mithai ka dabba', itemHi: 'मिठाई का डब्बा', itemShort: 'Dabba', sells: 'ka bik raha hai', sellsHi: 'का बिक रहा है',
+        unit: 'dabba', unitHi: 'डब्बा', unitPl: 'dabbe', unitPlHi: 'डब्बे', P: 300, S: 140, Pc: 270, qty: 300, sampleOf: 'mithai ka', sampleHi: 'मिठाई का',
+        sig: '2–3 khaas mithaiyan', sigHi: 'दो-तीन ख़ास मिठाइयाँ', echo: 'Mithai, kya baat! Chaliye, aapki mithai ki kahani dekhte hain.', echoHi: 'मिठाई, क्या बात! चलिए, आपकी मिठाई की कहानी देखते हैं।',
+        o1: [['4–5 dabbe, padosiyon ko free sample', '4–5 dabbe + free sample', 'Main thodi mithai banaunga, padosiyon ko chakhaunga', 'Hafte mein 5 ghar dobara aaye — pehle asli customer.'],
+          ['50 dabbe, seedha Swiggy pe list', '50 dabbe, seedha Swiggy pe', 'Pachaas dabbe — seedha Swiggy', '38 dabbe kharab, ₹5,000 ka saman doob gaya.', 'Is raaste pe 38 dabbe kharab hue, ₹5,000 doob gaye.', 'इस रास्ते पे 38 डब्बे खराब हुए, 5000 रुपये डूब गए।'],
+          ['Pehle badi bhatti aur saanche', 'Pehle badi bhatti', 'Pehle badi bhatti lagwaunga', '₹30,000 bhatti mein phase, mahine mein sirf 25 order.', 'Is raaste pe ₹30,000 bhatti mein phans gaye.', 'इस रास्ते पे 30000 रुपये भट्टी में फँस गए।']],
+        fA: [['Din 1: ghar ki rasoi, bas 5 dabbe.', 'पहला दिन: घर की रसोई, बस पाँच डब्बे।'], SAMPLE, ['Raat tak 7 log bole: “aur chahiye!”', 'रात तक सात लोग बोले: और चाहिए!'], ['Hafte mein 5 ghar dobara aaye — asli customer.', 'हफ़्ते में पाँच घर दोबारा आए — असली कस्टमर।']],
+        fB: [['Din 1: seedha 50 dabbe taiyaar.', 'पहला दिन: सीधा 50 डब्बे तैयार।'], SWIGGY, ['Shaam tak sirf 12 dabbe bike.', 'शाम तक सिर्फ़ 12 डब्बे बिके।'], ['38 dabbe kharab — ₹5,000 doob gaye.', '38 डब्बे खराब — 5000 रुपये डूब गए।']],
+        fC: [['Pehle ₹30,000 ki badi bhatti aur saanche.', 'पहले 30000 की बड़ी भट्टी और साँचे।'], SPENT, ['Pehle mahine sirf 25 order.', 'पहले महीने सिर्फ़ 25 ऑर्डर।'], ['Bhatti khaali, paisa phasa.', 'भट्टी खाली, पैसा फँसा।']],
+        v: { a1: '5', a1b: 'dabbe, bas', msgs: '7 naye msg', chat: ['Ladoo ekdum ghar jaise!', 'Tyohaar pe 10 dabbe chahiye'], rep: '5', b1: '50', b1b: 'dabbe, din 1', sold: '12/50', soldb: 'dabbe bike', bw: '−₹5,000', c1: '₹30,000', c2: '25' } },
+      dosa: { name: 'Dosa', hi: 'डोसा', region: 'South India', item: 'masala dosa', itemHi: 'मसाला डोसा', itemShort: 'Dosa', sells: 'ka bik raha hai', sellsHi: 'का बिक रहा है',
+        unit: 'plate', unitHi: 'प्लेट', unitPl: 'plate', unitPlHi: 'प्लेट', P: 140, S: 45, Pc: 120, qty: 700, sampleOf: 'dosa ka', sampleHi: 'डोसे का',
+        sig: 'masala dosa aur ek khaas chutney', sigHi: 'मसाला डोसा और एक ख़ास चटनी', echo: 'Dosa, badhiya! Aapke dosa ki kahani taiyaar hai.', echoHi: 'डोसा, बढ़िया! आपके डोसे की कहानी तैयार है।',
+        o1: [['15–20 dosa, padosiyon ko free sample', '15–20 dosa + free sample', 'Main thode dosa banaunga, padosiyon ko khilaunga', 'Hafte mein 6 log dobara aaye — pehle asli customer.'],
+          ['150 dosa ka batter, seedha Swiggy pe list', '150 dosa, seedha Swiggy pe', 'Dedh sau dosa — seedha Swiggy', '120 dosa ka batter waste, ₹2,400 doob gaye.', 'Is raaste pe 120 dosa ka batter bekaar gaya, ₹2,400 doob gaye.', 'इस रास्ते पे 120 डोसे का बैटर बेकार गया, 2400 रुपये डूब गए।'],
+          ['Pehle commercial tawa aur grinder', 'Pehle commercial tawa', 'Pehle bada tawa aur grinder lunga', '₹22,000 tawa-grinder mein phase, mahine mein sirf 45 order.', 'Is raaste pe ₹22,000 tawa aur grinder mein phans gaye.', 'इस रास्ते पे 22000 रुपये तवे और ग्राइंडर में फँस गए।']],
+        fA: [['Din 1: ghar ka tawa, bas 18 dosa.', 'पहला दिन: घर का तवा, बस 18 डोसे।'], ['Padosiyon ko free sample — “khaa ke batana!”', 'पड़ोसियों को फ्री सैंपल — खा के बताना!'], ['Raat tak 8 log bole: “aur chahiye!”', 'रात तक आठ लोग बोले: और चाहिए!'], ['Hafte mein 6 log dobara aaye — asli customer.', 'हफ़्ते में छह लोग दोबारा आए — असली कस्टमर।']],
+        fB: [['Din 1: seedha 150 dosa ka batter taiyaar.', 'पहला दिन: सीधा 150 डोसे का बैटर तैयार।'], SWIGGY, ['Shaam tak sirf 30 dosa bike.', 'शाम तक सिर्फ़ 30 डोसे बिके।'], ['120 dosa ka batter waste — ₹2,400 doob gaye.', '120 डोसे का बैटर वेस्ट — 2400 रुपये डूब गए।']],
+        fC: [['Pehle ₹22,000 ka commercial tawa aur grinder.', 'पहले 22000 का कमर्शियल तवा और ग्राइंडर।'], SPENT, ['Pehle mahine sirf 45 order.', 'पहले महीने सिर्फ़ 45 ऑर्डर।'], ['Tawa thanda, paisa phasa.', 'तवा ठंडा, पैसा फँसा।']],
+        v: { a1: '18', a1b: 'dosa, bas', msgs: '8 naye msg', chat: ['Chutney ekdum Chennai jaisi!', 'Sunday ko 6 dosa bhejna'], rep: '6', b1: '150', b1b: 'dosa, din 1', sold: '30/150', soldb: 'dosa bike', bw: '−₹2,400', c1: '₹22,000', c2: '45' } }
+    };
+    this.TILES = ['biryani', 'snacks', 'mithai'];
+    // tiles = the 3 dishes most chosen/said for this video; their stories are pre-built. Anything else is made once by AI, then cached.
+    this.storyCache = { biryani: 1, snacks: 1, mithai: 1 };
+    this.DISH_ASK = 'Video pura hua! Ab batao — aap kya achha banate ho?'; this.DISH_ASK_HI = 'वीडियो पूरा हुआ! अब बताओ — आप क्या अच्छा बनाते हो?';
+    this.useDish('biryani');
+    this.TYPES = ['pot', 'boxes', 'pile', 'phone', 'chat', 'bin', 'machine', 'cal', 'cash', 'think', 'bill', 'big', 'people', 'tiffin', 'tired', 'up', 'down'];
+    this.CON = [
+      { k: 'small', label: 'Chhota shuru karo', ts: '0:35', kind: 'faisla' },
+      { k: 'signature', label: 'Ek signature dish', ts: '1:05', kind: 'sirf road' },
+      { k: 'cost', label: 'Asli kharcha jodo', ts: '1:42', kind: 'faisla' },
+      { k: 'channel', label: 'Apne customer, apna channel', ts: '2:10', kind: 'sirf road' }
+    ];
+    this.ST = {
+      idle: { status: 'Abhi nahi', bg: '#F1EFF4', fg: '#5D5A66', dot: '#C9C4D3', border: '#ECEAF1' },
+      shown: { status: 'Road pe dikhaya', bg: '#EEF0FA', fg: '#3E4A86', dot: '#8C97D6', border: '#DCE0F3' },
+      checking: { status: 'Faisla baaki', bg: '#F2E8FD', fg: '#5B12B0', dot: '#7A1FE0', border: '#D9C2F7' },
+      solid: { status: 'Samajh aaya', bg: '#E3F5EC', fg: '#0B5C38', dot: '#12A160', border: '#BFE6D0' },
+      misread: { status: 'Galat samjha', bg: '#FDE9E6', fg: '#A11B12', dot: '#D93A2B', border: '#F6C9C2' },
+      fixed: { status: 'Theek ho gaya', bg: '#EADCFD', fg: '#4A0F94', dot: '#4A0F94', border: '#D9C2F7' },
+      shaky: { status: 'Kachcha', bg: '#FFF1D6', fg: '#7A4B00', dot: '#E09A1A', border: '#F5DDB0' }
+    };
+    const s0 = this.fresh('coach');
+    s0.nodes = [{ id: 'start' }]; s0.cur = -1; s0.mode = 'dish'; s0.bubTag = 'AMAN'; s0.bubble = this.DISH_ASK; s0.hi = this.DISH_ASK_HI; s0.expr = 'offer';
+    this.state = s0;
+  }
+
+  fresh(phase) {
+    return { phase: phase || 'video', vt: 0, clip: null, nodes: [], cur: -1, mode: null, bubTag: '', bubble: '', hi: '', seq: 0, expr: 'wave', tries: {}, seen: {}, filmCur: null, mv: null, mic: null, tagged: {}, ended: false, rewinding: null, full: false,
+      toast: null, saved: false, reminder: false, narr: '', concepts: { small: 'idle', signature: 'idle', cost: 'idle', channel: 'idle' }, log: [], speaking: false, busy: false, sound: true, voiceName: '', voiceChecked: false,
+      dish: null, dishVia: '', dishSaid: '', dishSrc: '', micFor: null, events: [], report: false, ideas: {} };
+  }
+  // build the story road for one dish profile: same stops, rules and paths; words and money from the profile
+  useDish(id) {
+    const D = this.DISH[id] || this.DISH.biryani; this.dishId = this.DISH[id] ? id : 'biryani'; this.D = D;
+    const f = (n) => Number(n).toLocaleString('en-IN');
+    const comm = (p) => Math.round(p * 0.25); const off = (p) => Math.round(p * 0.1);
+    const A = D.P - D.S - comm(D.P) - 15 - off(D.P) - 8; const B = D.P - D.S - comm(D.P) - 10 - 8; const C = D.Pc - D.S - comm(D.Pc) - 15 - off(D.Pc) - 8;
+    const qC = Math.round(D.qty * 1.25); const thought = (D.P - D.S) * D.qty; const Am = A * D.qty; const Bm = B * D.qty; const Cm = C * qC;
+    this.M = { A, B, C, qC, thought, Am, Bm, Cm, gap: D.P - D.S };
+    const ask = this.ASKT, askHi = this.ASKH, bar = this.barF, u = D.unit, uH = D.unitHi;
+    const R = '#D93A2B', G = '#12A160', INK = '#2A0E55';
+    const bl = (rows, col) => rows.map((r, i) => ({ t: r[0], v: r[1], fw: i === 6 ? 800 : 500, col: i === 6 ? col : '#2A2730', top: i === 6 ? '4px' : '0px', bt: i === 6 ? '1.5px' : '0px' }));
+    const rows = (price, pack, offer, left) => [[D.itemShort, '₹' + price], ['Saman', '−' + D.S], ['Commission', '−' + comm(price)], ['Packing', '−' + pack], ['Offer', String(offer ? '−' + offer : 0)], ['Gas', '−8'], ['Asli bachat', '₹' + left]];
+    const rowsA = rows(D.P, 15, off(D.P), A), rowsB = rows(D.P, 10, 0, B), rowsC = rows(D.Pc, 15, off(D.Pc), C);
+    const o1 = D.o1; const opt1 = (k, i, ok) => { const o = o1[i]; const x = { key: k, label: o[0], ok: ok, short: o[1], said: o[2], res: o[3] }; if (!ok) { x.after = o[4] + ask; x.afterHi = o[5] + askHi; } return x; };
+    this.P = [
+      { id: 'p1', kind: 'decision', rule: 'small', tag: 'PADAAV 1 · DIN 1', title: 'Pehla din', line: 'Kal se ' + D.name.toLowerCase() + ' ka kaam shuru — pehla faisla.', clip: [35000, 54000], clipLabel: '0:35 – 0:54',
+        ask: 'Kal se ' + D.name.toLowerCase() + ' shuru kar rahe ho. Pehle din kya karoge?', askHi: 'कल से ' + D.hi + ' शुरू कर रहे हो। पहले दिन क्या करोगे?',
+        right: 'Sahi raasta! Chhota shuru kiya, asli customer mile.', rightHi: 'सही रास्ता! छोटा शुरू किया, असली कस्टमर मिले।',
+        rightAfter: 'Ab sahi raasta mila! Thoda banao, pehle chakhao.', rightAfterHi: 'अब सही रास्ता मिला! थोड़ा बनाओ, पहले चखाओ।',
+        opts: [opt1('A', 0, true), opt1('B', 1, false), opt1('C', 2, false)] },
+      { id: 'p2', kind: 'info', rule: 'signature', tag: 'PADAAV 2 · HAFTA 1', title: 'Menu chhota, naam bada', line: D.sig + ' — log usi se yaad rakhenge.',
+        say: 'Hafta 1: menu chhota rakho — ' + D.sig + '. Log aapko usi se yaad rakhenge.', sayHi: 'पहला हफ़्ता: मेन्यू छोटा रखो, ' + D.sigHi + '। लोग आपको उसी से याद रखेंगे।' },
+      { id: 'p3', kind: 'decision', rule: 'cost', tag: 'PADAAV 3 · MAHINA 1', title: 'Pehla hisaab', line: 'App pe ' + D.item + ' ₹' + D.P + ', saman ₹' + D.S + '.', clip: [102000, 114000], clipLabel: '1:42 – 1:54',
+        ask: 'App pe ' + D.item + ' ₹' + D.P + ' ' + D.sells + ', saman ₹' + D.S + ' ka. Aap kya karoge?', askHi: 'ऐप पे ' + D.itemHi + ' ' + D.P + ' रुपये ' + D.sellsHi + ', सामान ' + D.S + ' रुपये का। आप क्या करोगे?',
+        right: 'Bilkul! Pehle hisaab, phir price — ab har ' + u + ' ₹' + B + '.', rightHi: 'बिल्कुल! पहले हिसाब, फिर प्राइस — अब हर ' + uH + ' ' + B + ' रुपये।',
+        rightAfter: 'Ab pakka! Commission, packing, offer, gas — sab jod ke hi munafa.', rightAfterHi: 'अब पक्का! कमीशन, पैकिंग, ऑफ़र, गैस — सब जोड़ के ही मुनाफ़ा।',
+        opts: [
+          { key: 'A', label: '₹' + (D.P - D.S) + ' bach raha hai — aur orders lao', ok: false, short: '₹' + (D.P - D.S) + ' bach raha hai', said: '₹' + (D.P - D.S) + ' toh bach hi raha hai', res: 'Socha ₹' + f(thought) + '… haath mein aaye ₹' + f(Am) + '.',
+            bar: bar(D.P, D.S, off(D.P)), note: 'Socha ₹' + (D.P - D.S) + ' · asli ₹' + A + ' har ' + u, after: 'Socha tha ₹' + f(thought) + ', haath aaye sirf ₹' + f(Am) + '.' + ask, afterHi: 'सोचा था ' + thought + ' रुपये, हाथ आए सिर्फ़ ' + Am + ' रुपये।' + askHi },
+          { key: 'B', label: 'Pehle saare kharche jodo, phir price tay karo', ok: true, short: 'Pehle saare kharche jodo', said: 'Pehle saara kharcha jodunga', res: 'Hisaab ke baad ₹' + B + ' har ' + u + ' — mahine ke ₹' + f(Bm) + '.',
+            bar: bar(D.P, D.S, 0, 10), note: 'Offer band, sasta packing · ₹' + B + ' har ' + u },
+          { key: 'C', label: '₹' + D.Pc + ' kar do, zyada bikega', ok: false, short: '₹' + D.Pc + ' kar do', said: 'Daam kam kar dunga', res: 'Har ' + u + ' ₹' + C + ' — mahine ka munafa ₹' + f(Cm) + '.',
+            bar: bar(D.Pc, D.S, off(D.Pc)), note: '₹' + D.Pc + ' pe asli bachat sirf ₹' + C, after: 'Mehnat zyada, munafa sirf ₹' + C + ' ' + u + '.' + ask, afterHi: 'मेहनत ज़्यादा, मुनाफ़ा सिर्फ़ ' + C + ' रुपये प्रति ' + uH + '।' + askHi }] },
+      { id: 'p4', kind: 'info', rule: 'channel', tag: 'PADAAV 4 · MAHINA 2', title: 'Apne customer, apna channel', line: 'Regulars se WhatsApp pe seedha order — commission bachega.',
+        say: 'Mahina 2: regular customers se WhatsApp pe seedha order lo — har order pe commission bachega.', sayHi: 'दूसरा महीना: रेगुलर कस्टमर से व्हाट्सऐप पे सीधा ऑर्डर लो — हर ऑर्डर पे कमीशन बचेगा।' },
+      { id: 'p5', kind: 'info', rule: null, tag: 'ZAROORI', title: 'FSSAI registration', line: 'Basic registration online — ₹100 saal ka.',
+        say: 'Ek zaroori baat: FSSAI basic registration — online hota hai, ₹100 saal ka.', sayHi: 'एक ज़रूरी बात: FSSAI बेसिक रजिस्ट्रेशन ऑनलाइन होता है, सौ रुपये साल का।' },
+      { id: 'fin', kind: 'finish', tag: 'FINISH', title: 'Safar poora!', line: 'Aaj ka kaam: 10 logon ko ' + D.sampleOf + ' free sample.',
+        say: 'Safar poora! Aaj ka kaam bas ek: 10 logon ko ' + D.sampleOf + ' free sample.', sayHi: 'सफ़र पूरा! आज का काम बस एक: दस लोगों को ' + D.sampleHi + ' फ्री सैंपल।' }
+    ];
+    // "Kuch aur? Apna idea bolo": the user's own idea, mapped by AI to the nearest path; their numbers drive the mini-video
+    const IDEA1 = { biryani: [['20 plate karke padosiyon se review lete hain', '20', '20'], ['Seedha 150 plate banake Zomato pe daal dete hain', 150]],
+      snacks: [['50 samose karke padosiyon se review lete hain', '50', '50'], ['Seedha 500 samose banake Zomato pe daal dete hain', 500]],
+      mithai: [['8–10 dabbe karke padosiyon se review lete hain', '8–10', '8 से 10'], ['Seedha 80 dabbe banake Zomato pe daal dete hain', 80]],
+      dosa: [['25 dosa karke padosiyon se review lete hain', '25', '25'], ['Seedha 200 dosa banake Zomato pe daal dete hain', 200]] }[this.dishId];
+    const U1 = { biryani: ['plate', 'प्लेट', 'biki'], snacks: ['samose', 'समोसे', 'bike'], mithai: ['dabbe', 'डब्बे', 'bike'], dosa: ['dosa', 'डोसे', 'bike'] }[this.dishId];
+    this.U1 = U1;
+    this.IDEAS = {
+      p1: [{ said: IDEA1[0][0], maps: 0, qty: IDEA1[0][1], qtyHi: IDEA1[0][2], short: IDEA1[0][1] + ' ' + U1[0] + ' + padosiyon ka review' },
+        { said: IDEA1[1][0], maps: 1, n: IDEA1[1][1], short: 'Seedha ' + IDEA1[1][1] + ' ' + U1[0] + ', Zomato pe' }],
+      p3: [{ said: '₹' + (D.P - D.S) + ' toh bach raha hai, aur orders laayenge', maps: 0, short: '₹' + (D.P - D.S) + ' bach raha hai, aur orders' },
+        { said: 'Pehle commission, packing sab jodke daam rakhenge', maps: 1, short: 'Pehle commission, packing jodke daam' }]
+    };
+    const v = D.v; const s = (a) => ({ sub: a[0], hi: a[1] });
+    this.FILMS = {
+      p1A: [
+        Object.assign(s(D.fA[0]), { bg: '#FFF1E0', props: [{ t: 'pot', x: 34, y: 98, s: 1.25 }, { t: 'boxes', x: 192, y: 150, s: 1.2 }, { t: 'big', x: 200, y: 40, a: v.a1, b: v.a1b, col: INK }] }),
+        Object.assign(s(D.fA[1]), { bg: '#EAF6EE', props: [{ t: 'tiffin', x: 44, y: 96, s: 1.3 }, { t: 'people', x: 146, y: 128, s: 1.25 }, { t: 'think', x: 150, y: 22, a: 'Chakh ke batana!' }] }),
+        Object.assign(s(D.fA[2]), { bg: '#EEF3FF', props: [{ t: 'phone', x: 30, y: 44, a: 'WHATSAPP', b: v.msgs, c: 'aaj raat', col: G }, { t: 'chat', x: 150, y: 76, a: v.chat[0], b: v.chat[1] }] }),
+        Object.assign(s(D.fA[3]), { bg: '#E3F5EC', props: [{ t: 'cal', x: 40, y: 64, a: 'HAFTA 1', b: v.rep, c: 'dobara aaye' }, { t: 'up', x: 200, y: 26 }, { t: 'people', x: 160, y: 128, s: 1.2 }] })],
+      p1B: [
+        Object.assign(s(D.fB[0]), { bg: '#FFF1E0', props: [{ t: 'pile', x: 30, y: 84, s: 1.2 }, { t: 'big', x: 214, y: 66, a: v.b1, b: v.b1b, col: INK }] }),
+        Object.assign(s(D.fB[1]), { bg: '#FFF4E6', props: [{ t: 'phone', x: 40, y: 44, a: 'FOOD APP', b: 'Listing live', c: '0 reviews', col: '#B5520C' }, { t: 'think', x: 170, y: 70, a: 'Order kab aayenge?' }] }),
+        Object.assign(s(D.fB[2]), { bg: '#F4F0FA', props: [{ t: 'big', x: 34, y: 66, a: v.sold, b: v.soldb, col: R }, { t: 'down', x: 214, y: 80 }] }),
+        Object.assign(s(D.fB[3]), { bg: '#FDECEA', props: [{ t: 'bin', x: 56, y: 82, s: 1.25 }, { t: 'cash', x: 200, y: 110, a: v.bw, col: R }] })],
+      p1C: [
+        Object.assign(s(D.fC[0]), { bg: '#EEF1F6', props: [{ t: 'machine', x: 40, y: 74, s: 1.3, a: v.c1 }, { t: 'think', x: 184, y: 36, a: 'Bada setup!' }] }),
+        Object.assign(s(D.fC[1]), { bg: '#FFF4E6', props: [{ t: 'cash', x: 36, y: 116, s: 1.15, a: '−' + v.c1, col: R }, { t: 'think', x: 180, y: 46, a: 'Ab order aayenge!' }] }),
+        Object.assign(s(D.fC[2]), { bg: '#F4F0FA', props: [{ t: 'cal', x: 56, y: 56, s: 1.15, a: 'MAHINA 1', b: v.c2, c: 'order' }, { t: 'down', x: 206, y: 84 }] }),
+        Object.assign(s(D.fC[3]), { bg: '#FDECEA', props: [{ t: 'machine', x: 30, y: 86, s: 1.15, a: 'KHAALI' }, { t: 'tired', x: 214, y: 80, s: 1.25 }] })],
+      p3A: [
+        { bg: '#FFF4E6', sub: D.itemShort + ' ₹' + D.P + ', saman ₹' + D.S + ' — “₹' + (D.P - D.S) + ' bacha!”', hi: D.itemHi + ' ' + D.P + ' रुपये, सामान ' + D.S + ' — ' + (D.P - D.S) + ' बचा!', props: [{ t: 'phone', x: 34, y: 44, a: 'ORDER', b: D.itemShort + ' ₹' + D.P, c: 'saman ₹' + D.S, col: '#7A1FE0' }, { t: 'think', x: 166, y: 70, a: '₹' + (D.P - D.S) + ' munafa!' }] },
+        { bg: '#EEF3FF', sub: 'Mahine bhar ' + f(D.qty) + ' ' + D.unitPl + ' ka order.', hi: 'महीने भर ' + D.qty + ' ' + D.unitPlHi + ' का ऑर्डर।', props: [{ t: 'pile', x: 30, y: 84, s: 1.2 }, { t: 'big', x: 214, y: 66, a: f(D.qty), b: D.unitPl + ', 1 mahina', col: INK }] },
+        { bg: '#F4F0FA', sub: 'App ka hisaab: asli bachat ₹' + A + ' ' + u + '.', hi: 'ऐप का हिसाब: असली बचत ' + A + ' रुपये प्रति ' + uH + '।', props: [{ t: 'bill', x: 108, y: 20, lines: bl(rowsA, R) }] },
+        { bg: '#FDECEA', sub: 'Socha ₹' + f(thought) + '… mila ₹' + f(Am) + '.', hi: 'सोचा ' + thought + ' रुपये… मिला ' + Am + '।', props: [{ t: 'think', x: 24, y: 34, a: 'Socha ₹' + f(thought) }, { t: 'down', x: 44, y: 136 }, { t: 'cash', x: 204, y: 118, a: '₹' + f(Am), col: R }] }],
+      p3B: [
+        { bg: '#EEF3FF', sub: 'Pehle saare kharche likhe — bachat sirf ₹' + A + '.', hi: 'पहले सारे खर्चे लिखे — बचत सिर्फ़ ' + A + '।', props: [{ t: 'bill', x: 108, y: 20, lines: bl(rowsA, '#B86E00') }] },
+        { bg: '#FFF4E6', sub: 'Offer band, sasta packing → ₹' + B + ' ' + u + '.', hi: 'ऑफ़र बंद, सस्ती पैकिंग — ' + B + ' रुपये प्रति ' + uH + '।', props: [{ t: 'bill', x: 34, y: 20, lines: bl(rowsB, G) }, { t: 'think', x: 192, y: 64, s: 0.95, a: 'Offer band!' }] },
+        { bg: '#EAF6EE', sub: 'Utne hi ' + f(D.qty) + ' ' + D.unitPl + ' ka order.', hi: 'उतने ही ' + D.qty + ' ' + D.unitPlHi + ' का ऑर्डर।', props: [{ t: 'pile', x: 30, y: 84, s: 1.2 }, { t: 'big', x: 214, y: 66, a: f(D.qty), b: D.unitPl + ', utne hi', col: INK }] },
+        { bg: '#E3F5EC', sub: 'Mahine ke end ₹' + f(Bm) + ' — pakka munafa.', hi: 'महीने के एंड ' + Bm + ' रुपये — पक्का मुनाफ़ा।', props: [{ t: 'cash', x: 40, y: 108, s: 1.2, a: '₹' + f(Bm), col: G }, { t: 'up', x: 206, y: 70 }] }],
+      p3C: [
+        { bg: '#FFF4E6', sub: 'Price ghata ke ₹' + D.Pc + ' kiya.', hi: 'प्राइस घटा के ' + D.Pc + ' रुपये किया।', props: [{ t: 'phone', x: 40, y: 44, a: 'PRICE', b: '₹' + D.P + ' → ₹' + D.Pc, c: 'sasta!', col: '#B5520C' }, { t: 'think', x: 170, y: 70, a: 'Zyada bikega!' }] },
+        { bg: '#EEF3FF', sub: 'Order badhe — ' + f(qC) + ' ' + D.unitPl + '.', hi: 'ऑर्डर बढ़े — ' + qC + ' ' + D.unitPlHi + '।', props: [{ t: 'pile', x: 30, y: 84, s: 1.2 }, { t: 'big', x: 214, y: 44, a: f(qC), b: D.unitPl, col: INK }, { t: 'up', x: 212, y: 146, s: 0.8 }] },
+        { bg: '#F4F0FA', sub: 'Par bachat sirf ₹' + C + ' ' + u + '.', hi: 'पर बचत सिर्फ़ ' + C + ' रुपये प्रति ' + uH + '।', props: [{ t: 'bill', x: 108, y: 20, lines: bl(rowsC, R) }] },
+        { bg: '#FDECEA', sub: 'Zyada mehnat, munafa sirf ₹' + f(Cm) + '.', hi: 'ज़्यादा मेहनत, मुनाफ़ा सिर्फ़ ' + Cm + ' रुपये।', props: [{ t: 'tired', x: 50, y: 78, s: 1.3 }, { t: 'cash', x: 200, y: 110, a: '₹' + f(Cm), col: R }] }]
+    };
+  }
+  ev(o) { if (!this.t0) this.t0 = Date.now(); const t = Date.now() - this.t0; this.setState((s) => ({ events: s.events.concat([Object.assign({ t: this.fmtT(t) }, o)]) })); }
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const ss = window.speechSynthesis;
+    if (!ss) { this.setState({ voiceChecked: true }); return; }
+    const pick = () => {
+      let vs = []; try { vs = ss.getVoices() || []; } catch (e) { vs = []; }
+      const hiV = vs.filter((v) => /^hi/i.test(v.lang || ''));
+      this.voice = hiV.find((v) => /google/i.test(v.name)) || hiV[0] || null;
+      this.setState({ voiceName: this.voice ? this.voice.name : '', voiceChecked: vs.length > 0 || this.state.voiceChecked });
+    };
+    pick();
+    try { ss.addEventListener('voiceschanged', pick); } catch (e) { ss.onvoiceschanged = pick; }
+    this.later(() => this.setState({ voiceChecked: true }), 2500);
+  }
+  componentWillUnmount() { this.gone = true; this.clearAll(); this.hush(); }
+  rm() { return !!(this.mq && this.mq.matches); }
+  later(fn, ms) { const id = setTimeout(fn, ms); this.timers.push(id); return id; }
+  clearFlow() { this.timers.forEach((t) => clearTimeout(t)); this.timers = []; if (this.iv) { clearInterval(this.iv); this.iv = null; } this.tok++; }
+  clearAll() { this.clearFlow(); if (this.autoIv) { clearInterval(this.autoIv); this.autoIv = null; } }
+  showToast(m) { this.setState({ toast: m }); this.later(() => this.setState({ toast: null }), 2600); }
+  say(t) { this.setState({ narr: t }); }
+  schedule(fn, ms) { const t = this.tok; this.later(() => { if (t === this.tok) fn(); }, ms); }
+  mark(k, st, text) {
+    this.setState((s) => { const c = Object.assign({}, s.concepts); if (k) c[k] = st; return { concepts: c, log: [{ text: text, dot: this.ST[st].dot }].concat(s.log).slice(0, 5) }; });
+  }
+
+  // voice: Chrome's Hindi voice speaks the Devanagari line; the bubble shows Roman Hinglish
+  ss() { return typeof window !== 'undefined' && window.speechSynthesis ? window.speechSynthesis : null; }
+  stopTalkTimers() { ['talkT', 'startT', 'capT'].forEach((k) => { if (this[k]) { clearTimeout(this[k]); this[k] = null; } }); if (this.pollT) { clearInterval(this.pollT); this.pollT = null; } }
+  hush() { const ss = this.ss(); try { if (ss) ss.cancel(); } catch (e) { /* ignore */ } this.stopTalkTimers(); this.pendingDone = null; this.talkTok++; if (!this.gone) this.setState({ speaking: false, busy: false }); }
+  est(hi, text) { return Math.max(1400, (hi || text || '').length * 62 + 400); }
+  // every line is one utterance; onDone runs when the voice actually finishes (or the estimate, with no voice)
+  talk(hi, text, onDone) {
+    const est = this.est(hi, text);
+    const ss = this.ss(); const my = ++this.talkTok; let fired = false;
+    try { if (ss) ss.cancel(); } catch (e) { /* ignore */ }
+    this.stopTalkTimers();
+    this.pendingDone = onDone || null;
+    const done = () => {
+      if (my !== this.talkTok || fired) return; fired = true;
+      this.stopTalkTimers();
+      this.setState({ speaking: false, busy: false }); const cb = this.pendingDone; this.pendingDone = null; if (cb) cb();
+    };
+    this.setState({ busy: true });
+    if (ss && this.state.sound && hi && this.voice) {
+      // the line ends when Chrome says it has stopped speaking, never on a guess
+      let started = false;
+      const u = new SpeechSynthesisUtterance(hi); u.lang = 'hi-IN'; u.voice = this.voice; u.rate = 1.0; this.utt = u;
+      u.onstart = () => { if (my === this.talkTok) { started = true; this.setState({ speaking: true }); } };
+      u.onend = () => { if (started) done(); }; u.onerror = (e) => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; done(); };
+      this.later(() => { if (my !== this.talkTok) return; try { ss.speak(u); } catch (e) { done(); } }, 80);
+      this.pollT = setInterval(() => { if (my !== this.talkTok) { clearInterval(this.pollT); return; } if (started && !ss.speaking && !ss.pending) done(); }, 250);
+      this.startT = setTimeout(() => { if (!started && my === this.talkTok) { this.setState({ speaking: true }); this.talkT = setTimeout(done, est); } }, 2500);
+      this.capT = setTimeout(done, est * 2.5 + 6000);
+    } else { this.setState({ speaking: true }); this.talkT = setTimeout(done, est); }
+    return est;
+  }
+  after(fn, ms) { const t = this.tok; return () => { if (t === this.tok) this.schedule(fn, ms == null ? 600 : ms); }; }
+  speak(tag, text, expr, mode, hi, onDone) {
+    this.setState((s) => ({ bubTag: tag, bubble: text, hi: hi || '', expr: expr, mode: mode, seq: s.seq + 1 }));
+    return this.talk(hi, text, onDone);
+  }
+  replay() { if (this.state.phase === 'coach' && !this.state.mv) this.talk(this.state.hi, this.state.bubble, this.pendingDone); }
+  toggleSound() {
+    const on = !this.state.sound; this.setState({ sound: on });
+    if (!on) { const cb = this.pendingDone; this.hush(); if (cb) this.later(cb, 900); }
+  }
+
+  // video
+  playVideo() {
+    this.clearFlow(); this.hush();
+    const keep = { sound: this.state.sound, voiceName: this.state.voiceName, voiceChecked: this.state.voiceChecked, narr: this.state.narr };
+    this.setState(Object.assign(this.fresh('video'), keep));
+    this.iv = setInterval(() => {
+      const vt = this.state.vt + 250;
+      if (vt >= 180000) { this.startCoach(); return; }
+      this.setState({ vt: vt });
+    }, 250);
+  }
+  cueAt(t) { const c = this.CUES.find((x) => t >= x[0] && t < x[1]); return c ? c[2] : ''; }
+  fmtT(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+  // story road
+  startCoach() {
+    this.clearFlow(); this.t0 = Date.now(); this.useDish('biryani');
+    this.setState({ phase: 'coach', vt: 180000, clip: null, nodes: [{ id: 'start' }], cur: -1, tries: {}, seen: {}, filmCur: null, mv: null, mic: null, tagged: {}, ended: false, rewinding: null,
+      dish: null, dishVia: '', dishSaid: '', dishSrc: '', micFor: null, events: [], report: false, ideas: {}, saved: false, concepts: { small: 'idle', signature: 'idle', cost: 'idle', channel: 'idle' }, log: [] });
+    this.speak('AMAN', this.DISH_ASK, 'offer', 'dish', this.DISH_ASK_HI);
+  }
+  // personalise: a tile (top-3 dish) or "Kuch aur" by voice → that dish's story; tiles are pre-built, a new dish is made once and cached
+  pickDish(id, via, said) {
+    const s = this.state; if (s.mode !== 'dish' && !(via === 'voice' && s.mode === 'listen')) return;
+    const cached = !!this.storyCache[id]; this.storyCache[id] = 1;
+    const src = via === 'tile' ? 'cache hit (top-3 tile, pehle se bani)' : cached ? 'cache hit (pehle kisi ne yahi bola tha)' : 'AI ne abhi banayi → cache mein save';
+    this.useDish(id); const D = this.D;
+    this.setState({ dish: id, dishVia: via, dishSaid: said || D.name, dishSrc: src, mic: null, micFor: null });
+    this.ev(via === 'voice' ? { step: 'dish', said: said, ai_mapped_to: id, region: D.region, story: src } : { step: 'dish', tile: D.name === 'Samose' ? 'Snacks' : D.name, story: src });
+    this.speak('AMAN', D.echo, 'cheer', 'echo', D.echoHi, this.after(() => this.reveal(0), 500));
+  }
+  heardDish(said, id) {
+    const s = this.state; if (s.mode !== 'listen' || s.micFor !== 'dish') return;
+    const cached = !!this.storyCache[id];
+    this.setState({ mic: { stage: 'heard', text: said, dish: id, cached: cached } });
+    this.schedule(() => this.pickDish(id, 'voice', said), cached ? 1000 : 2400);
+  }
+  reveal(i) {
+    const p = this.P[i]; if (!p) return;
+    this.setState((s) => ({ nodes: s.nodes.concat([{ id: p.id }]), cur: i, filmCur: null, mic: null }));
+    if (p.kind === 'decision') {
+      this.speak('AMAN · ' + p.tag, p.ask, 'offer', 'ask', p.askHi);
+      this.mark(p.rule, 'checking', 'Faisla: “' + p.title + '” (video ' + this.fmtT(p.clip[0]) + ' wala rule) — 3 raaste');
+    } else if (p.kind === 'info') {
+      this.speak('AMAN · ' + p.tag, p.say, 'explain', 'say', p.sayHi, this.after(() => this.reveal(i + 1), 700));
+      if (p.rule) this.mark(p.rule, 'shown', 'Road pe dikhaya: ' + p.title + ' (faisla nahi — video mein bas jaankari thi)');
+    } else {
+      const missed = ['p1', 'p3'].some((id) => (this.state.tries[id] || []).some((j) => !this.P.find((q) => q.id === id).opts[j].ok));
+      const head = missed ? ['Badhiya! Ek jagah atke the, par ab woh bhi clear. ', 'बढ़िया! एक जगह अटके थे, पर अब वो भी क्लियर। '] : ['Shabaash! Aapne video bahut achhe se samjha. ', 'शाबाश! आपने वीडियो बहुत अच्छे से समझा। '];
+      this.speak('AMAN · FINISH', head[0] + p.say.replace('Safar poora! ', ''), 'cheer', 'done', head[1] + p.sayHi.replace('सफ़र पूरा! ', '')); this.setState({ saved: true, report: true });
+      this.ev({ step: 'finish', understood: !missed ? 'sab pehli baar mein' : 'ek galti, phir khud theek' });
+      this.mark(null, 'solid', 'Safar poora — pehla kadam tay: 10 logon ko free sample');
+    }
+  }
+  choose(i, k, viaVoice, idea) {
+    const s = this.state; const p = this.P[i];
+    if ((s.mode !== 'ask' && !(viaVoice && s.mode === 'listen')) || s.cur !== i) return;
+    const tr = s.tries[p.id] || []; if (tr.indexOf(k) >= 0) return;
+    const o = p.opts[k]; const fid = p.id + o.key;
+    let info = null;
+    if (idea) { info = this.ideaInfo(p, o, idea); if (info.film) this.FILMS[fid] = info.film; }
+    this.setState({ tries: Object.assign({}, s.tries, { [p.id]: tr.concat([k]) }), nodes: s.nodes.concat([{ id: 'f:' + fid }]), filmCur: fid, mic: null,
+      ideas: Object.assign({}, s.ideas, { [fid]: info }) });
+    if (info) this.ev({ step: p.id, rule: p.clipLabel.split(' ')[0] + ' ' + p.rule, said: idea.said, ai_mapped_to: o.key + ' · ' + o.short, user_numbers: info.nums || 'none', via: 'voice' });
+    this.speak('AMAN', 'Chalo dekhein, is raaste pe kya hota hai — neeche video dabao.', 'down', 'film', 'चलो देखें, इस रास्ते पे क्या होता है — नीचे वीडियो दबाओ।');
+    this.mark(null, 'checking', 'Raasta ' + o.key + ': “' + o.short + '” → road pe uska video card');
+    if (!info) this.ev({ step: p.id, rule: p.clipLabel.split(' ')[0] + ' ' + p.rule, choice: o.key + ' · ' + o.short, via: viaVoice ? 'voice' : 'tap' });
+  }
+  // the user's own idea → nearest path; their numbers replace the story's numbers in that path's mini-video
+  ideaInfo(p, o, idea) {
+    const D = this.D; const U = this.U1; const f = (n) => Number(n).toLocaleString('en-IN');
+    const info = { key: o.key, said: idea.said, short: idea.short, res: o.res, after: o.after, afterHi: o.afterHi, nums: null, film: null };
+    if (p.id !== 'p1' || (!idea.qty && !idea.n)) return info;
+    const film = JSON.parse(JSON.stringify(this.FILMS[p.id + o.key]));
+    if (idea.qty) {
+      info.nums = idea.qty + ' ' + U[0];
+      film[0].sub = 'Din 1: aapka plan — ' + idea.qty + ' ' + U[0] + '.'; film[0].hi = 'पहला दिन: आपका प्लान — ' + idea.qtyHi + ' ' + U[1] + '।';
+      film[0].props = film[0].props.map((q) => (q.t === 'big' ? Object.assign({}, q, { a: idea.qty, b: U[0] + ', aapka plan' }) : q));
+      film[1].sub = 'Padosiyon se review: “chakh ke batana!”'; film[1].hi = 'पड़ोसियों से रिव्यू: चख के बताना!';
+    } else {
+      const v = D.v; const sold = parseInt(v.sold, 10); const n = idea.n; const waste = n - sold;
+      const base = parseInt(v.bw.replace(/[^0-9]/g, ''), 10); const b1 = parseInt(v.b1, 10);
+      const money = Math.round(base * waste / Math.max(1, b1 - sold) / 100) * 100;
+      info.nums = n + ' ' + U[0];
+      film[0].sub = 'Din 1: seedha ' + n + ' ' + U[0] + ' taiyaar.'; film[0].hi = 'पहला दिन: सीधा ' + n + ' ' + U[1] + ' तैयार।';
+      film[0].props = film[0].props.map((q) => (q.t === 'big' ? Object.assign({}, q, { a: String(n), b: U[0] + ', din 1' }) : q));
+      film[1].sub = 'Zomato pe list kiya — par koi jaanta nahi.'; film[1].hi = 'ज़ोमैटो पे लिस्ट किया — पर कोई जानता नहीं।';
+      film[1].props = film[1].props.map((q) => (q.t === 'phone' ? Object.assign({}, q, { a: 'ZOMATO' }) : q));
+      film[2].sub = 'Shaam tak sirf ' + sold + ' ' + U[0] + ' ' + U[2] + '.'; film[2].hi = 'शाम तक सिर्फ़ ' + sold + ' ' + U[1] + ' बिके।';
+      film[2].props = film[2].props.map((q) => (q.t === 'big' ? Object.assign({}, q, { a: sold + '/' + n }) : q));
+      film[3].sub = waste + ' ' + U[0] + ' waste — ₹' + f(money) + ' doob gaye.'; film[3].hi = waste + ' ' + U[1] + ' वेस्ट — ' + money + ' रुपये डूब गए।';
+      film[3].props = film[3].props.map((q) => (q.t === 'cash' ? Object.assign({}, q, { a: '−₹' + f(money) }) : q));
+      info.res = waste + ' ' + U[0] + ' waste, ₹' + f(money) + ' ka saman doob gaya.';
+      info.after = 'Is raaste pe ' + waste + ' ' + U[0] + ' bekaar, ₹' + f(money) + ' doob gaye.' + this.ASKT; info.afterHi = 'इस रास्ते पे ' + waste + ' ' + U[1] + ' बेकार, ' + money + ' रुपये डूब गए।' + this.ASKH;
+    }
+    info.film = film; return info;
+  }
+  heardIdea(j) {
+    const s = this.state; const p = this.P[s.cur]; if (s.mode !== 'listen' || !p || !this.IDEAS[p.id]) return;
+    const idea = this.IDEAS[p.id][j]; const o = p.opts[idea.maps]; const i = s.cur;
+    this.setState({ mic: { stage: 'heard', text: idea.said, idea: j } });
+    const L = { A: 'ए', B: 'बी', C: 'सी' }[o.key];
+    this.speak('AMAN', 'Achha idea! Ye raasta ' + o.key + ' jaisa hai — aapke hi number se dekhte hain.', 'cheer', 'listen', 'अच्छा आइडिया! ये रास्ता ' + L + ' जैसा है — आपके ही नंबर से देखते हैं।', this.after(() => this.choose(i, idea.maps, true, idea), 250));
+    this.mark(null, 'checking', 'Apna idea: “' + idea.said + '” → AI ne raasta ' + o.key + ' se joda');
+  }
+  // voice mode (demo: the canvas can't open the mic, so the user picks what they "said")
+  openMic() { const md = this.state.mode; if (md !== 'ask' && md !== 'dish') return; this.hush(); this.setState({ mode: 'listen', micFor: md, mic: { stage: 'listen' }, expr: 'ear' }); this.schedule(() => this.setState({ mic: { stage: 'pick' } }), 1400); }
+  closeMic() { if (this.state.mode !== 'listen') return; this.clearFlow(); this.setState((s) => ({ mode: s.micFor || 'ask', micFor: null, mic: null, expr: 'offer' })); }
+  explore() { this.clearAll(); this.hush(); this.setState({ phase: 'browse', clip: null, mv: null }); this.showToast('Aapke liye agle videos'); }
+  heard(j) {
+    const s = this.state; const p = this.P[s.cur]; if (s.mode !== 'listen' || !p) return;
+    const o = p.opts[j];
+    this.setState({ mic: { stage: 'heard', text: o.said, k: j } });
+    const i = s.cur;
+    this.speak('AMAN', 'Samajh gaya — option ' + o.key + '.', 'cheer', 'listen', 'समझ गया — ऑप्शन ' + ({ A: 'ए', B: 'बी', C: 'सी' })[o.key] + '।', this.after(() => this.choose(i, j, true), 250));
+    this.mark(null, 'checking', 'Awaaz: “' + o.said + '” → AI ne option ' + o.key + ' samjha');
+  }
+  // mini-video player
+  openFilm(fid) {
+    const s = this.state; if (!fid || !this.FILMS[fid] || s.mv || s.clip || s.rewinding || s.phase !== 'coach') return;
+    this.clearFlow(); this.hush();
+    this.setState({ mv: { fid: fid, i: 0, t: 0, dur: this.FR, end: false } });
+    this.iv = setInterval(() => this.tickFilm(), 100);
+    this.playScene(fid, 0);
+  }
+  // a scene lasts exactly as long as its narration: the next scene starts when the voice ends
+  playScene(fid, i) {
+    const sc = this.FILMS[fid][i]; const ft = ++this.filmTok;
+    this.setState((s) => ({ mv: s.mv ? Object.assign({}, s.mv, { i: i, t: 0, dur: this.est(sc.hi, sc.sub) }) : s.mv }));
+    this.talk(sc.hi, sc.sub, () => this.later(() => { if (ft !== this.filmTok) return; if (i < 3) this.playScene(fid, i + 1); else this.endFilm(); }, 300));
+  }
+  tickFilm() { const m = this.state.mv; if (!m || m.end) return; if (m.t < m.dur) this.setState({ mv: Object.assign({}, m, { t: Math.min(m.dur, m.t + 100) }) }); }
+  endFilm() { const m = this.state.mv; if (!m || m.end) return; this.filmTok++; this.hush(); if (this.iv) { clearInterval(this.iv); this.iv = null; } this.setState({ mv: Object.assign({}, m, { i: 3, t: m.dur, end: true }) }); this.schedule(() => this.closeFilm(), 1500); }
+  stepFilm(d) { const m = this.state.mv; if (!m || m.end) return; const n = m.i + d; if (n > 3) { this.endFilm(); return; } this.hush(); this.playScene(m.fid, Math.max(0, n)); }
+  closeFilm() {
+    const m = this.state.mv; if (!m) return;
+    this.filmTok++; this.hush(); this.clearFlow();
+    const first = !this.state.seen[m.fid];
+    this.setState((s) => ({ mv: null, seen: Object.assign({}, s.seen, { [m.fid]: true }) }));
+    if (first && this.state.mode === 'film' && this.state.filmCur === m.fid) this.afterFilm(m.fid);
+    else if (['intro', 'say', 'result'].indexOf(this.state.mode) >= 0) this.schedule(() => this.nextNow(), 1200);
+  }
+  afterFilm(fid) {
+    const pi = this.P.findIndex((q) => q.id === fid.slice(0, 2)); const p = this.P[pi];
+    const k = p.opts.findIndex((o) => o.key === fid.slice(2)); const o = p.opts[k];
+    const wrongs = (this.state.tries[p.id] || []).filter((j) => !p.opts[j].ok).length;
+    if (o.ok) {
+      const st = wrongs === 0 ? 'solid' : wrongs === 1 ? 'fixed' : 'shaky';
+      this.speak('AMAN', wrongs === 0 ? p.right : p.rightAfter, 'cheer', 'result', wrongs === 0 ? p.rightHi : p.rightAfterHi, this.after(() => this.reveal(pi + 1), 700));
+      this.ev({ step: p.id, path: 'kaam bana', status: st });
+      this.mark(p.rule, st, { solid: '“' + p.title + '”: pehli baar mein sahi raasta → samajh aaya', fixed: '“' + p.title + '”: ek galat raasta dekha, phir khud sahi chuna → galti theek', shaky: '“' + p.title + '”: do galat raaste ke baad sahi → bacha hua option tha, abhi kachcha' }[st]);
+    } else {
+      const inf = this.state.ideas[fid]; this.speak('AMAN', inf ? inf.after : o.after, 'worried', 'again', inf ? inf.afterHi : o.afterHi);
+      this.mark(p.rule, 'misread', 'Galat raasta: “' + o.short + '” → ' + o.res);
+      this.ev({ step: p.id, path: 'nuksaan', status: 'misread' });
+    }
+  }
+  // rewind: the wrong branch winds back off the road; the next pick starts again from the decision
+  otherPath() {
+    const s = this.state; const p = this.P[s.cur]; if (s.mode !== 'again' || !p) return;
+    const nid = 'f:' + s.filmCur;
+    this.clearFlow();
+    this.setState({ rewinding: nid });
+    // the road finishes rewinding only when both the animation and Aman's line are done
+    let parts = 0;
+    const finish = () => { if (++parts < 2) return;
+      this.setState((q) => ({ nodes: q.nodes.filter((n) => n.id !== nid), rewinding: null, filmCur: null }));
+      this.speak('AMAN · ' + p.tag, 'Ab baaki raaston mein se chuno.', 'offer', 'ask', 'अब बाकी रास्तों में से चुनो।'); };
+    this.ev({ step: p.id, rewind: 'wapas faisle pe' });
+    this.speak('AMAN', 'Chalo, wapas faisle pe chalte hain.', 'rewind', 'rewind', 'चलो, वापस फ़ैसले पे चलते हैं।', this.after(finish, 150));
+    this.schedule(finish, 1300);
+  }
+  endRoad() {
+    const s = this.state; const p = this.P[s.cur]; if (s.mode !== 'again' || !p) return;
+    this.setState({ nodes: s.nodes.concat([{ id: 'end' }]), ended: true, saved: true, report: true });
+    this.ev({ step: p.id, ended_here: true });
+    this.speak('AMAN · RAASTA KHATAM', 'Theek hai, raasta yahin khatam. Video ka ' + p.clipLabel.split(' ')[0] + ' wala hissa ek baar zaroor dekhna.', 'explain', 'done', 'ठीक है, रास्ता यहीं खत्म। वीडियो का वो हिस्सा एक बार ज़रूर देखना।');
+    this.mark(null, 'misread', 'User ne raasta yahin khatam kiya → “' + p.title + '” abhi kachcha · kal ek chhota sawaal');
+  }
+  playTag() {
+    const s = this.state; const p = this.P[s.cur]; if (s.mode !== 'again' || !p || !p.clip) return;
+    this.clearFlow();
+    this.setState({ clip: { from: p.clip[0], to: p.clip[1], t: p.clip[0] }, full: false });
+    this.speak('AMAN', 'Upar dekho — video ka woh hissa chal raha hai.', 'point', 'clip', 'ऊपर देखो — वीडियो का वो हिस्सा चल रहा है।');
+    this.mark(null, 'checking', 'Video tag: ' + p.clipLabel + ' chalaya — sudhaar creator ki apni baat se');
+    this.ev({ step: p.id, clip_watched: p.clipLabel });
+    this.iv = setInterval(() => {
+      const c = this.state.clip; if (!c) return;
+      const t = c.t + 250;
+      if (t >= c.to) { this.stopClip(); return; }
+      this.setState({ clip: Object.assign({}, c, { t: t }) });
+    }, 250);
+  }
+  stopClip() {
+    const p = this.P[this.state.cur]; if (!this.state.clip || !p) return;
+    if (this.iv) { clearInterval(this.iv); this.iv = null; }
+    this.setState((s) => ({ clip: null, tagged: Object.assign({}, s.tagged, { [p.id]: true }) }));
+    this.speak('AMAN', 'Ab batao — doosra raasta chunoge, ya yahin khatam karein?', 'think', 'again', 'अब बताओ — दूसरा रास्ता चुनोगे, या यहीं खत्म करें?');
+  }
+  nextNow() { const s = this.state; if (['intro', 'say', 'result'].indexOf(s.mode) < 0) return; this.clearFlow(); this.hush(); this.reveal(s.cur + 1); }
+
+  // demo autoplay: waits for each moment, then acts like a tap
+  auto(steps) {
+    this.clearAll(); this.setState({ narr: '' }); this.playVideo();
+    let idx = 0; let wait = -1;
+    this.autoIv = setInterval(() => {
+      const st = steps[idx]; if (!st) { clearInterval(this.autoIv); this.autoIv = null; return; }
+      if (wait < 0) { if (st.when(this.state)) wait = Math.ceil(st.delay / 250); return; }
+      if (wait-- > 0) return;
+      wait = -1; idx++; if (st.say) this.say(typeof st.say === 'function' ? st.say() : st.say); if (st.act) st.act();
+    }, 250);
+  }
+  playU1() {
+    this.auto([
+      { when: (s) => s.phase === 'video', delay: 2500, say: 'User 1: video dekha (demo ke liye skip)', act: () => this.startCoach() },
+      { when: (s) => s.mode === 'dish' && !s.busy, delay: 900, say: 'User 1 tile dabata hai: “Biryani” (top-3 tile → kahani pehle se bani)', act: () => this.pickDish('biryani', 'tile') },
+      { when: (s) => s.mode === 'ask' && s.cur === 0 && !s.busy, delay: 900, say: 'Faisla 1 — User 1 bolkar jawab deta hai', act: () => this.openMic() },
+      { when: (s) => s.mode === 'listen' && s.micFor === 'ask' && s.mic && s.mic.stage === 'pick', delay: 1000, say: () => 'Apna idea bola: “' + this.IDEAS.p1[0].said + '” → AI: raasta A, uske number se video', act: () => this.heardIdea(0) },
+      { when: (s) => s.mode === 'film' && !s.mv && !s.busy && s.filmCur === 'p1A', delay: 1600, say: 'Road pe video card → khola', act: () => this.openFilm('p1A') },
+      { when: (s) => s.mode === 'ask' && s.cur === 2 && !s.busy, delay: 900, say: 'Faisla 2 (tap): “Pehle saare kharche jodo”', act: () => this.choose(2, 1) },
+      { when: (s) => s.mode === 'film' && !s.mv && !s.busy && s.filmCur === 'p3B', delay: 1600, say: () => 'Is raaste ka video: hisaab → ₹' + this.M.B + ' har ' + this.D.unit, act: () => this.openFilm('p3B') },
+      { when: (s) => s.mode === 'done' && !s.busy, delay: 1200, say: 'User 1: dono faisle pehli baar sahi. Creator report taiyaar (notebook ke neeche).' }
+    ]);
+  }
+  playU2() {
+    this.auto([
+      { when: (s) => s.phase === 'video', delay: 2500, say: 'User 2: video dekha (demo ke liye skip)', act: () => this.startCoach() },
+      { when: (s) => s.mode === 'dish' && !s.busy, delay: 900, say: 'User 2: “Kuch aur” — bolkar batata hai', act: () => this.openMic() },
+      { when: (s) => s.mode === 'listen' && s.micFor === 'dish' && s.mic && s.mic.stage === 'pick', delay: 1000, say: () => 'Bola: “Main ghar pe dosa banata hoon” → AI: Dosa (South India) · ' + (this.storyCache.dosa ? 'kahani cache se' : 'nayi kahani, phir cache'), act: () => this.heardDish('Main ghar pe dosa banata hoon', 'dosa') },
+      { when: (s) => s.mode === 'ask' && s.cur === 0 && !s.busy, delay: 900, say: () => 'Faisla 1 (tap): “' + this.P[0].opts[0].short + '”', act: () => this.choose(0, 0) },
+      { when: (s) => s.mode === 'film' && !s.mv && !s.busy && s.filmCur === 'p1A', delay: 1600, act: () => this.openFilm('p1A') },
+      { when: (s) => s.mode === 'ask' && s.cur === 2 && !s.busy, delay: 900, say: 'Faisla 2 — User 2 bolkar jawab deta hai', act: () => this.openMic() },
+      { when: (s) => s.mode === 'listen' && s.micFor === 'ask' && s.mic && s.mic.stage === 'pick', delay: 1000, say: () => 'Apna idea bola: “' + this.IDEAS.p3[0].said + '” → AI: raasta A', act: () => this.heardIdea(0) },
+      { when: (s) => s.mode === 'film' && !s.mv && !s.busy && s.filmCur === 'p3A', delay: 1600, say: () => 'Galat raasta ka video: socha ₹' + this.M.thought.toLocaleString('en-IN') + ', mila ₹' + this.M.Am.toLocaleString('en-IN'), act: () => this.openFilm('p3A') },
+      { when: (s) => s.mode === 'again' && !s.tagged.p3 && !s.busy, delay: 900, say: 'Doosra raasta chunne se pehle: video 1:42 wala hissa', act: () => this.playTag() },
+      { when: (s) => s.mode === 'again' && s.tagged.p3 && !s.busy, delay: 900, say: '“Doosra raasta chuno”', act: () => this.otherPath() },
+      { when: (s) => s.mode === 'ask' && s.cur === 2 && !s.busy, delay: 900, say: 'Ab chuna: “Pehle saare kharche jodo”', act: () => this.choose(2, 1) },
+      { when: (s) => s.mode === 'film' && !s.mv && !s.busy && s.filmCur === 'p3B', delay: 1600, act: () => this.openFilm('p3B') },
+      { when: (s) => s.mode === 'done' && !s.busy, delay: 1200, say: 'User 2: dosa ki kahani → galat raasta → nuksaan → video 1:42 → khud sahi. Creator report taiyaar.' }
+    ]);
+  }
+
+  scene(props, live, frame) {
+    return props.map((q, n) => {
+      const o = { x: q.x, y: q.y, s: q.s || 1, a: q.a || '', b: q.b || '', c: q.c || '', col: q.col || '#7A1FE0', lines: q.lines || [],
+        anim: live && !this.rm() ? 'pin' + (frame % 2 ? 'B' : 'A') + ' .55s cubic-bezier(.2,.9,.25,1.2) ' + (0.15 + n * 0.22).toFixed(2) + 's both' : 'none' };
+      this.TYPES.forEach((t) => { o['_' + t] = q.t === t; });
+      return o;
+    });
+  }
+
+  // the AI notebook: what gets stored for this session (prototype: a JSON file in the repo)
+  notebook(s) {
+    const D = this.D; const ST = { idle: 'abhi nahi', shown: 'road pe dikhaya', checking: 'faisla baaki', solid: 'samajh aaya', misread: 'galat raasta', fixed: 'theek ho gaya', shaky: 'kachcha' };
+    const nb = {
+      session: 's_0142', video: 'ghar-se-food-business@v3 · Aman',
+      personalise: s.dish ? { asked: 'Aap kya achha banate ho?', tiles: 'Biryani · Snacks · Mithai (top 3) + Kuch aur', answer: s.dishVia === 'voice' ? s.dishSaid : 'tile: ' + (s.dish === 'snacks' ? 'Snacks' : D.name),
+        ai_mapped_to: s.dish, region: D.region, story_key: 'ghar-se-food-business@v3/' + s.dish, story: s.dishSrc } : 'jawab ka intezaar',
+      events: s.events,
+      rules: { '0:35 chhota shuru': ST[s.concepts.small], '1:05 signature dish': ST[s.concepts.signature], '1:42 asli kharcha': ST[s.concepts.cost], '2:10 apna channel': ST[s.concepts.channel] }
+    };
+    if (s.report) nb.creator_report = 'saved → reports/ghar-se-food-business.json';
+    const j1 = (o) => JSON.stringify(o).replace(/":/g, '": ').replace(/,"/g, ', "');
+    const out = ['{']; const top = Object.keys(nb);
+    top.forEach((k, i) => {
+      const v = nb[k]; const c = i < top.length - 1 ? ',' : '';
+      if (Array.isArray(v)) { if (!v.length) { out.push('  "' + k + '": []' + c); return; } out.push('  "' + k + '": ['); v.forEach((e, n) => out.push('    ' + j1(e) + (n < v.length - 1 ? ',' : ''))); out.push('  ]' + c); }
+      else if (v && typeof v === 'object') { out.push('  "' + k + '": {'); const ks = Object.keys(v); ks.forEach((kk, n) => out.push('    "' + kk + '": ' + j1(v[kk]) + (n < ks.length - 1 ? ',' : ''))); out.push('  }' + c); }
+      else out.push('  "' + k + '": ' + j1(v) + c);
+    });
+    out.push('}'); return out.join('\n');
+  }
+  // the creator report: this session + all sessions of the video (sample numbers), summarised by AI in plain words
+  report(s) {
+    const D = this.D; const st = s.concepts;
+    const how = (k) => ({ solid: 'pehli baar mein sahi', fixed: 'galat raasta → video clip → khud sahi', shaky: 'do galat raaste ke baad sahi (kachcha)', misread: 'galat raasta, wahin ruk gaya' }[st[k]] || 'nahi pahuncha');
+    return [
+      { k: 'Is session:', v: (s.dishVia === 'voice' ? '“' + s.dishSaid + '” → ' : '') + D.name + ' ki kahani · 0:35 chhota shuru: ' + how('small') + ' · 1:42 asli kharcha: ' + how('cost') + '.' },
+      { k: 'Pichhle 7 din (sample):', v: '1,285 viewers ne video poora dekha. 0:35 pe 18% atke, 1:42 pe 41% atke.' },
+      { k: 'Sabse aam galti:', v: '“bach raha hai — aur orders lao” (1:42 ki 63% galtiyan). Log commission aur packing bhool jaate hain.' },
+      { k: 'Log kya banate hain:', v: 'Biryani 32% · Samose 23% · Mithai 16% · Dosa 7% · Momos 5% → isi se top-3 tiles.' },
+      { k: 'AI suggestion:', v: 'Video mein 1:42 pe commission + packing ka hisaab screen pe likh ke dikhao; ek pinned comment mein bhi.' }
+    ];
+  }
+  renderVals() {
+    const s = this.state; const P = this.P; const p = P[s.cur];
+    const ex = { wave: ['eyesOpen', 'browUp', 'mHappy', 'wave'], talk: ['eyesOpen', 'browCalm', 'mTalk', 'rest'], explain: ['eyesOpen', 'browCalm', 'mTalk', 'explain'], offer: ['eyesOpen', 'browUp', 'mTalk', 'offer'],
+      think: ['eyesOpen', 'browUp', 'mThink', 'think'], happy: ['eyesHappy', 'browUp', 'mHappy', 'rest'], cheer: ['eyesHappy', 'browUp', 'mHappy', 'thumb'], worried: ['eyesOpen', 'browWorried', 'mWorried', 'face'],
+      point: ['eyesOpen', 'browUp', 'mTalk', 'point'], down: ['eyesOpen', 'browUp', 'mTalk', 'down'], ear: ['eyesOpen', 'browUp', 'mThink', 'ear'], rewind: ['eyesOpen', 'browUp', 'mTalk', 'roll'] }[s.expr] || ['eyesOpen', 'browCalm', 'mTalk', 'rest'];
+    const av = {}; ['eyesOpen', 'eyesHappy', 'browCalm', 'browUp', 'browWorried', 'mTalk', 'mHappy', 'mWorried', 'mThink'].forEach((k) => { av[k] = ex.indexOf(k) >= 0 ? 'inline' : 'none'; });
+    // [shoulder deg, elbow deg, hand, gesture motion] — angles from a 2-joint arm fitted to each target
+    const POSE = { rest: [-13.6, 14.7, 'fist', ''], offer: [-35, -110, 'point', 'nudge'], thumb: [-122.9, -63.8, 'thumb', ''], face: [-177.5, -42.4, 'palm', ''], explain: [-64.1, -102.8, 'palm', 'explain'],
+      ear: [-161.2, -42.4, 'palm', ''], point: [-160.1, -13.4, 'point', ''], down: [-35, -110, 'point', 'nudge'], think: [79.7, 99.4, 'fist', ''], wave: [-127.6, -56.6, 'palm', 'waving'], roll: [-93.3, -98.2, 'fist', 'roll'] };
+    const pz = POSE[ex[3]] || POSE.rest;
+    av.sa = String(pz[0]); av.ea = String(pz[1]); av.armFx = this.rm() ? '' : pz[3];
+    ['fist', 'point', 'thumb', 'palm'].forEach((h) => { av['h_' + h] = pz[2] === h ? 'inline' : 'none'; });
+    if (s.speaking) { ['mTalk', 'mHappy', 'mWorried', 'mThink'].forEach((k) => { av[k] = 'none'; }); }
+    av.mFlap = s.speaking ? 'inline' : 'none';
+    av.headCls = s.expr === 'worried' ? 'headShake' : s.speaking ? 'headTalk' : 'headIdle';
+    av.halo = s.speaking && !this.rm() ? 'haloP 1.1s ease-in-out infinite' : 'none';
+    const triedWrong = (id) => (s.tries[id] || []).some((j) => !P.find((q) => q.id === id).opts[j].ok);
+    // road
+    let k = 0; let prevX = 34; const road = [];
+    s.nodes.forEach((n, idx) => {
+      if (n.id === 'start') { road.push({ isStart: true, isCard: false, title: s.dish ? 'Video pura · ' + this.D.name + ' ki kahani' : 'Video pura · safar shuru', justify: 'flex-start' }); prevX = 34; return; }
+      const right = k % 2 === 0; k++;
+      const x = right ? 66 : 34;
+      const last = idx === s.nodes.length - 1; const active = last && s.mode !== 'done';
+      const item = { isStart: false, isCard: true, justify: right ? 'flex-end' : 'flex-start', fx: prevX, tx: x, ltr: prevX < x, rtl: prevX > x, roadC: '#E4D2FA', wd: '68%',
+        cls: active ? 'rise glow' : 'rise', border: active ? '#7A1FE0' : '#E6E0F0', bg: '#fff', op: 1, dotC: last ? '#7A1FE0' : '#B38AF0', tagC: '#6A16D0', tag: '', title: '', line: '',
+        hasBadge: false, badge: '', badgeBg: '#fff', badgeFg: '#000', tries: [], hasTries: false, hasBar: false, segs: [], barNote: '', isFilm: false, th: [], thBg: '#fff', unseen: false, seen: false, stampOk: false, stampBad: false,
+        open: () => {}, openLabel: '', pulse: '', isFinish: false, wrap: 'grow', rw: false };
+      prevX = x;
+      if (s.rewinding === n.id) { item.wrap = 'rewindOut'; item.rw = true; }
+      if (n.id.indexOf('f:') === 0) {
+        const fid = n.id.slice(2); const q = P.find((z) => z.id === fid.slice(0, 2)); const o = q.opts.find((z) => z.key === fid.slice(2)); const seen = !!s.seen[fid]; const F = this.FILMS[fid];
+        const inf = s.ideas[fid];
+        Object.assign(item, { isFilm: true, wd: '80%', tag: inf ? 'AAPKA IDEA → RAASTA ' + o.key : 'RAASTA ' + o.key + ' · VIDEO', title: inf ? 'Aapka idea: ' + inf.short : 'Agar: ' + o.short, line: seen ? (inf ? inf.res : o.res) : 'Dabao — dekho is raaste pe kya hota hai.',
+          tagC: seen ? (o.ok ? '#0B5C38' : '#8A5300') : '#6A16D0', roadC: seen ? (o.ok ? '#BFE6D0' : '#F5D39B') : '#E4D2FA', dotC: seen ? (o.ok ? '#12A160' : '#E09A1A') : '#7A1FE0',
+          bg: seen ? (o.ok ? '#F6FCF8' : '#FFFAF1') : '#fff', border: active ? '#7A1FE0' : seen ? (o.ok ? '#BFE6D0' : '#F3DDB5') : '#E6E0F0',
+          th: this.scene(F[0].props, false, 0), thBg: F[0].bg, unseen: !seen, seen: seen, stampOk: seen && o.ok, stampBad: seen && !o.ok, pulse: !seen && active ? 'pulse' : '',
+          open: () => this.openFilm(fid), openLabel: 'Video kholo: agar ' + o.short,
+          hasBadge: seen, badge: o.ok ? 'Kaam bana' : 'Nuksaan', badgeBg: o.ok ? '#E3F5EC' : '#FFF1D6', badgeFg: o.ok ? '#0B5C38' : '#7A4B00',
+          hasBar: seen && !!o.bar, segs: o.bar || [], barNote: o.note || '' });
+      } else if (n.id === 'end') {
+        const q = p || P[0];
+        Object.assign(item, { tag: 'RAASTA KHATAM', tagC: '#8A5300', title: 'Raasta yahin khatam', line: 'Video ' + q.clipLabel + ' ek baar dobara dekho — kal Aman ek chhota sawaal bhejega.', isFinish: true, border: '#F3DDB5', bg: '#FFFAF1', dotC: '#E09A1A', cls: 'rise' });
+      } else {
+        const q = P.find((z) => z.id === n.id);
+        Object.assign(item, { tag: q.tag, title: q.title, line: q.line });
+        if (q.kind === 'decision') {
+          const tr = s.tries[q.id] || [];
+          if (!tr.length) item.line = 'Faisla lo — upar Aman ke paas 3 raaste.';
+          else {
+            const shown = tr.filter((j) => s.nodes.some((z) => z.id === 'f:' + q.id + q.opts[j].key));
+            item.hasTries = shown.length > 0; item.line = shown.length ? 'Aapka raasta:' : 'Faisla lo — upar Aman ke paas raaste.';
+            item.tries = shown.map((j) => ({ text: (q.opts[j].ok ? '✓ ' : '✗ ') + q.opts[j].short, bg: q.opts[j].ok ? '#EAF7F0' : '#FFF4E0' }));
+            const st = s.concepts[q.rule];
+            const B = { solid: ['Sahi faisla', '#E3F5EC', '#0B5C38'], fixed: ['Theek ho gaya', '#EADCFD', '#4A0F94'], shaky: ['Kachcha', '#FFF1D6', '#7A4B00'] }[st];
+            if (B) { item.hasBadge = true; item.badge = B[0]; item.badgeBg = B[1]; item.badgeFg = B[2]; }
+          }
+        }
+        if (q.kind === 'finish') item.isFinish = true;
+        if (item.isFinish) Object.assign(item, { border: '#B57BF5', bg: '#FBF8FF', dotC: '#12A160', cls: 'rise' });
+      }
+      if (item.isFinish) {
+        const missed = triedWrong('p1') || triedWrong('p3') || s.ended;
+        Object.assign(item, { remOn: s.reminder ? 'true' : 'false', remBg: s.reminder ? '#F2E8FD' : '#fff', remLabel: s.reminder ? 'Yaad dilayenge' : 'Yaad dilao',
+          share: () => this.showToast('Prototype: yahan WhatsApp share khulega.'),
+          remind: () => { const on2 = !this.state.reminder; this.setState({ reminder: on2 }); if (on2) this.showToast('Reminder lag gaya: kal subah 11 baje'); },
+          nextTitle: missed ? 'Pricing Ka Simple Formula' : 'Menu Kaise Banayein', nextWhy: missed ? 'Jahan galat raasta liya, wahi pakka karne ke liye · 2 min' : 'Aman ka agla video · 2 min' });
+      }
+      road.push(item);
+    });
+    const stepIdx = s.mode === 'done' ? P.length : Math.max(0, s.cur);
+    const dots = P.map((q, i) => ({ w: i === s.cur && s.mode !== 'done' ? '22px' : '12px', c: i <= stepIdx && s.cur >= 0 ? '#7A1FE0' : '#E4D2FA' }));
+    const vid = s.phase === 'video'; const clip = s.phase === 'coach' && !!s.clip; const small = s.phase === 'coach' && !!s.full && !clip;
+    const subTxt = vid ? this.cueAt(s.vt) : clip ? this.cueAt(s.clip.t) : '';
+    const tr = p ? s.tries[p.id] || [] : [];
+    const opts = s.mode === 'ask' && p && p.opts ? p.opts.map((o, j) => { const t = tr.indexOf(j) >= 0; return { key: t ? '✗' : o.key, label: o.label, pick: t ? () => {} : () => this.choose(s.cur, j),
+      op: t ? 0.5 : 1, td: t ? 'line-through' : 'none', dis: t ? 'true' : 'false', kBg: t ? '#FDE9E6' : '#F2E8FD', kFg: t ? '#A11B12' : '#6A16D0', bd: t ? '#ECE6F3' : '#CDB2F4' }; }) : [];
+    const dishPhr = s.mode === 'listen' && s.micFor === 'dish' ? [{ t: '“Main ghar pe dosa banata hoon”', pick: () => this.heardDish('Main ghar pe dosa banata hoon', 'dosa') }] : null;
+    const ideaPhr = !dishPhr && s.mode === 'listen' && p && this.IDEAS[p.id] ? this.IDEAS[p.id].map((d, j) => ({ t: '“' + d.said + '”', j: j, maps: d.maps })).filter((h) => (s.tries[p.id] || []).indexOf(h.maps) < 0).map((h) => ({ t: h.t, pick: () => this.heardIdea(h.j) })) : null;
+    const micPhrases = dishPhr ? dishPhr : ideaPhr ? ideaPhr : s.mode === 'listen' && p && p.opts ? p.opts.map((o, j) => ({ t: '“' + o.said + '”', j: j })).filter((h) => tr.indexOf(h.j) < 0).map((h) => ({ t: h.t, pick: () => this.heard(h.j) })) : [];
+    const mic = s.mic || {};
+    const heardD = mic.stage === 'heard' && mic.dish ? this.DISH[mic.dish] : null;
+    const heardI = mic.stage === 'heard' && mic.idea != null && p && this.IDEAS[p.id] ? this.IDEAS[p.id][mic.idea] : null;
+    const heardO = mic.stage === 'heard' && !heardD && p ? (heardI ? p.opts[heardI.maps] : p.opts[mic.k]) : null;
+    // mini-video
+    const m = s.mv; let mvo = null; let sc = null;
+    if (m) { const q = P.find((z) => z.id === m.fid.slice(0, 2)); mvo = q.opts.find((z) => z.key === m.fid.slice(2)); sc = this.FILMS[m.fid][m.i]; }
+    const mvi = m ? s.ideas[m.fid] : null;
+    const mis = []; if (triedWrong('p1')) mis.push('0:35 (chhota shuru)'); if (triedWrong('p3')) mis.push('1:42 (asli kharcha)');
+    const ab = (n) => (n % 2 ? 'B' : 'A');
+    return {
+      on: { vidPlay: vid, clip: clip, vidEnd: !vid && !clip && !small, vidBig: !small, vidMini: small, fullOn: !!s.full, fullOff: !s.full, sub: !!subTxt, browse: s.phase === 'browse', coach: s.phase === 'coach', savedPill: s.phase === 'browse' && s.saved,
+        bubA: s.seq % 2 === 0, bubB: s.seq % 2 === 1, speaking: !!s.speaking, opts: opts.length > 0 && !s.busy, listen: s.mode === 'listen' && mic.stage !== 'heard', micListening: mic.stage === 'listen', micPick: mic.stage === 'pick',
+        heard: !!heardO || !!heardD, dish: s.mode === 'dish' && !s.busy, done: s.mode === 'done' && !s.busy, report: !!s.report, filmBtn: s.mode === 'film' && !m && !s.busy, again: s.mode === 'again' && !s.busy, againTag: s.mode === 'again' && p && !s.tagged[p.id], againDone: s.mode === 'again' && p && !!s.tagged[p.id],
+        wait: !!s.busy && ['ask', 'again', 'film', 'dish'].indexOf(s.mode) >= 0, next: ['intro', 'say', 'result'].indexOf(s.mode) >= 0,
+        mv: !!m, mvEnd: !!(m && m.end), mvOk: !!(mvo && mvo.ok), mvBad: !!(mvo && !mvo.ok), soundOn: !!s.sound, soundOff: !s.sound,
+        toast: !!s.toast, narr: !!s.narr, emptyLog: s.log.length === 0, creator: mis.length > 0 },
+      av: av, road: road, dots: dots, opts: opts, micPhrases: micPhrases, bubTag: s.bubTag, bubble: s.bubble,
+      heardText: heardD || heardI ? '“' + mic.text + '”' : heardO ? '“' + heardO.said + '”' : '',
+      heardWhat: heardI ? 'AI ne joda → Raasta ' + heardO.key + ' (' + heardO.short + ')' + (heardI.qty ? ' · aapke number: ' + heardI.qty + ' ' + this.U1[0] : heardI.n ? ' · aapke number: ' + heardI.n + ' ' + this.U1[0] : '') : heardD ? 'AI samjha → ' + heardD.name + ' (' + heardD.region + ') · ' + (mic.cached ? 'kahani cache se' : 'nayi kahani ban rahi hai…') : heardO ? 'AI samjha → ' + heardO.key + ' · ' + heardO.short : '',
+      dishTiles: this.TILES.map((id) => ({ label: id === 'snacks' ? 'Snacks' : this.DISH[id].name, pot: id === 'biryani', samosa: id === 'snacks', ladoo: id === 'mithai', pick: () => this.pickDish(id, 'tile') })),
+      explore: () => this.explore(),
+      nbJson: this.notebook(s), nbFoot: s.report ? 'Saved: notebooks/s_0142.json · creator report: reports/ghar-se-food-business.json (prototype: repo mein)' : 'Har tap / bola hua yahan JSON mein judta hai → backend (prototype: repo mein file)',
+      reportLines: s.report ? this.report(s) : [], reportFile: 'reports/ghar-se-food-business.json',
+      sub: subTxt, vtime: this.fmtT(s.vt), vprog: (vid ? s.vt / 1800 : clip ? (s.clip.t - s.clip.from) / (s.clip.to - s.clip.from) * 100 : 100).toFixed(1) + '%',
+      clipLabel: p && p.clipLabel ? p.clipLabel : '', tagLabel: p && p.clipLabel ? 'Video ' + p.clipLabel + ' dekho' : 'Video dekho',
+      vidH: small ? '62px' : '214px', fullLabel: s.full ? 'Video wapas bada karo' : 'Aman aur road ko poori screen do', toggleFull: () => this.setState((q) => ({ full: !q.full })),
+      mvSegs: [0, 1, 2, 3].map((j) => ({ w: !m ? '0%' : j < m.i || m.end ? '100%' : j > m.i ? '0%' : (m.t / (m.dur || this.FR) * 100).toFixed(1) + '%' })),
+      mvTitle: mvi ? 'Aapka idea: ' + mvi.short : mvo ? 'Agar: ' + mvo.short : '', mvKey: mvo ? 'Raasta ' + mvo.key : '', mvChoice: mvi ? 'Aapne kaha: “' + mvi.said + '”' : mvo ? 'Aapka raasta: “' + mvo.label + '”' : '',
+      mvBg: sc ? sc.bg : '#fff', mvProps: sc ? this.scene(sc.props, true, m.i) : [], mvSub: sc ? sc.sub : '', mvN: m ? String(m.i + 1) : '1',
+      kb: m && !this.rm() ? 'kb' + ab(m.i) + ' ' + ((m.dur || this.FR) / 1000 + 0.8).toFixed(1) + 's ease-out both' : 'none', subAnim: m && !this.rm() ? 'sub' + ab(m.i) + ' .45s ease both' : 'none',
+      mvEndLabel: mvo ? (mvo.ok ? 'Ye raasta: kaam bana' : 'Ye raasta: nuksaan') : '', mvEndC: mvo && mvo.ok ? '#3DDC97' : '#FF8A7A', mvEndLine: mvi ? mvi.res : mvo ? mvo.res : '',
+      mvPrev: () => this.stepFilm(-1), mvNext: () => this.stepFilm(1), mvClose: () => this.closeFilm(),
+      openCurFilm: () => this.openFilm(this.state.filmCur),
+      upnext: [{ title: 'Menu Kaise Banayein', len: '2 min', bg: '#EFE6FB' }, { title: 'Swiggy Pe Kab Aana Chahiye?', len: '3 min', bg: '#F6EEDF' }, { title: 'Pricing Ka Simple Formula', len: '2 min', bg: '#E5F0EA' }],
+      concepts: this.CON.map((c) => Object.assign({ label: c.label, ts: c.ts, kind: c.kind }, this.ST[s.concepts[c.k]])),
+      log: s.log, narr: s.narr, toast: s.toast,
+      voiceTxt: s.voiceName ? 'Chrome ki Hindi awaaz (' + s.voiceName + ') · asli app mein Sarvam' : s.voiceChecked ? 'Is browser mein Hindi awaaz nahi mili — sirf captions' : 'Hindi awaaz dhoondh rahe hain…',
+      soundLabel: s.sound ? 'Awaaz band karo' : 'Awaaz chalu karo',
+      creatorText: 'Is user ne ' + mis.join(' aur ') + ' pe galat raasta chuna. Aise galat raaste gin ke creator ko batao ki video ka yeh hissa saaf nahi utar raha. Star rating yeh kabhi nahi batati.',
+      playU1: () => this.playU1(), playU2: () => this.playU2(),
+      restart: () => { this.clearAll(); this.setState({ narr: '' }); this.playVideo(); },
+      skipVideo: () => this.startCoach(), replayVideo: () => { this.clearAll(); this.playVideo(); },
+      close: () => { this.clearAll(); this.hush(); this.setState({ phase: 'browse', clip: null, mv: null }); this.showToast('Safar wahin ruka hai — jab chaho wahin se.'); },
+      replay: () => this.replay(), toggleSound: () => this.toggleSound(),
+      openMic: () => this.openMic(), closeMic: () => this.closeMic(),
+      otherPath: () => this.otherPath(), endRoad: () => this.endRoad(), playTag: () => this.playTag(), stopClip: () => this.stopClip(), next: () => this.nextNow()
+    };
+  }
+}
+
+</script>
+</body>
+</html>

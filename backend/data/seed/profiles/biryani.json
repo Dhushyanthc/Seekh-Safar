@@ -1,0 +1,125 @@
+{
+  "name": "Biryani",
+  "hi": "बिरयानी",
+  "region": "North India",
+  "item": "biryani",
+  "itemHi": "बिरयानी",
+  "itemShort": "Biryani",
+  "sells": "ki bik rahi hai",
+  "sellsHi": "की बिक रही है",
+  "unit": "plate",
+  "unitHi": "प्लेट",
+  "unitPl": "plate",
+  "unitPlHi": "प्लेट",
+  "P": 180,
+  "S": 70,
+  "Pc": 150,
+  "qty": 600,
+  "sampleOf": "biryani ka",
+  "sampleHi": "बिरयानी का",
+  "sig": "1–2 best dish",
+  "sigHi": "एक-दो बेस्ट डिश",
+  "echo": "Biryani, waah! Chaliye, aapki biryani ki kahani dekhte hain.",
+  "echoHi": "बिरयानी, वाह! चलिए, आपकी बिरयानी की कहानी देखते हैं।",
+  "o1": [
+    [
+      "10–15 plate, padosiyon ko free sample",
+      "10–15 plate + free sample",
+      "Main thoda banaunga, padosiyon ko chakhaunga",
+      "Hafte mein 6 log dobara aaye — pehle asli customer."
+    ],
+    [
+      "100 plate, seedha Swiggy pe list",
+      "100 plate, seedha Swiggy pe",
+      "Sau plate wala — seedha Swiggy",
+      "78 plate waste, ₹2,000 ka saman doob gaya.",
+      "Is raaste pe 78 plate bekaar gayi, ₹2,000 doob gaye.",
+      "इस रास्ते पे अठहत्तर प्लेट बेकार गईं, दो हज़ार रुपये डूब गए।"
+    ],
+    [
+      "Pehle nayi machine aur bade bartan",
+      "Pehle nayi machine",
+      "Pehle machine le lunga",
+      "₹25,000 machine mein phase, mahine mein sirf 40 order.",
+      "Is raaste pe ₹25,000 machine mein phans gaye.",
+      "इस रास्ते पे पच्चीस हज़ार रुपये मशीन में फँस गए।"
+    ]
+  ],
+  "fA": [
+    [
+      "Din 1: ghar ki rasoi, bas 12 plate.",
+      "पहला दिन: घर की रसोई, बस बारह प्लेट।"
+    ],
+    [
+      "Padosiyon ko free sample — “chakh ke batana!”",
+      "पड़ोसियों को फ्री सैंपल — चख के बताना!"
+    ],
+    [
+      "Raat tak 8 log bole: “aur chahiye!”",
+      "रात तक आठ लोग बोले: और चाहिए!"
+    ],
+    [
+      "Hafte mein 6 log dobara aaye — asli customer.",
+      "हफ़्ते में छह लोग दोबारा आए — असली कस्टमर।"
+    ]
+  ],
+  "fB": [
+    [
+      "Din 1: seedha 100 plate taiyaar.",
+      "पहला दिन: सीधा सौ प्लेट तैयार।"
+    ],
+    [
+      "Swiggy pe list kiya — par koi jaanta nahi.",
+      "स्विगी पे लिस्ट किया — पर कोई जानता नहीं।"
+    ],
+    [
+      "Shaam tak sirf 22 plate biki.",
+      "शाम तक सिर्फ़ बाईस प्लेट बिकी।"
+    ],
+    [
+      "78 plate waste — ₹2,000 doob gaye.",
+      "अठहत्तर प्लेट वेस्ट — दो हज़ार रुपये डूब गए।"
+    ]
+  ],
+  "fC": [
+    [
+      "Pehle ₹25,000 ki machine aur bade bartan.",
+      "पहले पच्चीस हज़ार की मशीन और बड़े बर्तन।"
+    ],
+    [
+      "Saari bachat ek din mein kharch.",
+      "सारी बचत एक दिन में खर्च।"
+    ],
+    [
+      "Pehle mahine sirf 40 order.",
+      "पहले महीने सिर्फ़ चालीस ऑर्डर।"
+    ],
+    [
+      "Machine khaali, paisa phasa.",
+      "मशीन खाली, पैसा फँसा।"
+    ]
+  ],
+  "v": {
+    "a1": "12",
+    "a1b": "plate, bas",
+    "msgs": "8 naye msg",
+    "chat": [
+      "Bahut tasty! Kal 2 bhejo",
+      "Office mein bhi chahiye"
+    ],
+    "rep": "6",
+    "b1": "100",
+    "b1b": "plate, din 1",
+    "sold": "22/100",
+    "soldb": "plate biki",
+    "bw": "−₹2,000",
+    "c1": "₹25,000",
+    "c2": "40"
+  },
+  "id": "biryani",
+  "p1_unit": [
+    "plate",
+    "प्लेट",
+    "biki"
+  ]
+}
