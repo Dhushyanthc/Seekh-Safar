@@ -1,0 +1,28 @@
+{
+  "session": "s_0142",
+  "video": "ghar-se-food-business@v3 · Aman",
+  "personalise": {
+    "asked": "Aap kya achha banate ho?",
+    "tiles": "Biryani · Snacks · Mithai (top 3) + Kuch aur",
+    "answer": "tile: Biryani",
+    "ai_mapped_to": "biryani",
+    "region": "North India",
+    "story_key": "ghar-se-food-business@v3/biryani",
+    "story": "cache hit (top-3 tile, pehle se bani)"
+  },
+  "events": [
+    {"t": "0:04", "step": "dish", "tile": "Biryani", "story": "cache hit (top-3 tile, pehle se bani)"},
+    {"t": "0:20", "step": "p1", "rule": "0:35 small", "said": "20 plate karke padosiyon se review lete hain", "ai_mapped_to": "A · 10–15 plate + free sample", "user_numbers": "20 plate", "via": "voice"},
+    {"t": "0:39", "step": "p1", "path": "kaam bana", "status": "solid"},
+    {"t": "0:55", "step": "p3", "rule": "1:42 cost", "choice": "B · Pehle saare kharche jodo", "via": "tap"},
+    {"t": "1:15", "step": "p3", "path": "kaam bana", "status": "solid"},
+    {"t": "1:31", "step": "finish", "understood": "sab pehli baar mein"}
+  ],
+  "rules": {
+    "0:35 chhota shuru": "samajh aaya",
+    "1:05 signature dish": "road pe dikhaya",
+    "1:42 asli kharcha": "samajh aaya",
+    "2:10 apna channel": "road pe dikhaya"
+  },
+  "creator_report": "saved → reports/ghar-se-food-business.json"
+}

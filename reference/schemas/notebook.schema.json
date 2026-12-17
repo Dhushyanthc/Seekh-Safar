@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AINotebook",
+  "type": "object",
+  "required": [
+    "session",
+    "video",
+    "personalise",
+    "events",
+    "rules"
+  ],
+  "properties": {
+    "session": {
+      "type": "string"
+    },
+    "video": {
+      "type": "string"
+    },
+    "personalise": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "asked",
+            "tiles",
+            "answer",
+            "ai_mapped_to",
+            "region",
+            "story_key",
+            "story"
+          ]
+        }
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "t",
+          "step"
+        ],
+        "properties": {
+          "t": {
+            "type": "string",
+            "description": "m:ss since the coach started"
+          },
+          "step": {
+            "enum": [
+              "dish",
+              "p1",
+              "p3",
+              "finish"
+            ]
+          },
+          "choice": {
+            "type": "string"
+          },
+          "said": {
+            "type": "string"
+          },
+          "ai_mapped_to": {
+            "type": "string"
+          },
+          "user_numbers": {
+            "type": "string"
+          },
+          "via": {
+            "enum": [
+              "tap",
+              "voice",
+              "typed"
+            ]
+          },
+          "path": {
+            "enum": [
+              "kaam bana",
+              "nuksaan"
+            ]
+          },
+          "status": {
+            "enum": [
+              "solid",
+              "fixed",
+              "shaky",
+              "misread"
+            ]
+          },
+          "clip_watched": {
+            "type": "string"
+          },
+          "rewind": {
+            "type": "string"
+          },
+          "ended_here": {
+            "type": "boolean"
+          },
+          "understood": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "abhi nahi",
+          "road pe dikhaya",
+          "faisla baaki",
+          "samajh aaya",
+          "galat raasta",
+          "theek ho gaya",
+          "kachcha"
+        ]
+      }
+    },
+    "creator_report": {
+      "type": "string"
+    }
+  }
+}
