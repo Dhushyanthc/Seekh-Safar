@@ -20,6 +20,15 @@ creator never learns which part of the video lost people.
 which clip to play and the whole flow are plain, tested code. The AI only maps free speech to a known
 option, writes a dish profile in a fixed shape, and summarises numbers that code already counted.
 
+## Architecture diagram
+
+![Architecture diagram](docs/architecture-diagram.png)
+
+The learner uses the web app, which runs paths, money and statuses in code and sends taps, audio and events to
+the API server. The server's LLM router tries OpenAI first and Gemini as a backup, checks every AI answer, and
+reads and writes the JSON store (notebooks, story cache, dish counts, reports). Sarvam turns Hindi speech into
+text and back. The creator reads the report in the web app.
+
 ## The flow
 
 | | | |
