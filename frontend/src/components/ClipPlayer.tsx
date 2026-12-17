@@ -1,7 +1,7 @@
 // The lesson video at the top: plays with subtitles, freezes on "Video pura hua", plays the creator's own clip
 // on a wrong path, and shrinks to a 62 px bar in full-road mode. Simulated (poster + subtitles) unless
 // VITE_LESSON_VIDEO_URL points at a real MP4.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import cuesFile from '../data/seed/cues.json';
 import { useCoachState, useEngine } from '../flow/useCoach';
 import { VIDEO_MS } from '../flow/engine';
@@ -27,6 +27,8 @@ export default function ClipPlayer() {
   const cur = e.stops[s.cur];
   const clipLabel = cur && cur.kind === 'decision' ? cur.clipLabel : '';
   const ref = useRef<HTMLVideoElement>(null);
+  const [broken, setBroken] = useState(false);
+  const real = !!LESSON_VIDEO_URL && !broken;
 
   // real video: follow the engine (play the lesson, or seek to the clip)
   const clipFrom = s.clip?.from;
@@ -51,7 +53,7 @@ export default function ClipPlayer() {
       className="relative flex shrink-0 items-center justify-center overflow-hidden bg-video"
       style={{ height: small ? 62 : 214, transition: 'height .4s cubic-bezier(.2,.8,.2,1)' }}
     >
-      {LESSON_VIDEO_URL && !small ? (
+      {real && !small ? (
         <video
           ref={ref}
           src={LESSON_VIDEO_URL}
@@ -60,9 +62,13 @@ export default function ClipPlayer() {
           className="absolute inset-0 h-full w-full object-cover"
           onTimeUpdate={(ev) => e.videoTime(ev.currentTarget.currentTime * 1000)}
           onEnded={() => vid && e.startCoach()}
+          onError={() => {
+            setBroken(true);
+            e.videoFailed();
+          }}
         />
       ) : null}
-      {!small && !LESSON_VIDEO_URL ? <PotIcon /> : null}
+      {!small && !real ? <PotIcon /> : null}
       {small ? (
         <button
           type="button"
