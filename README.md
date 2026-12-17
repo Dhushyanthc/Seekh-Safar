@@ -35,7 +35,7 @@ The `/demo` page shows the phone next to what is saved: the session notebook and
 
 ![Demo page](docs/screens/09-demo-desktop.png)
 
-All screenshots come from the Playwright run (`npm run e2e`), at 390 px.
+All screenshots come from the Playwright run (`npm run e2e`): the phone at 390 px, `/demo` at 1400 px.
 
 ## How grounding works
 
@@ -160,8 +160,8 @@ ruff check . && ruff format --check . && pytest -q
 
 The e2e suite runs the app offline on a fake clock, so each 3-minute session takes seconds. It covers both
 demo users at both widths with a screenshot of every state, "Kuch aur → dosa", "apna idea → 8–10 dabbe", the
-explore button and back, an axe accessibility scan with 44 px targets, and reduced motion. On every step it
-checks the hard rule: no answer buttons while Aman is talking. CI runs all of it and uploads the screenshots.
+explore button and back, focus in the mini player, an axe accessibility scan with 44 px targets, and reduced
+motion. Every 300 ms of (fake) time it checks the hard rule: no answer buttons while Aman is talking. CI runs all of it and uploads the screenshots.
 
 ## What is sample data
 
@@ -186,8 +186,10 @@ checks the hard rule: no answer buttons while Aman is talking. CI runs all of it
 **Backend → Render or Railway**
 
 - Root directory `backend`, build `pip install -r requirements.txt`.
-- Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'`
-  (proxy headers make the per-IP rate limit see the real client, not the platform's proxy).
+- Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=<proxy IPs>`.
+  Proxy headers make the per-IP rate limit see the real client instead of the platform's proxy. List only
+  the platform's proxy addresses (see its docs): with `'*'` any client can send its own `X-Forwarded-For`
+  and dodge the limit.
 - Env: the keys above, plus `CORS_ORIGINS=https://<your-frontend>` (comma-separated for several), and the
   model and timeout settings from `.env.example` if you want to change them.
 - Attach a persistent disk at `backend/data/runtime` (or set `DATA_DIR` to a mounted path that also contains
