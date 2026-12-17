@@ -64,6 +64,7 @@ export default function AmanRow({ tiles, showChips }: { tiles: Tile[]; showChips
             onAnswer={(t, m) => void e.answer(t, m)}
             onClose={() => e.closeMic()}
             placeholder={s.micFor === 'dish' ? 'Jaise: main dosa banata hoon' : 'Apna idea likho…'}
+            transcribe={e.opts.transcribe}
           />
         ) : null}
         {s.mic?.stage === 'heard' && s.mic.text ? <Heard text={s.mic.text} what={s.mic.what ?? ''} /> : null}

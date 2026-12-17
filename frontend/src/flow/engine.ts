@@ -16,7 +16,7 @@ import type {
   Stop,
   Story,
 } from '../story/types';
-import { estimateMs, Talker } from '../voice/tts';
+import { estimateMs, Talker, type AudioSource } from '../voice/tts';
 import type { CoachState, Expr, InputMode, Mode, NotebookEvent, Resolver } from './types';
 
 export const VIDEO_MS = 180000;
@@ -32,6 +32,7 @@ const SRC = {
   cached: 'cache hit (pehle kisi ne yahi bola tha)',
   generated: 'AI ne abhi banayi → cache mein save',
   fallback: 'fallback: sabse zyada bataayi gayi dish',
+  category: 'nayi dish → milti-julti kahani (AI wali kahani agli baar cache se)',
 };
 
 type Timer = ReturnType<typeof setTimeout>;
@@ -46,8 +47,10 @@ export interface EngineOptions {
   talker?: Talker;
   /** True when a real <video> drives time: the engine then doesn't run its own video/clip clock. */
   realVideo?: boolean;
-  /** Called for every new notebook event (phase 3 streams them to the backend). */
+  /** Called for every new notebook event (streamed to the backend when there is one). */
   onEvent?: (e: NotebookEvent) => void;
+  /** Speech-to-text for a recorded answer (Sarvam via the backend). Absent = chips and typing only. */
+  transcribe?: (audio: Blob) => Promise<string>;
 }
 
 function freshState(phase: CoachState['phase']): CoachState {
@@ -109,6 +112,8 @@ export class CoachEngine {
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
   private disposed = false;
   private loading = false;
+  /** Which model (or code) understood the last answer: recorded in the notebook. */
+  private provider = '';
 
   constructor(opts: EngineOptions) {
     this.opts = opts;
@@ -129,6 +134,21 @@ export class CoachEngine {
     const p = typeof patch === 'function' ? patch(this.state) : patch;
     this.state = { ...this.state, ...p };
     this.listeners.forEach((l) => l());
+  }
+
+  /** The backend answered: AI mapping and stories from now on (the resolver keeps its own offline fallback). */
+  setResolver(r: Resolver): void {
+    this.opts.resolver = r;
+  }
+  /** Recorded audio for Aman's lines (Sarvam); the browser voice stays as the fallback. */
+  setVoice(src: AudioSource): void {
+    this.talker.audioSource = src;
+  }
+
+  /** Tiles from the backend's counts (the top 3 + the most-told dish for unclear answers). */
+  setTiles(ids: string[], mostTold: string): void {
+    this.opts.tiles = ids;
+    this.opts.mostTold = mostTold;
   }
 
   get stops(): Stop[] {
@@ -306,7 +326,15 @@ export class CoachEngine {
     const profile = res?.profile ?? this.opts.defaultProfile;
     this.useProfile(profile);
     const src =
-      via === 'tile' ? SRC.tile : via === 'fallback' ? SRC.fallback : cached ? SRC.cached : SRC.generated;
+      via === 'tile'
+        ? SRC.tile
+        : via === 'fallback'
+          ? SRC.fallback
+          : res?.source === 'category'
+            ? SRC.category
+            : cached
+              ? SRC.cached
+              : SRC.generated;
     const D = this.profile;
     this.setState({
       dish: D.id,
@@ -319,7 +347,14 @@ export class CoachEngine {
     this.ev(
       via === 'tile'
         ? { step: 'dish', tile: D.id === 'snacks' ? 'Snacks' : D.name, story: src }
-        : { step: 'dish', said: said ?? '', ai_mapped_to: D.id, region: D.region, story: src },
+        : {
+            step: 'dish',
+            said: said ?? '',
+            ai_mapped_to: id,
+            region: D.region,
+            story: src,
+            ...(via === 'voice' && this.provider ? { provider: this.provider } : {}),
+          },
     );
     this.speak(
       'AMAN',
@@ -339,11 +374,12 @@ export class CoachEngine {
     const tok = this.tok;
     const r = await this.opts.resolver.mapDish(text, inputMode);
     if (tok !== this.tok) return;
+    this.provider = r.provider ?? '';
     if (r.dish_id) {
-      const p = await this.opts.resolver.loadProfile(r.dish_id);
+      const p = r.name ? null : await this.opts.resolver.loadProfile(r.dish_id);
       if (tok !== this.tok) return;
-      const name = p?.profile.name ?? r.dish_id;
-      const region = p?.profile.region ?? '';
+      const name = r.name || p?.profile.name || r.dish_id;
+      const region = r.region ?? p?.profile.region ?? '';
       this.setState({
         mic: {
           stage: 'heard',
@@ -462,6 +498,7 @@ export class CoachEngine {
         ai_mapped_to: o.key + ' · ' + o.short,
         user_numbers: info.nums ?? 'none',
         via,
+        ...(this.provider ? { provider: this.provider } : {}),
       });
     this.speak(
       'AMAN',
@@ -490,6 +527,7 @@ export class CoachEngine {
       inputMode,
     });
     if (tok !== this.tok) return;
+    this.provider = r.provider ?? '';
     const k = r.maps_to === 'none' ? -1 : KEYS.indexOf(r.maps_to);
     if (k < 0 || tried.includes(r.maps_to as PathKey)) {
       this.setState({ mic: null, micFor: null });

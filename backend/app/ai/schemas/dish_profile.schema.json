@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DishProfile",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "hi",
+    "region",
+    "item",
+    "itemHi",
+    "itemShort",
+    "sells",
+    "sellsHi",
+    "unit",
+    "unitHi",
+    "unitPl",
+    "unitPlHi",
+    "P",
+    "S",
+    "Pc",
+    "qty",
+    "sampleOf",
+    "sampleHi",
+    "sig",
+    "sigHi",
+    "echo",
+    "echoHi",
+    "o1",
+    "fA",
+    "fB",
+    "fC",
+    "v",
+    "p1_unit"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "itemHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "itemShort": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sells": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sellsHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unitHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unitPl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unitPlHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sampleOf": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sampleHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sig": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sigHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "echo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "echoHi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "P": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 5000
+    },
+    "S": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "Pc": {
+      "type": "integer",
+      "minimum": 5
+    },
+    "qty": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 1000
+    },
+    "o1": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 4,
+        "maxItems": 6
+      },
+      "description": "A:[label,short,said,result]; B and C:[label,short,said,result,wrong_line_roman,wrong_line_devanagari]"
+    },
+    "fA": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "fB": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "fC": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "v": {
+      "type": "object",
+      "required": [
+        "a1",
+        "a1b",
+        "msgs",
+        "chat",
+        "rep",
+        "b1",
+        "b1b",
+        "sold",
+        "soldb",
+        "bw",
+        "c1",
+        "c2"
+      ],
+      "properties": {
+        "chat": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "p1_unit": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[roman unit for Din 1 pieces, devanagari, roman 'sold' verb (biki/bike)]"
+    }
+  }
+}

@@ -96,11 +96,15 @@ export interface DishResolution {
   /** True when the story already existed (tile or cache) before this answer. */
   cached: boolean;
   provider?: string;
+  /** The dish as the AI heard it (backend): shown before its story is loaded. */
+  name?: string;
+  region?: string;
 }
 
 export interface ProfileResult {
   profile: DishProfile;
-  source: 'seed' | 'cache' | 'generated';
+  /** `category`: a new dish's own story is still being written, so the nearest seed story stands in. */
+  source: 'seed' | 'cache' | 'generated' | 'category';
 }
 
 /** Where answers are understood. Offline: keyword matcher + seed stories. Phase 3: backend AI. */

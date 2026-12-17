@@ -13,7 +13,7 @@ export interface TalkHooks {
   onDone: () => void;
 }
 
-/** Optional source of recorded audio for a Devanagari line (Sarvam TTS in phase 3). */
+/** Optional source of recorded audio for a Devanagari line (Sarvam TTS through the backend). */
 export type AudioSource = (hi: string) => Promise<string | null>;
 
 const START_TIMEOUT_MS = 2500;
@@ -80,12 +80,22 @@ export class Talker {
 
     // hard cap: never wait forever, but never cut a line early either
     this.later(done, est * 2.5 + 6000);
-    // if nothing starts within 2.5 s, fall back to the timer
-    this.later(() => {
+    // recorded audio that is late is dropped (the browser voice speaks instead), so two voices never overlap
+    let waitingAudio = !!this.audioSource;
+    const timerFallback = () => {
       if (!started && my === this.tok) {
         start();
         this.later(done, est);
       }
+    };
+    // if nothing starts within 2.5 s, fall back: recorded audio → browser voice → the timer
+    this.later(() => {
+      if (started || my !== this.tok) return;
+      if (waitingAudio) {
+        waitingAudio = false;
+        speakBrowser();
+        this.later(timerFallback, START_TIMEOUT_MS);
+      } else timerFallback();
     }, START_TIMEOUT_MS);
 
     const speakBrowser = () => {
@@ -119,18 +129,27 @@ export class Talker {
     };
 
     if (this.audioSource) {
+      const fallback = () => {
+        if (!waitingAudio) return; // the browser voice already took over
+        waitingAudio = false;
+        speakBrowser();
+      };
       this.audioSource(hi)
         .then((url) => {
-          if (my !== this.tok) return;
-          if (!url) return speakBrowser();
+          if (my !== this.tok || !waitingAudio) return;
+          if (!url) return fallback();
+          waitingAudio = false;
           const a = new Audio(url);
           this.audio = a;
           a.onplaying = () => start();
           a.onended = () => done();
-          a.onerror = () => speakBrowser();
+          a.onerror = () => {
+            if (!started) speakBrowser();
+            else done();
+          };
           a.play().catch(() => speakBrowser());
         })
-        .catch(() => speakBrowser());
+        .catch(fallback);
     } else {
       speakBrowser();
     }
