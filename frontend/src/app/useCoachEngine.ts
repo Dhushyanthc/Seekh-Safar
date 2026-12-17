@@ -26,6 +26,7 @@ export function useCoachEngine(): CoachSetup {
     return { engine, tiles };
   });
   useEffect(() => {
+    setup.engine.revive();
     unlockAudioOnFirstTap();
     return () => setup.engine.dispose();
   }, [setup]);

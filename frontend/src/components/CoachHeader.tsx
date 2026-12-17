@@ -20,7 +20,11 @@ export default function CoachHeader() {
       </button>
       <div className="flex flex-1 flex-col items-center gap-1">
         <p className="m-0 text-sm font-extrabold">Aapka safar</p>
-        <div className="flex gap-1" aria-label={`Padaav ${Math.min(stepIdx + 1, P.length)} / ${P.length}`}>
+        <div
+          className="flex gap-1"
+          role="img"
+          aria-label={`Padaav ${Math.min(stepIdx + 1, P.length)} / ${P.length}`}
+        >
           {P.map((q, i) => (
             <span
               key={q.id}

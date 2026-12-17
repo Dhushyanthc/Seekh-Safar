@@ -33,8 +33,14 @@ export default function ClipPlayer() {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (vid) void v.play().catch(() => undefined);
-    else if (clipFrom != null) {
+    if (vid) {
+      v.currentTime = 0;
+      v.play().catch(() => {
+        // autoplay with sound was blocked: start muted (Aman's voice unlocks on the first tap anyway)
+        v.muted = true;
+        void v.play().catch(() => undefined);
+      });
+    } else if (clipFrom != null) {
       v.currentTime = clipFrom / 1000;
       void v.play().catch(() => undefined);
     } else v.pause();

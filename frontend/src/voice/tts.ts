@@ -169,9 +169,11 @@ function synth(): SpeechSynthesis | null {
 }
 
 let unlocked = false;
+let armed = false;
 /** Mobile browsers only allow speech after a user gesture: the first tap unlocks it. */
 export function unlockAudioOnFirstTap(): void {
-  if (unlocked || typeof document === 'undefined') return;
+  if (unlocked || armed || typeof document === 'undefined') return;
+  armed = true;
   const go = () => {
     unlocked = true;
     document.removeEventListener('pointerdown', go, true);

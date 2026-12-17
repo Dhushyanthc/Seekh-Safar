@@ -106,6 +106,9 @@ export class CoachEngine {
   private dishRetry = 0;
   private pendingDone: (() => void) | null = null;
   private talker: Talker;
+  private toastTimer: ReturnType<typeof setTimeout> | null = null;
+  private disposed = false;
+  private loading = false;
 
   constructor(opts: EngineOptions) {
     this.opts = opts;
@@ -137,8 +140,14 @@ export class CoachEngine {
 
   /** Stop every timer and the voice (safe to call more than once; React StrictMode does). */
   dispose(): void {
+    this.disposed = true;
     this.clearAll();
+    if (this.toastTimer) clearTimeout(this.toastTimer);
     this.talker.hush();
+  }
+  /** StrictMode mounts twice: the second mount brings the engine back to life. */
+  revive(): void {
+    this.disposed = false;
   }
 
   // ---------- timers (prototype later/schedule/after/clearFlow) ----------
@@ -172,7 +181,8 @@ export class CoachEngine {
   }
   showToast(m: string): void {
     this.setState({ toast: m });
-    this.later(() => this.setState({ toast: null }), 2600);
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => this.setState({ toast: null }), 2600);
   }
   narrate(t: string): void {
     this.setState({ narr: t });
@@ -180,6 +190,7 @@ export class CoachEngine {
 
   // ---------- voice ----------
   private talk(hi: string, text: string, onDone?: () => void): number {
+    if (this.disposed) return 0;
     this.pendingDone = onDone ?? null;
     this.setState({ busy: true });
     return this.talker.talk(hi, text, this.state.sound, {
@@ -203,7 +214,8 @@ export class CoachEngine {
   }
   /** "Suno": replay Aman's current line. */
   replay(): void {
-    if (this.state.phase === 'coach' && !this.state.mv)
+    const s = this.state;
+    if (s.phase === 'coach' && !s.mv && !s.busy && s.mode !== 'listen')
       this.talk(this.state.hi, this.state.bubble, this.pendingDone ?? undefined);
   }
   /** Mute carries on with captions only. */
@@ -281,7 +293,16 @@ export class CoachEngine {
   ): Promise<void> {
     const s = this.state;
     if (via === 'tile' && (s.mode !== 'dish' || s.busy)) return;
-    const res = await this.opts.resolver.loadProfile(id);
+    if (this.loading) return;
+    this.loading = true;
+    const tok = this.tok;
+    let res: Awaited<ReturnType<Resolver['loadProfile']>>;
+    try {
+      res = await this.opts.resolver.loadProfile(id);
+    } finally {
+      this.loading = false;
+    }
+    if (tok !== this.tok || this.disposed) return;
     const profile = res?.profile ?? this.opts.defaultProfile;
     this.useProfile(profile);
     const src =
@@ -320,6 +341,7 @@ export class CoachEngine {
     if (tok !== this.tok) return;
     if (r.dish_id) {
       const p = await this.opts.resolver.loadProfile(r.dish_id);
+      if (tok !== this.tok) return;
       const name = p?.profile.name ?? r.dish_id;
       const region = p?.profile.region ?? '';
       this.setState({
@@ -348,6 +370,7 @@ export class CoachEngine {
     }
     const most =
       (await this.opts.resolver.loadProfile(this.opts.mostTold))?.profile ?? this.opts.defaultProfile;
+    if (tok !== this.tok) return;
     this.speak(
       'AMAN',
       `Koi baat nahi! ${most.name} ki kahani se shuru karte hain — sabse zyada log yahi banate hain.`,
@@ -537,9 +560,19 @@ export class CoachEngine {
   }
 
   // ---------- mini-video player ----------
+  /** Film cards on the road can be opened only when Aman is quiet and no answer is in progress. */
+  canOpenFilm(s: CoachState = this.state): boolean {
+    return (
+      s.phase === 'coach' &&
+      !s.busy &&
+      !s.mv &&
+      !s.clip &&
+      !s.rewinding &&
+      !['listen', 'echo', 'rewind', 'clip'].includes(s.mode ?? '')
+    );
+  }
   openFilm(fid: FilmId | null): void {
-    const s = this.state;
-    if (!fid || !this.films[fid] || s.mv || s.clip || s.rewinding || s.phase !== 'coach') return;
+    if (!fid || !this.films[fid] || !this.canOpenFilm()) return;
     this.clearFlow();
     this.hush();
     this.setState({ mv: { fid, i: 0, t: 0, dur: 2500, end: false } });

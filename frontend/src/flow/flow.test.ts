@@ -69,6 +69,25 @@ describe('coach flow (offline, fake timers)', () => {
     expect(e.getState().dish).toBe('mithai');
   });
 
+  it('an old film card cannot be opened while the mic is open or Aman talks', async () => {
+    const e = makeEngine();
+    e.startCoach();
+    await until(e, (s) => s.mode === 'dish' && !s.busy);
+    await e.pickDish('biryani', 'tile');
+    await until(e, (s) => s.mode === 'ask' && s.cur === 0 && !s.busy);
+    e.choose(0, 0);
+    await until(e, (s) => s.mode === 'film' && !s.busy && s.filmCur === 'p1A');
+    e.openFilm('p1A');
+    await until(e, (s) => s.mode === 'ask' && s.cur === 2 && !s.busy);
+    e.openMic();
+    expect(e.getState().mode).toBe('listen');
+    e.openFilm('p1A');
+    expect(e.getState().mv).toBeNull();
+    await until(e, (s) => s.mic?.stage === 'ready');
+    e.replay();
+    expect(e.getState().busy).toBe(false);
+  });
+
   it('demo user 1 finishes: biryani, idea → A with their numbers, both rules solid', async () => {
     const e = makeEngine();
     runDemo(e, 1);

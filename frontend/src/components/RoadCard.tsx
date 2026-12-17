@@ -1,4 +1,5 @@
 import type { RoadCard as Card } from '../flow/road';
+import { useCoachState, useEngine } from '../flow/useCoach';
 import FinishCard from './FinishCard';
 import ScenePieces from './ScenePieces';
 import { PlayIcon } from './icons';
@@ -136,12 +137,16 @@ function FilmThumb({
   active: boolean;
   onOpen: Parameters<typeof RoadCard>[0]['onOpen'];
 }) {
+  const e = useEngine();
+  const s = useCoachState();
+  const can = e.canOpenFilm(s);
   return (
     <button
       type="button"
       onClick={() => onOpen(film.fid)}
+      disabled={!can}
       aria-label={film.openLabel}
-      className="relative block h-[150px] w-full overflow-hidden rounded-xl border-none p-0"
+      className="relative block h-[150px] w-full overflow-hidden rounded-xl border-none p-0 disabled:cursor-default"
       style={{ background: film.thumbBg }}
     >
       <div
