@@ -1,5 +1,6 @@
 // Creator report shown on /demo. Offline it uses this session + the SAMPLE aggregate from reference/examples;
 // phase 3 replaces the aggregate lines with the backend's report (code numbers, AI words).
+import type { SavedReport } from '../api/client';
 import type { DishProfile } from '../story/types';
 import type { CoachState } from './types';
 
@@ -23,6 +24,21 @@ export function sessionLine(s: CoachState, D: DishProfile): ReportLine {
       (s.dishVia === 'voice' ? `“${s.dishSaid}” → ` : '') +
       `${D.name} ki kahani · 0:35 chhota shuru: ${how('small')} · 1:42 asli kharcha: ${how('cost')}.`,
   };
+}
+
+/** The backend's creator report (code numbers, AI words checked by code) as card lines. */
+export function remoteLines(r: SavedReport): ReportLine[] {
+  const rep = r.report;
+  const lines: ReportLine[] = [
+    {
+      k: `Pichhle 7 din (${r.input.sessions} session${rep.low_data ? ', abhi kam data' : ''}):`,
+      v: rep.headline,
+    },
+    ...rep.findings.map((f) => ({ k: `${f.timestamp} pe:`, v: f.text })),
+  ];
+  if (rep.audience) lines.push({ k: 'Log kya banate hain:', v: rep.audience });
+  if (rep.suggestion) lines.push({ k: 'AI suggestion:', v: rep.suggestion });
+  return lines;
 }
 
 /** SAMPLE aggregate (reference/examples/creator_report.lines.json). */

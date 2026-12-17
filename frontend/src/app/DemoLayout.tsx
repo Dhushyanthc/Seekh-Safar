@@ -1,28 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import type { SessionSync } from '../api/session';
 import CreatorReportCard from '../components/CreatorReportCard';
 import NotebookPanel from '../components/NotebookPanel';
 import { PlayIcon } from '../components/icons';
 import { runDemo } from '../flow/demo';
 import { formatNotebook, notebook } from '../flow/notebook';
-import { SAMPLE_REPORT_LINES, sessionLine } from '../flow/report';
+import { remoteLines, SAMPLE_REPORT_LINES, sessionLine } from '../flow/report';
 import { CoachContext, useCoachState, useEngine } from '../flow/useCoach';
 import CoachScreen from './CoachScreen';
 import { useCoachEngine } from './useCoachEngine';
 
 /** Route "/demo": the phone (390×844) + the live AI notebook + the creator report. */
 export default function DemoLayout() {
-  const { engine, tiles } = useCoachEngine();
+  const { engine, tiles, sync } = useCoachEngine();
   useEffect(() => engine.playVideo(), [engine]);
   return (
     <CoachContext.Provider value={engine}>
-      <DemoBody tiles={tiles} />
+      <DemoBody tiles={tiles} sync={sync} />
     </CoachContext.Provider>
   );
 }
 
-function DemoBody({ tiles }: { tiles: Parameters<typeof CoachScreen>[0]['tiles'] }) {
+const noReport = { subscribe: () => () => undefined, getReport: () => null };
+
+function DemoBody({
+  tiles,
+  sync,
+}: {
+  tiles: Parameters<typeof CoachScreen>[0]['tiles'];
+  sync: SessionSync | null;
+}) {
   const engine = useEngine();
   const s = useCoachState();
+  const src = sync ?? noReport;
+  const remote = useSyncExternalStore(src.subscribe, src.getReport);
+  const sid = sync?.sessionId ?? 's_0142';
   const stopDemo = useRef<(() => void) | null>(null);
   useEffect(() => () => stopDemo.current?.(), []);
   const start = (u: 1 | 2) => {
@@ -35,10 +47,14 @@ function DemoBody({ tiles }: { tiles: Parameters<typeof CoachScreen>[0]['tiles']
     engine.playVideo();
   };
   const tilesLine = tiles.map((t) => t.label).join(' · ') + ' (top 3) + Kuch aur';
-  const json = formatNotebook(notebook(s, 's_0142', engine.profile, tilesLine));
+  const json = formatNotebook(notebook(s, sid, engine.profile, tilesLine));
   const foot = s.report
-    ? 'Saved: notebooks/s_0142.json · creator report: reports/ghar-se-food-business.json (offline demo: browser mein)'
-    : 'Har tap / bola hua yahan JSON mein judta hai → backend';
+    ? sync
+      ? `Saved: data/runtime/notebooks/${sid}.json · creator report: reports/ghar-se-food-business.json`
+      : 'Saved: notebooks/s_0142.json · creator report: reports/ghar-se-food-business.json (offline demo: browser mein)'
+    : sync
+      ? 'Har tap / bola hua yahan JSON mein judta hai → backend pe save'
+      : 'Har tap / bola hua yahan JSON mein judta hai (offline demo)';
 
   return (
     <div className="box-border flex min-h-screen flex-col gap-5 bg-[#F4F2F8] p-8">
@@ -89,8 +105,11 @@ function DemoBody({ tiles }: { tiles: Parameters<typeof CoachScreen>[0]['tiles']
           <NotebookPanel json={json} narr={s.narr} foot={foot} />
           {s.report ? (
             <CreatorReportCard
-              lines={[sessionLine(s, engine.profile), ...SAMPLE_REPORT_LINES]}
-              file="reports/ghar-se-food-business.json"
+              lines={[
+                sessionLine(s, engine.profile),
+                ...(remote ? remoteLines(remote) : SAMPLE_REPORT_LINES),
+              ]}
+              file={'reports/ghar-se-food-business.json' + (remote ? ` · ${remote.provider}` : ' · sample')}
             />
           ) : null}
         </div>
