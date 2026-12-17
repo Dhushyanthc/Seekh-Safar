@@ -145,6 +145,7 @@ function FilmThumb({
       type="button"
       onClick={() => onOpen(film.fid)}
       disabled={!can}
+      data-film={film.fid}
       aria-label={film.openLabel}
       className="relative block h-[150px] w-full overflow-hidden rounded-xl border-none p-0 disabled:cursor-default"
       style={{ background: film.thumbBg }}

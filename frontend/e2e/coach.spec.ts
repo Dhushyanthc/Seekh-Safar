@@ -53,9 +53,15 @@ test.describe('phone screen', () => {
     const player = page.getByRole('dialog', { name: 'Raaste ka video' });
     await expect(player.getByText(/Aapka idea:/)).toBeVisible();
     await expect(player.getByText(/8–10/).first()).toBeVisible();
-    await expect(player.getByRole('button', { name: 'Video band karo' })).toBeFocused();
+    const close = player.getByRole('button', { name: 'Video band karo' });
+    await expect(close).toBeFocused();
+    // Tab stays inside the open player
+    for (let k = 0; k < 6; k++) await page.keyboard.press('Tab');
+    expect(await player.evaluate((d) => d.contains(document.activeElement))).toBe(true);
     await page.keyboard.press('Escape');
     await expect(player).toBeHidden();
+    // focus comes back into the coach, not to <body>
+    expect(await page.evaluate(() => document.activeElement?.closest('[data-phase]') != null)).toBe(true);
   });
 
   test('"Aur videos dekho" and the close button go to the video list', async ({ page }) => {

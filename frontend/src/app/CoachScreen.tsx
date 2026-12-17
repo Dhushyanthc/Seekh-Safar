@@ -19,8 +19,9 @@ export default function CoachScreen({ tiles, showChips }: { tiles: Tile[]; showC
   const vidH = s.phase === 'coach' && s.full && !s.clip ? 62 : 214;
   return (
     <div
-      className="relative flex h-full flex-col overflow-hidden bg-white"
+      className="relative flex h-full flex-col overflow-hidden bg-white outline-none"
       data-phase={s.phase}
+      tabIndex={-1}
       data-mode={s.mv ? 'player' : (s.mode ?? '')}
       data-busy={s.busy ? 'true' : 'false'}
     >

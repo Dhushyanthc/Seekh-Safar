@@ -15,17 +15,35 @@ function Player({ top, m }: { top: number; m: FilmPlayer }) {
   const e = useEngine();
   const s = useCoachState();
   const closeRef = useRef<HTMLButtonElement>(null);
-  // a dialog: focus moves in, Escape closes it, focus goes back to the card that opened it
+  const boxRef = useRef<HTMLDivElement>(null);
+  const fid = m.fid;
+  // a dialog: focus moves in and stays in (Tab cycles), Escape closes it, focus goes back to the film's card
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    const onKey = (ev: KeyboardEvent) => ev.key === 'Escape' && e.closeFilm();
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') return e.closeFilm();
+      if (ev.key !== 'Tab' || !boxRef.current) return;
+      const all = [...boxRef.current.querySelectorAll<HTMLElement>('button:not([disabled])')];
+      const first = all[0];
+      const last = all[all.length - 1];
+      if (!first || !last) return;
+      const inside = boxRef.current.contains(document.activeElement);
+      if (ev.shiftKey && (document.activeElement === first || !inside)) {
+        ev.preventDefault();
+        last.focus();
+      } else if (!ev.shiftKey && (document.activeElement === last || !inside)) {
+        ev.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
-      opener?.focus?.();
+      // the button that opened the film is gone by now: go to the film's card, or the coach screen
+      const card = document.querySelector<HTMLElement>(`[data-film="${fid}"]:not([disabled])`);
+      (card ?? document.querySelector<HTMLElement>('[data-phase]'))?.focus();
     };
-  }, [e]);
+  }, [e, fid]);
   const q = e.stops.find((z) => z.id === m.fid.slice(0, 2)) as DecisionStop;
   const o = q.opts.find((z) => z.key === m.fid.slice(2))!;
   const sc = e.films[m.fid][m.i]!;
@@ -35,6 +53,7 @@ function Player({ top, m }: { top: number; m: FilmPlayer }) {
     <div
       className="expand absolute right-0 bottom-0 left-0 z-[5] box-border flex flex-col gap-2.5 bg-[#140D1F] px-3.5 pt-3 pb-[18px]"
       style={{ top }}
+      ref={boxRef}
       role="dialog"
       aria-modal="true"
       aria-label="Raaste ka video"

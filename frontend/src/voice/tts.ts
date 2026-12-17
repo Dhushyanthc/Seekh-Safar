@@ -28,6 +28,7 @@ export class Talker {
   audioSource: AudioSource | null = null;
   private prefetched = new Set<string>();
   private prefetchQueue: Promise<unknown> = Promise.resolve();
+  private prefetchGen = 0;
   voiceName = '';
 
   constructor() {
@@ -168,8 +169,22 @@ export class Talker {
     for (const hi of lines) {
       if (!hi || this.prefetched.has(hi)) continue;
       this.prefetched.add(hi);
-      this.prefetchQueue = this.prefetchQueue.then(() => src(hi)).catch(() => null);
+      const gen = this.prefetchGen;
+      this.prefetchQueue = this.prefetchQueue
+        .then(() => (gen === this.prefetchGen ? src(hi) : null))
+        .then((url) => {
+          if (!url) this.prefetched.delete(hi); // failed or stopped: try again when it comes up
+        })
+        .catch(() => {
+          this.prefetched.delete(hi);
+        });
     }
+  }
+
+  /** Drop what is still waiting in the prefetch queue (the screen is going away). */
+  stopPrefetch(): void {
+    this.prefetchGen++;
+    this.prefetched.clear();
   }
 
   /** Stop the current line without calling its onDone. */

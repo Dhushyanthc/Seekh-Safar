@@ -20,16 +20,22 @@ export interface CoachSetup {
 /** Lines already fetched from Sarvam, as object URLs (the backend also caches them on disk). */
 function sarvamVoice(api: Api) {
   const urls = new Map<string, Promise<string | null>>();
+  let dead = false;
   const release = () => {
+    dead = true;
     urls.forEach((u) => void u.then((x) => x && URL.revokeObjectURL(x)));
     urls.clear();
   };
-  const source = (hi: string) => {
+  const source = (hi: string): Promise<string | null> => {
+    if (dead) return Promise.resolve(null);
     let u = urls.get(hi);
     if (!u) {
       u = api
         .tts(hi)
-        .then((b) => URL.createObjectURL(b))
+        .then((b) => {
+          if (dead) return null; // arrived after the screen went away
+          return URL.createObjectURL(b);
+        })
         .catch(() => {
           urls.delete(hi);
           return null;

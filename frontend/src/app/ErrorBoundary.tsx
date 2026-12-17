@@ -17,7 +17,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
     return (
       <main className="mx-auto flex h-dvh max-w-[430px] flex-col items-center justify-center gap-4 bg-white p-6 text-center">
         <p className="m-0 text-lg font-extrabold text-ink">Kuch gadbad ho gayi.</p>
-        <p className="m-0 text-sm text-muted">Aapka safar wahin se dobara shuru kar sakte hain.</p>
+        <p className="m-0 text-sm text-muted">Ek baar phir se shuru karte hain — video se.</p>
         <button
           type="button"
           onClick={() => window.location.reload()}

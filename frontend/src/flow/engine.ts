@@ -167,6 +167,7 @@ export class CoachEngine {
     this.clearAll();
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.talker.hush();
+    this.talker.stopPrefetch();
   }
   /** StrictMode mounts twice: the second mount brings the engine back to life. */
   revive(): void {
@@ -285,6 +286,7 @@ export class CoachEngine {
     if (!this.opts.realVideo) return;
     this.opts.realVideo = false;
     if (this.state.phase === 'video') this.runVideoClock();
+    else if (this.state.clip) this.runClipClock();
   }
   /** A real <video> reports its time here. */
   videoTime(ms: number): void {
@@ -445,11 +447,11 @@ export class CoachEngine {
   reveal(i: number): void {
     const p = this.stops[i];
     if (!p) return;
-    this.prefetchAfter(i);
     this.setState((s) => ({ nodes: s.nodes.concat([{ id: p.id }]), cur: i, filmCur: null, mic: null }));
     if (p.kind === 'decision') {
       this.speak('AMAN · ' + p.tag, p.ask, 'offer', 'ask', p.askHi);
       this.mark(p.rule, 'checking');
+      this.prefetchAfter(i); // after speak: this line's audio is asked for first
     } else if (p.kind === 'info') {
       this.speak(
         'AMAN · ' + p.tag,
@@ -460,6 +462,7 @@ export class CoachEngine {
         this.after(() => this.reveal(i + 1), 700),
       );
       this.mark(p.rule, 'shown');
+      this.prefetchAfter(i);
     } else {
       const missed = this.missed();
       const head = missed ? FINISH_HEAD.missed : FINISH_HEAD.clean;
@@ -782,6 +785,10 @@ export class CoachEngine {
     );
     this.ev({ step: p.id, clip_watched: p.clipLabel });
     if (this.opts.realVideo) return;
+    this.runClipClock();
+  }
+  private runClipClock() {
+    this.stopInterval();
     this.iv = setInterval(() => {
       const c = this.state.clip;
       if (!c) return;
