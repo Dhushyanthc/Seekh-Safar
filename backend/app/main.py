@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import health
+from app.routers import coach, health, sessions, voice
 from app.settings import get_settings
 
 settings = get_settings()
@@ -19,4 +19,5 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
-app.include_router(health.router)
+for r in (health.router, coach.router, sessions.router, voice.router):
+    app.include_router(r)
