@@ -1,18 +1,29 @@
 import AmanRow from '../components/AmanRow';
 import ClipPlayer from '../components/ClipPlayer';
 import CoachHeader from '../components/CoachHeader';
+import { preloadScenePieces } from '../components/scenePiecesChunk';
 import MiniVideoPlayer from '../components/MiniVideoPlayer';
 import StoryRoad from '../components/StoryRoad';
 import type { Tile } from '../flow/tiles';
 import { useCoachState } from '../flow/useCoach';
+import { useEffect } from 'react';
 import ExploreScreen from './ExploreScreen';
 
 /** The phone screen, top to bottom: video, header, Aman row, story road; the mini-video overlays the road. */
 export default function CoachScreen({ tiles, showChips }: { tiles: Tile[]; showChips: boolean }) {
   const s = useCoachState();
+  const coach = s.phase === 'coach';
+  useEffect(() => {
+    if (coach) preloadScenePieces();
+  }, [coach]);
   const vidH = s.phase === 'coach' && s.full && !s.clip ? 62 : 214;
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-white">
+    <div
+      className="relative flex h-full flex-col overflow-hidden bg-white"
+      data-phase={s.phase}
+      data-mode={s.mv ? 'player' : (s.mode ?? '')}
+      data-busy={s.busy ? 'true' : 'false'}
+    >
       <ClipPlayer />
       {s.phase === 'browse' ? <ExploreScreen /> : null}
       {s.phase === 'coach' ? (

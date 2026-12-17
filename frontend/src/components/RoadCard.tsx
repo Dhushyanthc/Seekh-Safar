@@ -1,7 +1,7 @@
 import type { RoadCard as Card } from '../flow/road';
 import { useCoachState, useEngine } from '../flow/useCoach';
 import FinishCard from './FinishCard';
-import ScenePieces from './ScenePieces';
+import ScenePieces from './LazyScenePieces';
 import { PlayIcon } from './icons';
 
 function Curve({ fx, tx, color }: { fx: number; tx: number; color: string }) {

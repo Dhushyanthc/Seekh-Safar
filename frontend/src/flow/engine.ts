@@ -27,6 +27,8 @@ const KEY_HI: Record<PathKey, string> = { A: 'ए', B: 'बी', C: 'सी' };
 export const DISH_ASK = 'Video pura hua! Ab batao — aap kya achha banate ho?';
 export const DISH_ASK_HI = 'वीडियो पूरा हुआ! अब बताओ — आप क्या अच्छा बनाते हो?';
 
+const FILM_LINE_HI = 'चलो देखें, इस रास्ते पे क्या होता है — नीचे वीडियो दबाओ।';
+
 const SRC = {
   tile: 'cache hit (top-3 tile, pehle se bani)',
   cached: 'cache hit (pehle kisi ne yahi bola tha)',
@@ -143,6 +145,7 @@ export class CoachEngine {
   /** Recorded audio for Aman's lines (Sarvam); the browser voice stays as the fallback. */
   setVoice(src: AudioSource): void {
     this.talker.audioSource = src;
+    this.talker.prefetch([DISH_ASK_HI]);
   }
 
   /** Tiles from the backend's counts (the top 3 + the most-told dish for unclear answers). */
@@ -267,11 +270,21 @@ export class CoachEngine {
     const keep = { sound: this.state.sound, narr: this.state.narr };
     this.setState({ ...freshState('video'), ...keep });
     if (this.opts.realVideo) return;
+    this.runVideoClock();
+  }
+  private runVideoClock() {
+    this.stopInterval();
     this.iv = setInterval(() => {
       const vt = this.state.vt + 250;
       if (vt >= VIDEO_MS) return this.startCoach();
       this.setState({ vt });
     }, 250);
+  }
+  /** The real lesson video could not load: carry on with the simulated player from the same moment. */
+  videoFailed(): void {
+    if (!this.opts.realVideo) return;
+    this.opts.realVideo = false;
+    if (this.state.phase === 'video') this.runVideoClock();
   }
   /** A real <video> reports its time here. */
   videoTime(ms: number): void {
@@ -417,10 +430,22 @@ export class CoachEngine {
     );
   }
 
+  // ---------- voice prefetch ----------
+  /** While Aman says stop i, fetch what he says next: this stop's replies and the next stop's line. */
+  private prefetchAfter(i: number) {
+    const p = this.stops[i];
+    const next = this.stops[i + 1];
+    const lines: string[] = [];
+    if (p?.kind === 'decision') lines.push(FILM_LINE_HI, p.rightHi, p.rightAfterHi);
+    if (next) lines.push(next.kind === 'decision' ? next.askHi : next.sayHi);
+    this.talker.prefetch(lines);
+  }
+
   // ---------- story road ----------
   reveal(i: number): void {
     const p = this.stops[i];
     if (!p) return;
+    this.prefetchAfter(i);
     this.setState((s) => ({ nodes: s.nodes.concat([{ id: p.id }]), cur: i, filmCur: null, mic: null }));
     if (p.kind === 'decision') {
       this.speak('AMAN · ' + p.tag, p.ask, 'offer', 'ask', p.askHi);
@@ -481,6 +506,7 @@ export class CoachEngine {
     } else {
       this.films[fid] = structuredClone(this.story.films[fid]);
     }
+    this.talker.prefetch(this.films[fid].map((sc) => (sc as Scene).hi));
     this.setState({
       tries: { ...s.tries, [p.id]: tr.concat([k]) },
       nodes: s.nodes.concat([{ id: 'f:' + fid }]),
@@ -505,7 +531,7 @@ export class CoachEngine {
       'Chalo dekhein, is raaste pe kya hota hai — neeche video dabao.',
       'down',
       'film',
-      'चलो देखें, इस रास्ते पे क्या होता है — नीचे वीडियो दबाओ।',
+      FILM_LINE_HI,
     );
     if (!info) this.ev({ step: p.id, rule, choice: o.key + ' · ' + o.short, via });
   }

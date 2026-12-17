@@ -26,6 +26,8 @@ export class Talker {
   private audio: HTMLAudioElement | null = null;
   private voice: SpeechSynthesisVoice | null = null;
   audioSource: AudioSource | null = null;
+  private prefetched = new Set<string>();
+  private prefetchQueue: Promise<unknown> = Promise.resolve();
   voiceName = '';
 
   constructor() {
@@ -154,6 +156,20 @@ export class Talker {
       speakBrowser();
     }
     return est;
+  }
+
+  /**
+   * Fetch recorded audio for lines that are likely next, one at a time, while the current line plays.
+   * The audio source keeps what it fetched, so the line starts at once when its turn comes.
+   */
+  prefetch(lines: string[]): void {
+    const src = this.audioSource;
+    if (!src) return;
+    for (const hi of lines) {
+      if (!hi || this.prefetched.has(hi)) continue;
+      this.prefetched.add(hi);
+      this.prefetchQueue = this.prefetchQueue.then(() => src(hi)).catch(() => null);
+    }
   }
 
   /** Stop the current line without calling its onDone. */
