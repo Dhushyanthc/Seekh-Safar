@@ -23,10 +23,17 @@ export class Recorder {
   private chunks: Blob[] = [];
   private cap: ReturnType<typeof setTimeout> | null = null;
   private done: ((b: Blob | null) => void) | null = null;
+  private cancelled = false;
 
   /** Asks for the mic (the browser shows its prompt) and starts recording. Resolves to the clip on stop(). */
   async start(): Promise<Promise<Blob | null>> {
-    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (this.cancelled) {
+      // the sheet closed while the browser asked for the mic: never leave it live
+      stream.getTracks().forEach((t) => t.stop());
+      return Promise.resolve(null);
+    }
+    this.stream = stream;
     const type = pickType();
     this.rec = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined);
     this.chunks = [];
@@ -48,6 +55,7 @@ export class Recorder {
 
   /** Stop and throw the clip away. */
   cancel(): void {
+    this.cancelled = true;
     this.chunks = [];
     this.stop();
     this.release();

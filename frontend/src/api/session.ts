@@ -10,6 +10,7 @@ export class SessionSync {
   private listeners = new Set<Listener>();
   report: SavedReport | null = null;
   sessionId: string | null = null;
+  private stopped = false;
 
   constructor(private api: Api) {}
 
@@ -21,6 +22,11 @@ export class SessionSync {
   private setReport(r: SavedReport | null) {
     this.report = r;
     this.listeners.forEach((l) => l());
+  }
+
+  /** The screen went away: no more report polling. */
+  stop(): void {
+    this.stopped = true;
   }
 
   /** A new coach run starts a new session on its first event. */
@@ -53,8 +59,9 @@ export class SessionSync {
       const out = await this.api.finish(id);
       if (out.report) this.setReport(out.report);
       // a slow AI report is still being written: pick it up when it lands
-      for (let i = 0; out.pending && i < 4; i++) {
+      for (let i = 0; out.pending && i < 4 && !this.stopped; i++) {
         await new Promise((r) => setTimeout(r, 4000));
+        if (this.stopped) return;
         const r = await this.api.report().catch(() => null);
         if (r && r.updated !== out.report?.updated) return this.setReport(r);
       }

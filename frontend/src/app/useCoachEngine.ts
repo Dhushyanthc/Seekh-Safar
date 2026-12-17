@@ -7,6 +7,7 @@ import { CoachEngine } from '../flow/engine';
 import { offlineResolver } from '../flow/offline';
 import { remoteResolver } from '../flow/remote';
 import { rankTiles, tileLabel, type Tile } from '../flow/tiles';
+import type { NotebookEvent } from '../flow/types';
 import { unlockAudioOnFirstTap } from '../voice/tts';
 
 export interface CoachSetup {
@@ -19,7 +20,11 @@ export interface CoachSetup {
 /** Lines already fetched from Sarvam, as object URLs (the backend also caches them on disk). */
 function sarvamVoice(api: Api) {
   const urls = new Map<string, Promise<string | null>>();
-  return (hi: string) => {
+  const release = () => {
+    urls.forEach((u) => void u.then((x) => x && URL.revokeObjectURL(x)));
+    urls.clear();
+  };
+  const source = (hi: string) => {
     let u = urls.get(hi);
     if (!u) {
       u = api
@@ -33,6 +38,7 @@ function sarvamVoice(api: Api) {
     }
     return u;
   };
+  return { source, release };
 }
 
 /**
@@ -66,16 +72,28 @@ export function useCoachEngine(): CoachSetup {
     let live = true;
     const api = new Api(API_BASE_URL, VIDEO_ID);
     const { engine } = setup;
+    // events from before the backend answers are kept and sent once it does
+    const early: NotebookEvent[] = [];
+    engine.opts.onEvent = (e) => early.push(e);
+    let sync: SessionSync | null = null;
+    let voice: ReturnType<typeof sarvamVoice> | null = null;
     void (async () => {
       const health = await api.health().catch(() => null);
-      if (!live || !health?.ok) return; // offline mode stays
+      if (!live) return;
+      if (!health?.ok) {
+        engine.opts.onEvent = undefined; // offline mode stays
+        return;
+      }
       const offline = offlineResolver(engine.opts.tiles);
       engine.setResolver(remoteResolver(api, offline, () => engine.opts.mostTold));
-      const sync = new SessionSync(api);
-      engine.opts.onEvent = (e) => sync.push(e);
+      const s = new SessionSync(api);
+      sync = s;
+      engine.opts.onEvent = (e) => s.push(e);
+      early.splice(0).forEach((e) => s.push(e));
       if (health.voice === 'sarvam') {
+        voice = sarvamVoice(api);
         engine.opts.transcribe = (b) => api.stt(b);
-        engine.setVoice(sarvamVoice(api));
+        engine.setVoice(voice.source);
       }
       const t = await api.tiles().catch(() => null);
       if (!live) return;
@@ -84,10 +102,12 @@ export function useCoachEngine(): CoachSetup {
           t.tiles.map((x) => x.id),
           t.most_told,
         );
-      setSetup((prev) => ({ ...prev, sync, tiles: t?.tiles.length ? t.tiles : prev.tiles }));
+      setSetup((prev) => ({ ...prev, sync: s, tiles: t?.tiles.length ? t.tiles : prev.tiles }));
     })();
     return () => {
       live = false;
+      sync?.stop();
+      voice?.release();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per engine
   }, [setup.engine]);

@@ -3,7 +3,7 @@ import type { MicState } from '../flow/types';
 import { canRecord, Recorder } from '../voice/recorder';
 import { Equaliser, MicIcon } from './icons';
 
-type Rec = 'idle' | 'recording' | 'sending' | 'failed';
+type Rec = 'idle' | 'starting' | 'recording' | 'sending' | 'failed';
 
 /**
  * The listening sheet for "Kuch aur" and "Apna idea". Voice first, never required: typing always works.
@@ -41,9 +41,10 @@ export default function IdeaMic({
 
   const record = async () => {
     if (rec === 'recording') return recorder.current?.stop();
-    if (!transcribe || rec === 'sending') return;
+    if (!transcribe || rec === 'sending' || rec === 'starting') return;
     const r = new Recorder();
     recorder.current = r;
+    setRec('starting');
     try {
       const clip = await r.start();
       setRec('recording');
@@ -81,7 +82,7 @@ export default function IdeaMic({
             <button
               type="button"
               onClick={() => void record()}
-              disabled={rec === 'sending'}
+              disabled={rec === 'sending' || rec === 'starting'}
               aria-label={rec === 'recording' ? 'Bas, ruk jao' : 'Bolkar batao'}
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-none bg-primary px-3 text-[13.5px] font-bold text-white disabled:opacity-70"
             >
