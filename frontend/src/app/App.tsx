@@ -1,10 +1,17 @@
-import { SEED_DISHES } from '../data/seed';
+import { MotionConfig } from 'framer-motion';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import DemoLayout from './DemoLayout';
+import MobileApp from './MobileApp';
 
 export default function App() {
   return (
-    <main className="mx-auto max-w-[430px] p-4">
-      <h1 className="text-xl font-bold text-ink">Seekho After-Video Coach</h1>
-      <p className="mt-1 text-sm text-muted">Phase 1: story engine ready for {SEED_DISHES.length} dishes.</p>
-    </main>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/demo" element={<DemoLayout />} />
+          <Route path="*" element={<MobileApp />} />
+        </Routes>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
