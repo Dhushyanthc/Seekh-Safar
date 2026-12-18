@@ -25,13 +25,16 @@ export class Recorder {
   private done: ((b: Blob | null) => void) | null = null;
   private cancelled = false;
 
-  /** Asks for the mic (the browser shows its prompt) and starts recording. Resolves to the clip on stop(). */
-  async start(): Promise<Promise<Blob | null>> {
+  /**
+   * Asks for the mic (the browser shows its prompt) and starts recording. Resolves as soon as recording runs;
+   * `clip` resolves on stop(). (The clip is wrapped: an async function returning a bare promise would wait for it.)
+   */
+  async start(): Promise<{ clip: Promise<Blob | null> }> {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     if (this.cancelled) {
       // the sheet closed while the browser asked for the mic: never leave it live
       stream.getTracks().forEach((t) => t.stop());
-      return Promise.resolve(null);
+      return { clip: Promise.resolve(null) };
     }
     this.stream = stream;
     const type = pickType();
@@ -46,11 +49,15 @@ export class Recorder {
     };
     this.rec.start();
     this.cap = setTimeout(() => this.stop(), MAX_RECORD_MS);
-    return clip;
+    return { clip };
   }
 
   stop(): void {
     if (this.rec && this.rec.state !== 'inactive') this.rec.stop();
+  }
+
+  get wasCancelled(): boolean {
+    return this.cancelled;
   }
 
   /** Stop and throw the clip away. */
