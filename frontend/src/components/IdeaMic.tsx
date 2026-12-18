@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MicState } from '../flow/types';
-import { canRecord, Recorder } from '../voice/recorder';
+import { canRecord, MAX_RECORD_MS, Recorder } from '../voice/recorder';
 import { Equaliser, MicIcon } from './icons';
 
 type Rec = 'idle' | 'starting' | 'recording' | 'sending' | 'failed' | 'denied';
@@ -29,13 +29,21 @@ export default function IdeaMic({
   const [rec, setRec] = useState<Rec>('idle');
   const recorder = useRef<Recorder | null>(null);
   const live = useRef(true);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    live.current = true; // StrictMode runs cleanup then mounts again: come back to life
+    return () => {
       live.current = false;
       recorder.current?.cancel();
-    },
-    [],
-  );
+    };
+  }, []);
+  // seconds spoken so far: the send button counts down to the auto-stop, so it is clear the mic is live
+  const [secs, setSecs] = useState(0);
+  useEffect(() => {
+    if (rec !== 'recording') return;
+    setSecs(0);
+    const t = setInterval(() => setSecs((x) => x + 1), 1000);
+    return () => clearInterval(t);
+  }, [rec]);
   const ready = mic.stage === 'ready';
   const voice = !!transcribe && canRecord();
 
@@ -46,11 +54,11 @@ export default function IdeaMic({
     recorder.current = r;
     setRec('starting');
     try {
-      const clip = await r.start();
+      const { clip } = await r.start();
       setRec('recording');
       const blob = await clip;
       if (!live.current) return;
-      if (!blob) return setRec('idle');
+      if (!blob) return setRec(r.wasCancelled ? 'idle' : 'failed');
       setRec('sending');
       const said = (await transcribe(blob)).trim();
       if (!live.current) return;
@@ -80,22 +88,50 @@ export default function IdeaMic({
       </div>
       {ready ? (
         <>
-          {voice ? (
+          {voice && rec === 'recording' ? (
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => recorder.current?.stop()}
+                aria-label="Ho gaya, bhejo"
+                className="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border-none bg-[#0B7A47] px-2.5 text-[13.5px] font-bold text-white"
+              >
+                <span className="whitespace-nowrap">Ho gaya, bhejo</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => recorder.current?.cancel()}
+                className="min-h-11 rounded-xl border-[1.5px] border-line-strong bg-white px-2.5 text-[13px] font-bold whitespace-nowrap text-[#5B12B0] shrink-0"
+              >
+                Radd karo
+              </button>
+            </div>
+          ) : null}
+          {voice && rec === 'recording' ? (
+            <p
+              role="status"
+              className="m-0 flex items-center gap-1.5 text-[11.5px] font-semibold text-[#0B7A47]"
+            >
+              <Equaliser />
+              Sun raha hoon… {MAX_RECORD_MS / 1000 - secs} sec mein apne aap bhej dunga
+            </p>
+          ) : voice ? (
             <button
               type="button"
               onClick={() => void record()}
               disabled={rec === 'sending' || rec === 'starting'}
-              aria-label={rec === 'recording' ? 'Bas, ruk jao' : 'Bolkar batao'}
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-none bg-primary px-3 text-[13.5px] font-bold text-white disabled:opacity-70"
             >
               <MicIcon size={16} />
-              {rec === 'recording'
-                ? 'Bol rahe ho… bas, ruk jao'
-                : rec === 'sending'
-                  ? 'Sun ke samajh raha hoon…'
+              {rec === 'sending'
+                ? 'Sun ke samajh raha hoon…'
+                : rec === 'starting'
+                  ? 'Mic chalu ho raha hai…'
                   : 'Bolkar batao'}
-              {rec === 'recording' ? <Equaliser /> : null}
             </button>
+          ) : null}
+          {voice && rec === 'idle' ? (
+            <p className="m-0 text-[11.5px] text-muted">Bolne ke baad “Ho gaya, bhejo” dabao.</p>
           ) : null}
           {rec === 'denied' ? (
             <p role="status" className="m-0 text-xs font-semibold text-[#8A4B00]">
